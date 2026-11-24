@@ -101,7 +101,25 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
       ] },
     ],
   };
-  const head = renderPageMetadata({title:copy.title,description:copy.description,lang,paths,schema,image:product.icon});
+  const ogImage = slug === 'wallpaperlive'
+    ? '/images/og-wallpaperlive-v1.jpg'
+    : '/images/og-transparentbar-v1.jpg';
+  const ogImageAlt = slug === 'wallpaperlive'
+    ? (id
+        ? 'WallpaperLive — Wallpaper bergerak 4K GPU cache dan Day Clock untuk Windows 10 & 11'
+        : 'WallpaperLive — 4K GPU-cached live wallpapers and Day Clock for Windows 10 & 11')
+    : (id
+        ? 'TransparentBar — Taskbar transparan ringan 3.9 MB untuk Windows 10 & 11'
+        : 'TransparentBar — Lightweight 3.9 MB transparent taskbar for Windows 10 & 11');
+  const head = renderPageMetadata({
+    title: copy.title,
+    description: copy.description,
+    lang,
+    paths,
+    schema,
+    image: ogImage,
+    imageAlt: ogImageAlt,
+  });
   const sections = copy.sections.map(section => '<section data-reveal class="docs-section" id="' + section.id + '"><h2>' + escapeHtml(section.title) + '</h2>' + section.blocks.map(block => renderBlock(block, section.title)).join('') + '</section>').join('');
   const iconWebp = slug === 'wallpaperlive' ? '/icons/wallpaperlive-256-v1.webp' : '/icons/transparentbar-256-v2.webp';
 
