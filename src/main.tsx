@@ -6,12 +6,6 @@ import './index.css';
 
 export function mountHomeApp(lang: Language, t: Translation) {
   const root = document.getElementById('root')!;
-  let useSavedLanguage = false;
-  try { useSavedLanguage = location.pathname === '/' && localStorage.getItem('lang') === 'id'; } catch { /* Use the URL when storage is unavailable. */ }
-  if (useSavedLanguage) {
-    location.replace('/id' + location.search + location.hash);
-    return;
-  }
   const app = <React.StrictMode><App initialLang={lang} t={t} /></React.StrictMode>;
   if (root.hasChildNodes()) {
     startTransition(() => {

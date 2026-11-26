@@ -12,25 +12,69 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 function mountReleaseProxy(middlewares: Connect.Server) {
-  middlewares.use('/api/releases', async (req, res) => {
-    const controller = new AbortController();
-    req.on('close', () => controller.abort());
+  middlewares.use(async (req, res, next) => {
+    const rawUrl = req.originalUrl ?? req.url ?? '/';
+    let target: URL;
     try {
-      const target = new URL(req.originalUrl ?? req.url ?? '/api/releases', 'http://localhost');
-      const response = await handleReleasesGet(new Request(target, { method: req.method ?? 'GET', signal: controller.signal }));
+      target = new URL(rawUrl, 'http://localhost');
+    } catch {
+      next();
+      return;
+    }
+
+    if (target.pathname !== '/api/releases') {
+      next();
+      return;
+    }
+
+    const method = (req.method ?? 'GET').toUpperCase();
+    if (method !== 'GET' && method !== 'HEAD') {
+      res.statusCode = 405;
+      res.setHeader('Allow', 'GET, HEAD');
+      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Content-Type', 'application/json');
+      res.end('{"error":"Method not allowed"}');
+      return;
+    }
+
+    const controller = new AbortController();
+    const onClose = () => {
+      if (!res.writableEnded || req.aborted) {
+        controller.abort();
+      }
+    };
+    res.on('close', onClose);
+
+    try {
+      const response = await handleReleasesGet(new Request(target, { method: 'GET', signal: controller.signal }));
+      if (res.writableEnded) return;
       res.statusCode = response.status;
       response.headers.forEach((value, key) => res.setHeader(key, value));
-      res.end(await response.text());
+      if (method === 'HEAD') {
+        await response.body?.cancel();
+        res.end();
+      } else {
+        res.end(await response.text());
+      }
     } catch {
+      if (res.writableEnded) return;
       res.statusCode = 502;
+      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
       res.setHeader('Content-Type', 'application/json');
       res.end('{"error":"Release proxy error"}');
+    } finally {
+      res.off('close', onClose);
     }
   });
 }
 
 // https://vite.dev/config/
 export default defineConfig({
+  esbuild: {
+    legalComments: 'none',
+  },
   plugins: [
     react(),
     tailwindcss(),
@@ -66,22 +110,33 @@ export default defineConfig({
         },
       },
     },
-    {
-      name: 'inline-built-css',
-      transformIndexHtml: {
-        order: 'post',
-        handler(html, context) {
-          const bundle = context.bundle;
-          if (!bundle) return html;
-          return html.replace(/<link rel="stylesheet"[^>]*href="\/(assets\/[^"]+\.css)"[^>]*>/g, (tag, assetPath: string) => {
-            const asset = bundle[assetPath];
-            if (!asset || asset.type !== 'asset') return tag;
-            const css = typeof asset.source === 'string' ? asset.source : new TextDecoder().decode(asset.source);
-            return `<style>${css.replace(/<\/style/gi, '<\\/style')}</style>`;
-          });
+    (() => {
+      const inlinedCss = new Map<string, string>();
+      return {
+        name: 'inline-built-css',
+        buildStart() {
+          inlinedCss.clear();
         },
-      },
-    },
+        transformIndexHtml: {
+          order: 'post' as const,
+          handler(html: string, context: { bundle?: Record<string, { type: string; source?: string | Uint8Array }> }) {
+            const bundle = context.bundle;
+            if (!bundle) return html;
+            return html.replace(/<link rel="stylesheet"[^>]*href="\/(assets\/[^"]+\.css)"[^>]*>/g, (tag, assetPath: string) => {
+              let css = inlinedCss.get(assetPath);
+              if (css === undefined) {
+                const asset = bundle[assetPath];
+                if (!asset || asset.type !== 'asset' || asset.source === undefined) return tag;
+                css = typeof asset.source === 'string' ? asset.source : new TextDecoder().decode(asset.source);
+                inlinedCss.set(assetPath, css);
+                delete bundle[assetPath];
+              }
+              return `<style>${css.replace(/<\/style/gi, '<\\/style')}</style>`;
+            });
+          },
+        },
+      };
+    })(),
   ],
   build: {
     rollupOptions: {

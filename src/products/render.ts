@@ -85,12 +85,17 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
   const guide = id ? '/doc/id' : '/doc';
   const canonical = siteOrigin + paths[lang];
   const source = docSources.find(item => item.name === product.name)!;
+  const screenshotUrl = slug === 'wallpaperlive'
+    ? siteOrigin + '/images/opt/showcase-library-1280-v2.webp'
+    : siteOrigin + '/images/opt/desktop-preview-1200-v2.webp';
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'WebPage', '@id': canonical + '#page', url: canonical, name: copy.title, description: copy.description, inLanguage: lang,
         isPartOf: { '@id': siteOrigin + '/#website' }, mainEntity: { '@id': canonical + '#app' } },
       { '@type': 'SoftwareApplication', '@id': canonical + '#app', name: product.name, url: canonical, description: copy.intro,
+        softwareVersion: product.version,
+        screenshot: screenshotUrl,
         operatingSystem: 'Windows 10, Windows 11 (x64)', applicationCategory: 'UtilitiesApplication', isAccessibleForFree: true,
         image: siteOrigin + product.icon, downloadUrl: product.repository + '/releases/latest', sameAs: product.repository,
         license: product.license === 'MIT' ? 'https://opensource.org/license/mit' : 'https://www.gnu.org/licenses/gpl-3.0.html',
@@ -120,7 +125,7 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
     image: ogImage,
     imageAlt: ogImageAlt,
   });
-  const sections = copy.sections.map(section => '<section data-reveal class="docs-section" id="' + section.id + '"><h2>' + escapeHtml(section.title) + '</h2>' + section.blocks.map(block => renderBlock(block, section.title)).join('') + '</section>').join('');
+  const sections = copy.sections.map(section => '<section data-reveal class="docs-section" id="' + escapeHtml(section.id) + '"><h2>' + escapeHtml(section.title) + '</h2>' + section.blocks.map(block => renderBlock(block, section.title)).join('') + '</section>').join('');
   const iconWebp = slug === 'wallpaperlive' ? '/icons/wallpaperlive-256-v1.webp' : '/icons/transparentbar-256-v2.webp';
 
   let previewBlock: string;
@@ -136,30 +141,30 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
         ' data-gallery-srcset="' + escapeHtml(fullSrcSet) + '"' +
         ' data-gallery-alt="' + escapeHtml(shot.alt) + '"' +
         ' data-gallery-caption="' + escapeHtml(shot.caption) + '">' +
-        '<img src="' + thumb640 + '" alt="" width="320" height="180" loading="lazy" decoding="async" />' +
+        '<img src="' + escapeHtml(thumb640) + '" alt="" width="320" height="180" loading="lazy" decoding="async" />' +
         '<span>' + escapeHtml(shot.label) + '</span>' +
         '</button>';
     }).join('');
 
     previewBlock = '<figure data-reveal class="product-preview" data-product-gallery>' +
       '<picture>' +
-      '<source type="image/webp" data-gallery-source srcSet="/images/opt/' + primary.base + '-640-v2.webp 640w, /images/opt/' + primary.base + '-1280-v2.webp 1280w" sizes="(max-width: 768px) 92vw, 1040px" />' +
-      '<img class="motion-card" data-gallery-img src="/images/opt/' + primary.base + '-1280-v2.webp" alt="' + escapeHtml(primary.alt) + '" width="1280" height="720" decoding="async" />' +
+      '<source type="image/webp" data-gallery-source srcSet="' + escapeHtml('/images/opt/' + primary.base + '-640-v2.webp 640w, /images/opt/' + primary.base + '-1280-v2.webp 1280w') + '" sizes="(max-width: 768px) 92vw, 1040px" />' +
+      '<img class="motion-card" data-gallery-img src="' + escapeHtml('/images/opt/' + primary.base + '-1280-v2.webp') + '" alt="' + escapeHtml(primary.alt) + '" width="1280" height="720" fetchpriority="high" decoding="async" />' +
       '</picture>' +
-      '<figcaption data-gallery-caption>' + escapeHtml(primary.caption) + ' ' + (id ? 'Artwork bukan bagian unduhan aplikasi.' : 'Artwork is not included in the app download.') + '</figcaption>' +
-      '<div class="product-gallery-thumbs" role="group" aria-label="' + (id ? 'Galeri cuplikan WallpaperLive' : 'WallpaperLive screenshot gallery') + '">' + buttons + '</div>' +
+      '<figcaption data-gallery-caption>' + escapeHtml(primary.caption) + ' ' + escapeHtml(id ? 'Artwork bukan bagian unduhan aplikasi.' : 'Artwork is not included in the app download.') + '</figcaption>' +
+      '<div class="product-gallery-thumbs" role="group" aria-label="' + escapeHtml(id ? 'Galeri cuplikan WallpaperLive' : 'WallpaperLive screenshot gallery') + '">' + buttons + '</div>' +
       '</figure>';
   } else {
-    previewBlock = '<figure data-reveal class="product-preview"><picture><source type="image/webp" srcSet="/images/opt/desktop-preview-640-v2.webp 640w, /images/opt/desktop-preview-1200-v2.webp 1200w" sizes="(max-width: 768px) 92vw, 1040px" /><img class="motion-card" src="/images/opt/desktop-preview-1200-v2.webp" alt="' + escapeHtml(id ? 'Pratinjau desktop Windows 11 dengan detail taskbar transparan.' : 'Windows 11 desktop preview with transparent taskbar detail.') + '" width="1200" height="925" decoding="async" /></picture><figcaption>' + (id ? 'Pratinjau desktop Windows 11 dengan detail taskbar transparan. Artwork bukan bagian unduhan aplikasi.' : 'Windows 11 desktop preview with transparent taskbar detail. Artwork is not included in the app download.') + '</figcaption></figure>';
+    previewBlock = '<figure data-reveal class="product-preview"><picture><source type="image/webp" srcSet="/images/opt/desktop-preview-640-v2.webp 640w, /images/opt/desktop-preview-1200-v2.webp 1200w" sizes="(max-width: 768px) 92vw, 1040px" /><img class="motion-card" src="/images/opt/desktop-preview-1200-v2.webp" alt="' + escapeHtml(id ? 'Pratinjau desktop Windows 11 dengan detail taskbar transparan.' : 'Windows 11 desktop preview with transparent taskbar detail.') + '" width="1200" height="925" fetchpriority="high" decoding="async" /></picture><figcaption>' + escapeHtml(id ? 'Pratinjau desktop Windows 11 dengan detail taskbar transparan. Artwork bukan bagian unduhan aplikasi.' : 'Windows 11 desktop preview with transparent taskbar detail. Artwork is not included in the app download.') + '</figcaption></figure>';
   }
 
   const signingPolicy = '<section data-reveal class="docs-section" id="code-signing-policy"><h2>' +
-    (id ? 'Verifikasi rilis &amp; build unsigned' : 'Release verification &amp; unsigned builds') + '</h2>' +
-    '<p>' + (id ? 'Rilis yang diterbitkan saat ini bersifat unsigned (belum memakai sertifikat Authenticode berbayar). Semua rilis dibangun otomatis dari kode sumber repositori publik melalui GitHub Actions.' : 'Published releases are currently unsigned (no Authenticode code-signing certificate is active). All official releases are built transparently from public source via GitHub Actions.') + '</p>' +
-    '<ul><li><strong>SHA-256 checksums:</strong> ' + (id ? 'Cocokkan hash file lokal Anda dengan SHA256SUMS.txt pada halaman rilis sebelum menjalankan pemasang.' : 'Compare your local file digest against SHA256SUMS.txt on each GitHub Release before running Setup.') + '</li>' +
-    '<li><strong>Maintainer:</strong> <a href="https://github.com/Raflyf">Rafly Firmansyah (@Raflyf)</a></li>' +
-    '<li><strong>' + (id ? 'Perlindungan Windows:' : 'Windows protections:') + '</strong> ' + (id ? 'Jangan menonaktifkan antivirus atau Windows Defender SmartScreen, dan jangan menjalankan Setup sebagai Administrator.' : 'Keep antivirus and Windows Defender protections enabled, and do not run Setup as Administrator.') + '</li></ul>' +
-    '<div class="docs-links"><a href="' + product.repository + '#code-signing-policy">' + product.name + ' Release verification</a></div></section>';
+    escapeHtml(id ? 'Verifikasi rilis & build unsigned' : 'Release verification & unsigned builds') + '</h2>' +
+    '<p>' + escapeHtml(id ? 'Rilis yang diterbitkan saat ini bersifat unsigned (belum memakai sertifikat Authenticode berbayar). Semua rilis dibangun otomatis dari kode sumber repositori publik melalui GitHub Actions.' : 'Published releases are currently unsigned (no Authenticode code-signing certificate is active). All official releases are built transparently from public source via GitHub Actions.') + '</p>' +
+    '<ul><li><strong>' + escapeHtml(id ? 'Checksum SHA-256:' : 'SHA-256 checksums:') + '</strong> ' + escapeHtml(id ? 'Cocokkan hash file lokal Anda dengan SHA256SUMS.txt pada halaman rilis sebelum menjalankan pemasang.' : 'Compare your local file digest against SHA256SUMS.txt on each GitHub Release before running Setup.') + '</li>' +
+    '<li><strong>' + escapeHtml(id ? 'Pengelola:' : 'Maintainer:') + '</strong> <a href="https://github.com/Raflyf">Rafly Firmansyah (@Raflyf)</a></li>' +
+    '<li><strong>' + escapeHtml(id ? 'Perlindungan Windows:' : 'Windows protections:') + '</strong> ' + escapeHtml(id ? 'Jangan menonaktifkan antivirus atau Windows Defender SmartScreen, dan jangan menjalankan Setup sebagai Administrator.' : 'Keep antivirus and Windows Defender protections enabled, and do not run Setup as Administrator.') + '</li></ul>' +
+    '<div class="docs-links"><a href="' + escapeHtml(product.repository + '#code-signing-policy') + '">' + escapeHtml(product.name + (id ? ' — Verifikasi rilis' : ' Release verification')) + '</a></div></section>';
 
   const privacyText = slug === 'wallpaperlive'
     ? (id
@@ -169,20 +174,21 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
         ? 'TransparentBar tidak mengumpulkan atau mengirim data pribadi, telemetri, atau tangkapan layar ke server pengembang. Preferensi tersimpan lokal di HKCU\\Software\\TransparentBar dan log startup di %LOCALAPPDATA%\\TransparentBar\\startup.log. Sampel tepi layar konektor hanya diproses di memori. Cek pembaruan hanya mengirim permintaan HTTPS baca-saja ke github.com dan api.github.com untuk membandingkan tag rilis.'
         : 'TransparentBar does not collect or transmit personal data, telemetry, or screen captures to developer servers. Preferences stay locally under HKCU\\Software\\TransparentBar and startup diagnostics under %LOCALAPPDATA%\\TransparentBar\\startup.log. Connector edge samples remain in memory only. Update checks send only read-only HTTPS requests to github.com and api.github.com to compare release tags.');
 
-  const privacyPolicy = '<section data-reveal class="docs-section" id="privacy-policy"><h2>Privacy policy</h2>' +
+  const privacyHeading = id ? 'Kebijakan privasi' : 'Privacy policy';
+  const privacyPolicy = '<section data-reveal class="docs-section" id="privacy-policy"><h2>' + escapeHtml(privacyHeading) + '</h2>' +
     '<p>' + escapeHtml(privacyText) + '</p>' +
-    '<div class="docs-links"><a href="' + product.repository + '#privacy-policy">' + product.name + ' Privacy policy</a></div></section>';
+    '<div class="docs-links"><a href="' + escapeHtml(product.repository + '#privacy-policy') + '">' + escapeHtml(product.name + ' — ' + privacyHeading) + '</a></div></section>';
 
-  const body = '<a class="docs-skip" href="#docs-main">' + (id ? 'Langsung ke isi' : 'Skip to content') + '</a>' + renderSiteHeader(lang, paths) +
+  const body = '<a class="docs-skip" href="#docs-main">' + escapeHtml(id ? 'Langsung ke isi' : 'Skip to content') + '</a>' + renderSiteHeader(lang, paths) +
     '<main id="docs-main" tabindex="-1" class="product-page">' +
-    '<nav class="docs-breadcrumbs" aria-label="Breadcrumb"><a href="' + home + '">LivelyDesk</a><span aria-hidden="true">/</span><span aria-current="page">' + product.name + '</span></nav>' +
-    '<div class="product-intro hero-line"><div><p class="product-name">' + product.name + '</p><h1>' + escapeHtml(copy.heading) + '</h1><p>' + escapeHtml(copy.intro) + '</p></div><img class="product-page-icon" src="' + iconWebp + '" alt="" width="128" height="128" decoding="async" /></div>' +
-    '<p class="product-license">Windows 10/11 x64 · ' + (id ? 'Gratis' : 'Free') + ' · ' + product.license + '</p>' +
-    '<div class="product-actions"><a class="product-download motion-button" href="' + product.repository + '/releases/latest">' + (id ? 'Unduh ' : 'Download ') + product.name + '</a><a href="' + guide + '#' + copy.guideSection + '">' + (id ? 'Panduan penggunaan' : 'Read the user guide') + '</a><a href="' + product.repository + '">GitHub</a></div>' +
-    '<div data-reveal role="note" class="docs-note"><p>' + escapeHtml(copy.boundary) + '</p><p>' + (id ? 'Rilis resmi belum bertanda tangan digital (unsigned). Ikuti kebijakan keamanan perangkat dan periksa checksum SHA-256 sebelum pemasangan; jangan menonaktifkan antivirus atau proteksi Windows.' : 'Official builds are unsigned. Follow your device security policy and verify SHA-256 checksums before installing; do not disable antivirus or Windows protection.') + ' <a href="#code-signing-policy">' + (id ? 'Verifikasi rilis' : 'Release verification') + '</a>.</p></div>' +
-    '<nav data-reveal class="product-contents" aria-label="' + (id ? 'Pada halaman ini' : 'On this page') + '">' + copy.sections.map(section => '<a href="#' + section.id + '">' + escapeHtml(section.title) + '</a>').join('') + '<a href="#code-signing-policy">' + (id ? 'Verifikasi rilis' : 'Release verification') + '</a><a href="#privacy-policy">Privacy policy</a></nav>' +
+    '<nav class="docs-breadcrumbs" aria-label="' + escapeHtml(id ? 'Jejak navigasi' : 'Breadcrumb') + '"><a href="' + escapeHtml(home) + '">LivelyDesk</a><span aria-hidden="true">/</span><span aria-current="page">' + escapeHtml(product.name) + '</span></nav>' +
+    '<div class="product-intro hero-line"><div><p class="product-name">' + escapeHtml(product.name) + '</p><h1>' + escapeHtml(copy.heading) + '</h1><p>' + escapeHtml(copy.intro) + '</p></div><img class="product-page-icon" src="' + escapeHtml(iconWebp) + '" alt="" width="128" height="128" decoding="async" /></div>' +
+    '<p class="product-license">Windows 10/11 x64 · ' + escapeHtml(id ? 'Gratis' : 'Free') + ' · ' + escapeHtml(product.license) + '</p>' +
+    '<div class="product-actions"><a class="product-download motion-button" href="' + escapeHtml(product.repository + '/releases/latest') + '">' + escapeHtml((id ? 'Unduh ' : 'Download ') + product.name) + '</a><a href="' + escapeHtml(guide + '#' + copy.guideSection) + '">' + escapeHtml(id ? 'Panduan penggunaan' : 'Read the user guide') + '</a><a href="' + escapeHtml(product.repository) + '">GitHub</a></div>' +
+    '<div data-reveal role="note" class="docs-note"><p>' + escapeHtml(copy.boundary) + '</p><p>' + escapeHtml(id ? 'Rilis resmi belum bertanda tangan digital (unsigned). Ikuti kebijakan keamanan perangkat dan periksa checksum SHA-256 sebelum pemasangan; jangan menonaktifkan antivirus atau proteksi Windows.' : 'Official builds are unsigned. Follow your device security policy and verify SHA-256 checksums before installing; do not disable antivirus or Windows protection.') + ' <a href="#code-signing-policy">' + escapeHtml(id ? 'Verifikasi rilis' : 'Release verification') + '</a>.</p></div>' +
+    '<nav data-reveal class="product-contents" aria-label="' + escapeHtml(id ? 'Pada halaman ini' : 'On this page') + '">' + copy.sections.map(section => '<a href="#' + escapeHtml(section.id) + '">' + escapeHtml(section.title) + '</a>').join('') + '<a href="#code-signing-policy">' + escapeHtml(id ? 'Verifikasi rilis' : 'Release verification') + '</a><a href="#privacy-policy">' + escapeHtml(privacyHeading) + '</a></nav>' +
     previewBlock +
     '<div class="product-copy">' + sections + signingPolicy + privacyPolicy +
-    '<section data-reveal class="docs-section" id="help"><h2>' + (id ? 'Panduan dan bantuan' : 'Guides and help') + '</h2><div class="docs-links"><a href="' + guide + '#' + copy.guideSection + '">' + (id ? 'Instalasi dan penggunaan ' : 'Install and use ') + product.name + '</a><a href="' + guide + '#troubleshooting">' + (id ? 'Pemecahan masalah' : 'Troubleshooting') + '</a><a href="' + product.repository + '/issues">' + (id ? 'Laporkan masalah' : 'Report an issue') + '</a><a href="' + source.url + '">' + (id ? 'Dokumentasi sumber' : 'Source documentation') + '</a></div></section></div></main>' + renderSiteFooter(lang);
-  return {head,body};
+    '<section data-reveal class="docs-section" id="help"><h2>' + escapeHtml(id ? 'Panduan dan bantuan' : 'Guides and help') + '</h2><div class="docs-links"><a href="' + escapeHtml(guide + '#' + copy.guideSection) + '">' + escapeHtml((id ? 'Instalasi dan penggunaan ' : 'Install and use ') + product.name) + '</a><a href="' + escapeHtml(guide + '#troubleshooting') + '">' + escapeHtml(id ? 'Pemecahan masalah' : 'Troubleshooting') + '</a><a href="' + escapeHtml(product.repository + '/issues') + '">' + escapeHtml(id ? 'Laporkan masalah' : 'Report an issue') + '</a><a href="' + escapeHtml(source.url) + '">' + escapeHtml(id ? 'Dokumentasi sumber' : 'Source documentation') + '</a></div></section></div></main>' + renderSiteFooter(lang);
+  return { head, body };
 }

@@ -61,3 +61,8 @@
   .product-page { padding-top: 1.5rem; }
 }
 .product-contents a, .product-actions a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (prefers-reduced-motion: reduce) {
+  .product-gallery-btn {
+    transition: none;
+  }
+}

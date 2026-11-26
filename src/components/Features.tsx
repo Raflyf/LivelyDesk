@@ -12,8 +12,8 @@ export const Features: React.FC<FeaturesProps> = ({ t }) => {
   const secondaryCards = [
     { icon: <BatteryMedium className="w-5 h-5 text-accent-text" aria-hidden="true" />, title: items.f3Title, desc: items.f3Desc, spec: 'WallpaperLive' },
     { icon: <Layers className="w-5 h-5 text-accent-text" aria-hidden="true" />, title: items.f4Title, desc: items.f4Desc, spec: 'TransparentBar' },
-    { icon: <SlidersHorizontal className="w-5 h-5 text-accent-text" aria-hidden="true" />, title: items.f5Title, desc: items.f5Desc, spec: 'XAML Connector' },
-    { icon: <ShieldCheck className="w-5 h-5 text-accent-text" aria-hidden="true" />, title: items.f6Title, desc: items.f6Desc, spec: 'SHA-256 Local' },
+    { icon: <SlidersHorizontal className="w-5 h-5 text-accent-text" aria-hidden="true" />, title: items.f5Title, desc: items.f5Desc, spec: items.f5Spec },
+    { icon: <ShieldCheck className="w-5 h-5 text-accent-text" aria-hidden="true" />, title: items.f6Title, desc: items.f6Desc, spec: items.f6Spec },
   ];
 
   return (

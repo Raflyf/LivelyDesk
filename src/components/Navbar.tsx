@@ -13,27 +13,66 @@ interface NavbarProps {
 
 const MobileNavMenu: React.FC<{ t: Translation; lang: Language }> = ({ t, lang }) => {
   const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setOpen(false);
         toggleRef.current?.focus();
       }
     };
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (containerRef.current && event.target instanceof Node && !containerRef.current.contains(event.target)) {
+        setOpen(false);
+      }
+    };
+
+    const onFocusOut = (event: FocusEvent) => {
+      const nextTarget = event.relatedTarget;
+      if (containerRef.current && nextTarget instanceof Node && !containerRef.current.contains(nextTarget)) {
+        setOpen(false);
+      }
+    };
+
+    const desktopMedia = window.matchMedia('(min-width: 1280px)');
+    const onDesktopChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+
+    const container = containerRef.current;
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    container?.addEventListener('focusout', onFocusOut);
+    desktopMedia.addEventListener('change', onDesktopChange);
+
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+      container?.removeEventListener('focusout', onFocusOut);
+      desktopMedia.removeEventListener('change', onDesktopChange);
+    };
   }, [open]);
 
   const navigate = (id: string) => (event: React.MouseEvent) => {
+    const viaKeyboard = event.detail === 0;
     setOpen(false);
     scrollToSection(id)(event);
+    if (viaKeyboard) {
+      const target = document.getElementById(id);
+      if (target) {
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+    }
   };
 
   return (
-    <div className="xl:hidden">
+    <div ref={containerRef} className="xl:hidden">
       <button
         ref={toggleRef}
         type="button"
@@ -48,7 +87,7 @@ const MobileNavMenu: React.FC<{ t: Translation; lang: Language }> = ({ t, lang }
       {open && (
         <nav
           id="mobile-nav-menu"
-          aria-label="Mobile navigation"
+          aria-label={t.nav.mobileNavLabel}
           className="absolute left-0 right-0 top-16 z-40 border-b border-fg/15 bg-canvas px-4 py-3 shadow-lg"
         >
           <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm font-medium">
@@ -89,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({ t, lang, onToggleLang, isDark, o
           onClick={scrollToSection('top')}
           className="flex min-h-11 min-w-11 shrink-0 items-center gap-2.5 group cursor-pointer text-left"
         >
-          <img src="/favicon.svg" alt="" width="36" height="36" className="h-9 w-9 shrink-0 group-hover:scale-105 transition-transform" />
+          <img src="/favicon.svg" alt="" width="36" height="36" className="h-9 w-9 shrink-0 group-hover:scale-105 transition-transform motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
           <span className="sr-only sm:not-sr-only sm:flex sm:flex-col">
             <span className="font-display font-bold text-base tracking-tight text-fg leading-none">
               LivelyDesk
@@ -101,32 +140,32 @@ export const Navbar: React.FC<NavbarProps> = ({ t, lang, onToggleLang, isDark, o
         </button>
 
         {/* Nav Links */}
-        <nav aria-label="Section navigation" className="hidden xl:flex items-center gap-5 text-sm font-medium text-fg/80">
+        <nav aria-label={t.nav.sectionNavLabel} className="hidden xl:flex items-center gap-5 text-sm font-medium text-fg/80">
           <button
             type="button"
             onClick={scrollToSection('simulator')}
-            className="min-h-11 inline-flex items-center hover:text-accent-text transition-colors cursor-pointer"
+            className="desktop-nav-btn min-h-11 inline-flex items-center hover:text-accent-text transition-colors cursor-pointer"
           >
             {t.nav.simulator}
           </button>
           <button
             type="button"
             onClick={scrollToSection('features')}
-            className="min-h-11 inline-flex items-center hover:text-accent-text transition-colors cursor-pointer"
+            className="desktop-nav-btn min-h-11 inline-flex items-center hover:text-accent-text transition-colors cursor-pointer"
           >
             {t.nav.features}
           </button>
           <button
             type="button"
             onClick={scrollToSection('benchmark')}
-            className="min-h-11 inline-flex items-center hover:text-accent-text transition-colors cursor-pointer"
+            className="desktop-nav-btn min-h-11 inline-flex items-center hover:text-accent-text transition-colors cursor-pointer"
           >
             {t.nav.benchmark}
           </button>
           <button
             type="button"
             onClick={scrollToSection('download')}
-            className="min-h-11 inline-flex items-center hover:text-accent-text transition-colors cursor-pointer"
+            className="desktop-nav-btn min-h-11 inline-flex items-center hover:text-accent-text transition-colors cursor-pointer"
           >
             {t.nav.download}
           </button>
@@ -140,7 +179,7 @@ export const Navbar: React.FC<NavbarProps> = ({ t, lang, onToggleLang, isDark, o
             className="motion-button hidden min-h-11 min-w-11 md:inline-flex items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-fg/80 hover:text-accent-text"
           >
             <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Docs</span>
+            <span>{t.nav.docsShort}</span>
           </a>
 
           {/* Language Switcher */}

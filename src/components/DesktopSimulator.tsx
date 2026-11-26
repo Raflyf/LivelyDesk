@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { setupVideoVisibility } from '../motion';
+import { pauseSmoothScroll, resumeSmoothScroll } from '../utils/scroll';
 import { Translation } from '../types/content';
 import type { SimulatorTabKey, TelemetryStateKey } from '../types/schema';
 import { Monitor, LayoutGrid, Clock, Settings, Layers, Activity, ExternalLink, Maximize2, X, Volume2, VolumeX } from 'lucide-react';
@@ -52,11 +53,20 @@ function webpSrcSet(base: string): string {
   return `/images/opt/${base}-640-v2.webp 640w, /images/opt/${base}-1280-v2.webp 1280w`;
 }
 
+interface LightboxPayload {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}
+
 export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
   const [activeTab, setActiveTab] = useState<SimulatorTabKey>('desktop');
   const [telemetryKey, setTelemetryKey] = useState<TelemetryStateKey>('tray');
   const [videoMuted, setVideoMuted] = useState<boolean>(true);
-  const [lightboxMedia, setLightboxMedia] = useState<{ src: string; alt: string; caption: string; width: number; height: number } | null>(null);
+  const [videoPlaying, setVideoPlaying] = useState<boolean>(false);
+  const [lightboxMedia, setLightboxMedia] = useState<LightboxPayload | null>(null);
   const [indicator, setIndicator] = useState<{ left: number; top: number; width: number; height: number; ready: boolean }>({
     left: 0,
     top: 0,
@@ -68,6 +78,7 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const tabListRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
   const tabRefs = useRef<Record<SimulatorTabKey, HTMLButtonElement | null>>({
     desktop: null,
     library: null,
@@ -76,6 +87,15 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
     taskbar: null,
     telemetry: null,
   });
+
+  const openLightbox = (media: LightboxPayload) => {
+    lastTriggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setLightboxMedia(media);
+  };
+
+  const closeLightbox = () => {
+    setLightboxMedia(null);
+  };
 
   useEffect(() => {
     if (videoRef.current) return setupVideoVisibility(videoRef.current);
@@ -95,20 +115,67 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
   }, [activeTab]);
 
   useEffect(() => {
-    syncIndicator();
-    window.addEventListener('resize', syncIndicator);
-    return () => window.removeEventListener('resize', syncIndicator);
+    let rafId = 0;
+    const scheduleSync = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        syncIndicator();
+      });
+    };
+
+    scheduleSync();
+    const container = tabListRef.current;
+    let observer: ResizeObserver | undefined;
+    if (container && typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(scheduleSync);
+      observer.observe(container);
+    } else {
+      window.addEventListener('resize', scheduleSync);
+    }
+
+    let fontsActive = true;
+    document.fonts?.ready.then(() => {
+      if (fontsActive) scheduleSync();
+    }, () => {});
+
+    return () => {
+      fontsActive = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      observer?.disconnect();
+      window.removeEventListener('resize', scheduleSync);
+    };
   }, [syncIndicator]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (lightboxMedia && !dialog.open) {
-      dialog.showModal();
-    } else if (!lightboxMedia && dialog.open) {
+    if (lightboxMedia) {
+      pauseSmoothScroll();
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
       dialog.close();
+      resumeSmoothScroll();
     }
   }, [lightboxMedia]);
+
+  useEffect(() => {
+    return () => {
+      if (dialogRef.current?.open) {
+        dialogRef.current.close();
+        resumeSmoothScroll();
+      }
+    };
+  }, []);
+
+  const handleDialogClose = () => {
+    resumeSmoothScroll();
+    const trigger = lastTriggerRef.current;
+    lastTriggerRef.current = null;
+    if (trigger && trigger.isConnected) {
+      trigger.focus();
+    }
+  };
 
   const handleTabKeyDown = (currentIndex: number) => (event: React.KeyboardEvent<HTMLButtonElement>) => {
     let nextIndex: number | null = null;
@@ -258,7 +325,7 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
                   vid.muted = nextMuted;
                   setVideoMuted(nextMuted);
                 }}
-                className="inline-flex min-h-11 sm:min-h-8 items-center gap-1.5 px-2.5 py-1 rounded-lg bg-fg/5 hover:bg-fg/10 border border-fg/15 text-fg text-xs font-mono transition-colors cursor-pointer"
+                className="inline-flex min-h-11 sm:min-h-8 pointer-coarse:min-h-11 items-center gap-1.5 px-2.5 py-1 rounded-lg bg-fg/5 hover:bg-fg/10 border border-fg/15 text-fg text-xs font-mono transition-colors cursor-pointer"
               >
                 {videoMuted
                   ? <VolumeX className="w-3.5 h-3.5 text-accent-text shrink-0" aria-hidden="true" />
@@ -269,14 +336,14 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
             {activeImageSpec && (
               <button
                 type="button"
-                onClick={() => setLightboxMedia({
+                onClick={() => openLightbox({
                   src: activeImageSpec.src,
                   alt: activeImageSpec.alt,
                   caption: activeImageSpec.captionText,
                   width: activeImageSpec.width,
                   height: activeImageSpec.height,
                 })}
-                className="inline-flex min-h-11 sm:min-h-8 items-center gap-1.5 px-2.5 py-1 rounded-lg bg-fg/5 hover:bg-fg/10 border border-fg/15 text-fg text-xs font-mono transition-colors cursor-pointer"
+                className="inline-flex min-h-11 sm:min-h-8 pointer-coarse:min-h-11 items-center gap-1.5 px-2.5 py-1 rounded-lg bg-fg/5 hover:bg-fg/10 border border-fg/15 text-fg text-xs font-mono transition-colors cursor-pointer"
               >
                 <Maximize2 className="w-3.5 h-3.5 text-accent-text shrink-0" aria-hidden="true" />
                 <span>{t.simulator.inspectFull}</span>
@@ -286,7 +353,7 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
               href={repoLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 sm:min-h-0 items-center gap-1.5 text-xs text-accent-text hover:underline whitespace-nowrap"
+              className="inline-flex min-h-11 sm:min-h-0 pointer-coarse:min-h-11 items-center gap-1.5 text-xs text-accent-text hover:underline whitespace-nowrap"
             >
               <span>{t.simulator.sourceLink}</span>
               <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -314,7 +381,7 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
                     }`}
                   >
                     <span>{stateSpec.label}</span>
-                    <span className={`tabular-nums ${selected ? 'text-ink/85' : 'text-fg/65'}`}>
+                    <span className={`tabular-nums ${selected ? 'text-ink' : 'text-fg/75'}`}>
                       {stateSpec.ram}
                     </span>
                   </button>
@@ -324,19 +391,19 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
 
             <dl className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 rounded-2xl bg-canvas/70 border border-fg/10 p-3 font-mono text-xs">
               <div>
-                <dt className="text-[10px] uppercase tracking-wider text-fg/65">{t.simulator.telemetryMetricsLabel.ram}</dt>
+                <dt className="text-[10px] uppercase tracking-wider text-fg/70">{t.simulator.telemetryMetricsLabel.ram}</dt>
                 <dd className="text-sm font-bold text-fg tabular-nums mt-0.5">{activeTelemetry.ram}</dd>
               </div>
               <div>
-                <dt className="text-[10px] uppercase tracking-wider text-fg/65">{t.simulator.telemetryMetricsLabel.cpu}</dt>
+                <dt className="text-[10px] uppercase tracking-wider text-fg/70">{t.simulator.telemetryMetricsLabel.cpu}</dt>
                 <dd className="text-sm font-bold text-fg tabular-nums mt-0.5">{activeTelemetry.cpu}</dd>
               </div>
               <div>
-                <dt className="text-[10px] uppercase tracking-wider text-fg/65">{t.simulator.telemetryMetricsLabel.disk}</dt>
+                <dt className="text-[10px] uppercase tracking-wider text-fg/70">{t.simulator.telemetryMetricsLabel.disk}</dt>
                 <dd className="text-sm font-bold text-fg tabular-nums mt-0.5">{activeTelemetry.disk}</dd>
               </div>
               <div>
-                <dt className="text-[10px] uppercase tracking-wider text-fg/65">{t.simulator.telemetryMetricsLabel.net}</dt>
+                <dt className="text-[10px] uppercase tracking-wider text-fg/70">{t.simulator.telemetryMetricsLabel.net}</dt>
                 <dd className="text-sm font-bold text-fg tabular-nums mt-0.5">{activeTelemetry.net}</dd>
               </div>
             </dl>
@@ -345,18 +412,35 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
 
         {/* Lightweight WebM + Faststart MP4 Video / WebP Screenshot Stage */}
         <div className="relative rounded-2xl overflow-hidden bg-ink flex items-center justify-center border border-fg/15 aspect-video">
+          {activeTab === 'desktop' && !videoPlaying && (
+            <picture aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none select-none">
+              <source
+                type="image/webp"
+                srcSet="/images/opt/showcase-video-poster-640-v2.webp 640w, /images/opt/showcase-video-poster-1280-v2.webp 1280w"
+                sizes="(max-width: 768px) 92vw, 1080px"
+              />
+              <img
+                src="/images/opt/showcase-video-poster-1280-v2.webp"
+                alt=""
+                width={1280}
+                height={720}
+                decoding="async"
+                className="w-full h-full object-contain"
+              />
+            </picture>
+          )}
           <video
             ref={videoRef}
             hidden={activeTab !== 'desktop'}
-            poster="/images/opt/showcase-video-poster-640-v2.webp"
             preload="none"
             loop
             muted={videoMuted}
+            onPlaying={() => setVideoPlaying(true)}
             onVolumeChange={event => setVideoMuted(event.currentTarget.muted)}
             playsInline
             controls
             aria-label={t.simulator.alts.desktop}
-            className="w-full h-full object-contain select-none"
+            className="relative z-10 w-full h-full object-contain select-none bg-transparent focus-visible:outline-2 focus-visible:outline-burnt focus-visible:-outline-offset-4"
           >
             <source src="/video/wallpaperlive-showcase-v0.2.5-v2.webm" type="video/webm" />
             <source src="/video/wallpaperlive-showcase-v0.2.5-v2.mp4" type="video/mp4" />
@@ -366,15 +450,15 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
           {activeTab !== 'desktop' && activeImageSpec && (
             <button
               type="button"
-              onClick={() => setLightboxMedia({
+              onClick={() => openLightbox({
                 src: activeImageSpec.src,
                 alt: activeImageSpec.alt,
                 caption: activeImageSpec.captionText,
                 width: activeImageSpec.width,
                 height: activeImageSpec.height,
               })}
-              aria-label={t.simulator.inspectFull}
-              className="w-full h-full block cursor-zoom-in focus-visible:outline-2 focus-visible:outline-burnt"
+              aria-label={`${t.simulator.inspectFull}: ${activeImageSpec.alt}`}
+              className="w-full h-full block cursor-zoom-in focus-visible:outline-2 focus-visible:outline-burnt focus-visible:-outline-offset-4"
             >
               <picture key={activeImageSpec.src} className="w-full h-full block motion-swap">
                 <source type="image/webp" srcSet={activeImageSpec.srcSet} sizes="(max-width: 768px) 92vw, 1080px" />
@@ -412,11 +496,16 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
       {/* Native Top-Layer Lightbox Dialog (loads image only when opened) */}
       <dialog
         ref={dialogRef}
+        data-lenis-prevent
         className="lightbox-dialog"
         aria-label={t.simulator.inspectFull}
-        onCancel={() => setLightboxMedia(null)}
+        onCancel={event => {
+          event.preventDefault();
+          closeLightbox();
+        }}
+        onClose={handleDialogClose}
         onClick={event => {
-          if (event.target === dialogRef.current) setLightboxMedia(null);
+          if (event.target === dialogRef.current) closeLightbox();
         }}
       >
         {lightboxMedia && (
@@ -425,7 +514,7 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
               <p className="text-xs font-mono text-cream/85 truncate">{lightboxMedia.caption}</p>
               <button
                 type="button"
-                onClick={() => setLightboxMedia(null)}
+                onClick={closeLightbox}
                 aria-label={t.simulator.closeLightbox}
                 className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-xl bg-cream/10 hover:bg-burnt hover:text-ink text-cream transition-colors cursor-pointer shrink-0"
               >

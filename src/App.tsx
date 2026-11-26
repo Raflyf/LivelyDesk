@@ -54,18 +54,17 @@ export default function App({ initialLang = 'en', t }: { initialLang?: Language;
     document.documentElement.lang = lang;
   }, [lang]);
 
-  // Clean any #hash from address bar on mount while preserving scroll target
+  // Scroll to initial #hash target while preserving deep links in the URL
   useEffect(() => {
     if (window.location.hash) {
       let id = window.location.hash.slice(1);
       try { id = decodeURIComponent(id); } catch { /* Keep raw id when malformed. */ }
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
       let cancelled = false;
       let frame = 0;
       const runScroll = () => {
         if (cancelled) return;
         frame = window.requestAnimationFrame(() => {
-          if (!cancelled) scrollToSection(id)();
+          if (!cancelled) scrollToSection(id, true)();
         });
       };
       const fontsReady = document.fonts?.ready;

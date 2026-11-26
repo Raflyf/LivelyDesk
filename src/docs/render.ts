@@ -16,7 +16,7 @@ export function renderBlock(block: DocBlock, title: string): string {
     case 'p': return '<p>' + escapeHtml(block.text) + '</p>';
     case 'ol':
     case 'ul': return '<' + block.kind + '>' + block.items.map(item => '<li>' + escapeHtml(item) + '</li>').join('') + '</' + block.kind + '>';
-    case 'code': return '<pre class="docs-code" tabindex="0"><code class="language-' + block.language + '">' + escapeHtml(block.text) + '</code></pre>';
+    case 'code': return '<pre class="docs-code" tabindex="0"><code class="language-' + escapeHtml(block.language) + '">' + escapeHtml(block.text) + '</code></pre>';
     case 'note': return '<div role="note" class="docs-note"><strong>' + escapeHtml(block.title) + '</strong><p>' + escapeHtml(block.text) + '</p></div>';
     case 'links': return '<div class="docs-links">' + block.items.map(link => externalLink(link.label, link.url)).join('') + '</div>';
     case 'table': return '<div class="docs-table-wrap" role="region" tabindex="0" aria-label="' + escapeHtml(title) + '"><table class="docs-table"><thead><tr>' + block.headings.map(heading => '<th scope="col">' + escapeHtml(heading) + '</th>').join('') + '</tr></thead><tbody>' + block.rows.map(row => '<tr>' + row.map(cell => '<td>' + escapeHtml(cell) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
@@ -27,23 +27,30 @@ export function renderSiteHeader(lang: 'en' | 'id', paths: Record<'en' | 'id', s
   const id = lang === 'id';
   const home = id ? '/id' : '/';
   const labels = id
-    ? {home:'Beranda',docs:'Navigasi',language:'Bahasa',theme:'Mode gelap',download:'Unduh'}
-    : {home:'Home',docs:'Navigation',language:'Language',theme:'Dark mode',download:'Download'};
-  return '<header class="docs-topbar"><div class="docs-topbar-inner"><a href="' + home + '" class="docs-brand" aria-label="LivelyDesk: ' + labels.home + '"><img src="/favicon.svg" alt="" width="36" height="36" /><span>LivelyDesk</span></a>' +
-    '<nav class="docs-controls" aria-label="' + labels.docs + '"><a class="docs-home-link" href="' + home + '">' + labels.home + '</a><div class="docs-language" role="group" aria-label="' + labels.language + '">' +
-    '<a href="' + paths.id + '" hreflang="id" lang="id" data-docs-language' + (id ? ' aria-current="page"' : '') + '>ID</a>' +
-    '<a href="' + paths.en + '" hreflang="en" lang="en" data-docs-language' + (!id ? ' aria-current="page"' : '') + '>EN</a></div>' +
-    '<button type="button" role="switch" aria-checked="true" aria-label="' + labels.theme + '" data-docs-theme disabled>' +
+    ? { home: 'Beranda', docs: 'Navigasi', language: 'Bahasa', theme: 'Mode gelap', download: 'Unduh' }
+    : { home: 'Home', docs: 'Navigation', language: 'Language', theme: 'Dark mode', download: 'Download' };
+  return '<header class="docs-topbar"><div class="docs-topbar-inner"><a href="' + escapeHtml(home) + '" class="docs-brand" aria-label="' + escapeHtml('LivelyDesk: ' + labels.home) + '"><img src="/favicon.svg" alt="" width="36" height="36" /><span>LivelyDesk</span></a>' +
+    '<nav class="docs-controls" aria-label="' + escapeHtml(labels.docs) + '"><a class="docs-home-link" href="' + escapeHtml(home) + '">' + escapeHtml(labels.home) + '</a><div class="docs-language" role="group" aria-label="' + escapeHtml(labels.language) + '">' +
+    '<a href="' + escapeHtml(paths.id) + '" hreflang="id" lang="id" data-docs-language' + (id ? ' aria-current="page"' : '') + '>ID</a>' +
+    '<a href="' + escapeHtml(paths.en) + '" hreflang="en" lang="en" data-docs-language' + (!id ? ' aria-current="page"' : '') + '>EN</a></div>' +
+    '<button type="button" role="switch" aria-checked="true" aria-label="' + escapeHtml(labels.theme) + '" data-docs-theme disabled>' +
     '<svg class="docs-theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.7 13.2A9 9 0 0 1 10.8 3.3a9 9 0 1 0 9.9 9.9Z"/></svg>' +
     '<svg class="docs-theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>' +
-    '<a class="docs-download" href="' + home + '#download">' + labels.download + '</a></nav></div></header>' ;
+    '<a class="docs-download" href="' + escapeHtml(home) + '#download">' + escapeHtml(labels.download) + '</a></nav></div></header>';
 }
 
 export function renderSiteFooter(lang: 'en' | 'id') {
   const id = lang === 'id';
   const suffix = id ? '/id' : '';
   const home = id ? '/id' : '/';
-  return '<footer class="docs-footer"><div data-reveal><span>LivelyDesk</span><a href="/wallpaperlive' + suffix + '">WallpaperLive</a><a href="/transparentbar' + suffix + '">TransparentBar</a><a href="/doc' + suffix + '">' + (id ? 'Panduan' : 'User guide') + '</a><a href="' + home + '#code-signing-policy">Code signing policy</a><a href="' + home + '#privacy-policy">Privacy policy</a><a href="' + home + '#support">' + (id ? 'Dukung pengembangan' : 'Support development') + '</a><a href="#docs-main">' + (id ? 'Kembali ke atas' : 'Back to top') + '</a></div></footer>';
+  return '<footer class="docs-footer"><div data-reveal><span>LivelyDesk</span>' +
+    '<a href="' + escapeHtml('/wallpaperlive' + suffix) + '">WallpaperLive</a>' +
+    '<a href="' + escapeHtml('/transparentbar' + suffix) + '">TransparentBar</a>' +
+    '<a href="' + escapeHtml('/doc' + suffix) + '">' + escapeHtml(id ? 'Panduan' : 'User guide') + '</a>' +
+    '<a href="' + escapeHtml(home + '#code-signing-policy') + '">' + escapeHtml(id ? 'Verifikasi rilis' : 'Code signing policy') + '</a>' +
+    '<a href="' + escapeHtml(home + '#privacy-policy') + '">' + escapeHtml(id ? 'Kebijakan privasi' : 'Privacy policy') + '</a>' +
+    '<a href="' + escapeHtml(home + '#support') + '">' + escapeHtml(id ? 'Dukung pengembangan' : 'Support development') + '</a>' +
+    '<a href="#docs-main">' + escapeHtml(id ? 'Kembali ke atas' : 'Back to top') + '</a></div></footer>';
 }
 
 export function renderDocumentation(lang: 'en' | 'id') {
@@ -52,12 +59,19 @@ export function renderDocumentation(lang: 'en' | 'id') {
   const paths = { en: '/doc', id: '/doc/id' };
   const canonical = siteOrigin + paths[lang];
   const labels = id
-    ? { home: 'Beranda', docs: 'Dokumentasi', contents: 'Daftar isi', skip: 'Langsung ke panduan', language: 'Bahasa', theme: 'Mode gelap', download: 'Unduh', source: 'Sumber panduan', section: 'Tautan ke', support: 'Dukung pengembangan' }
-    : { home: 'Home', docs: 'Documentation', contents: 'On this page', skip: 'Skip to the guide', language: 'Language', theme: 'Dark mode', download: 'Download', source: 'Guide sources', section: 'Link to', support: 'Support development' };
+    ? { home: 'Beranda', docs: 'Dokumentasi', contents: 'Daftar isi', skip: 'Langsung ke panduan', language: 'Bahasa', theme: 'Mode gelap', download: 'Unduh', source: 'Sumber panduan', section: 'Tautan ke', support: 'Dukung pengembangan', breadcrumb: 'Jejak navigasi' }
+    : { home: 'Home', docs: 'Documentation', contents: 'On this page', skip: 'Skip to the guide', language: 'Language', theme: 'Dark mode', download: 'Download', source: 'Guide sources', section: 'Link to', support: 'Support development', breadcrumb: 'Breadcrumb' };
   const title = labels.docs + ' | LivelyDesk';
   const schema = {
-    '@context': 'https://schema.org', '@type': 'TechArticle', headline: content.title,
-    description: content.summary, inLanguage: lang, url: canonical,
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: content.title,
+    description: content.summary,
+    inLanguage: lang,
+    url: canonical,
+    author: { '@type': 'Person', name: 'Rafly Firmansyah', url: 'https://github.com/Raflyf' },
+    image: siteOrigin + '/images/og-livelydesk-v1.jpg',
+    dateModified: '2026-11-26',
     isPartOf: { '@type': 'WebSite', name: 'LivelyDesk', url: siteOrigin + '/' },
     citation: docSources.map(source => source.url),
   };
@@ -67,20 +81,19 @@ export function renderDocumentation(lang: 'en' | 'id') {
     '<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />',
     '<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />',
     '<script id="theme-init">try{document.documentElement.dataset.theme=localStorage.getItem(\'theme\')===\'light\'?\'light\':\'dark\'}catch{document.documentElement.dataset.theme=\'dark\'}</script>',
-    '<link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-v2.woff2" crossorigin />',
     '<link rel="preload" as="font" type="font/woff2" href="/fonts/bricolage-grotesque-latin-v2.woff2" crossorigin />',
-    '<link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono-latin-v2.woff2" crossorigin />',
+    '<link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-v2.woff2" crossorigin />',
   ].join('\n');
   const toc = (Object.entries(content.groups) as [DocGroup, string][]).map(([group, name]) =>
     '<div data-reveal class="docs-toc-group"><p class="docs-toc-title">' + escapeHtml(name) + '</p><ul>' + content.sections.filter(section => section.group === group).map(section => '<li><a href="#' + escapeHtml(section.id) + '">' + escapeHtml(section.title) + '</a></li>').join('') + '</ul></div>'
   ).join('');
   const sections = content.sections.map(section => '<section data-reveal id="' + escapeHtml(section.id) + '" class="docs-section"><h2>' + escapeHtml(section.title) + '<a class="docs-heading-link" href="#' + escapeHtml(section.id) + '" aria-label="' + escapeHtml(labels.section + ' ' + section.title) + '">#</a></h2>' + section.blocks.map(block => renderBlock(block, section.title)).join('') + '</section>').join('\n');
   const body =
-    '<a class="docs-skip" href="#docs-main">' + labels.skip + '</a>' +
-    renderSiteHeader(lang, {en:'/doc',id:'/doc/id'}) +
-    '<div class="docs-layout"><aside class="docs-sidebar" data-lenis-prevent-wheel><details class="docs-contents" open><summary>' + labels.contents + '</summary><nav aria-label="' + labels.contents + '">' + toc + '</nav></details></aside>' +
-    '<main id="docs-main" tabindex="-1" class="docs-main"><nav class="docs-breadcrumbs" aria-label="Breadcrumb"><a href="' + (id ? '/id' : '/') + '">' + labels.home + '</a><span aria-hidden="true">/</span><span aria-current="page">' + labels.docs + '</span></nav>' +
-    '<div class="docs-intro hero-line"><h1>' + escapeHtml(content.title) + '</h1><p>' + escapeHtml(content.summary) + '</p><div class="docs-source-list"><span>' + labels.source + ':</span>' + docSources.map(source => externalLink(source.name + ' README', source.url)).join('') + '</div></div>' +
+    '<a class="docs-skip" href="#docs-main">' + escapeHtml(labels.skip) + '</a>' +
+    renderSiteHeader(lang, { en: '/doc', id: '/doc/id' }) +
+    '<div class="docs-layout"><aside class="docs-sidebar" data-lenis-prevent-wheel><details class="docs-contents" open><summary>' + escapeHtml(labels.contents) + '</summary><nav aria-label="' + escapeHtml(labels.contents) + '">' + toc + '</nav></details></aside>' +
+    '<main id="docs-main" tabindex="-1" class="docs-main"><nav class="docs-breadcrumbs" aria-label="' + escapeHtml(labels.breadcrumb) + '"><a href="' + escapeHtml(id ? '/id' : '/') + '">' + escapeHtml(labels.home) + '</a><span aria-hidden="true">/</span><span aria-current="page">' + escapeHtml(labels.docs) + '</span></nav>' +
+    '<div class="docs-intro hero-line"><h1>' + escapeHtml(content.title) + '</h1><p>' + escapeHtml(content.summary) + '</p><div class="docs-source-list"><span>' + escapeHtml(labels.source) + ':</span>' + docSources.map(source => externalLink(source.name + ' README', source.url)).join('') + '</div></div>' +
     sections + '</main></div>' +
     renderSiteFooter(lang);
   return { head, body };

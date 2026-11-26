@@ -18,10 +18,10 @@ export const FAQ: React.FC<FAQProps> = ({ t }) => {
 
   return (
     <section id="faq" className="py-16 md:py-20 px-4 sm:px-6 max-w-4xl mx-auto">
-      
+
       <div data-reveal className="text-center mb-12 space-y-2">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-fg/5 border border-fg/10 text-xs font-mono text-fg">
-          <HelpCircle className="w-3.5 h-3.5 text-accent-text" />
+          <HelpCircle className="w-3.5 h-3.5 text-accent-text" aria-hidden="true" />
           <span>{t.faq.badge}</span>
         </div>
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-fg tracking-tight">
@@ -36,21 +36,24 @@ export const FAQ: React.FC<FAQProps> = ({ t }) => {
             data-reveal
             className="bg-surface rounded-2xl border border-fg/8 overflow-hidden transition-colors shadow-xs"
           >
-            <button
-              type="button"
-              id={`faq-question-${idx}`}
-              aria-expanded={openIdx === idx}
-              aria-controls={`faq-answer-${idx}`}
-              onClick={() => setOpenIdx(openIdx === idx ? null : idx)}
-              className="w-full p-5 text-left flex items-center justify-between gap-4 font-display font-bold text-base text-fg hover:text-accent-text transition-colors"
-            >
-              <span>{item.q}</span>
-              <ChevronDown
-                className={`w-4 h-4 shrink-0 transition-transform duration-200 text-fg/70 ${
-                  openIdx === idx ? 'rotate-180 text-accent-text' : ''
-                }`}
-              />
-            </button>
+            <h3 className="m-0">
+              <button
+                type="button"
+                id={`faq-question-${idx}`}
+                aria-expanded={openIdx === idx}
+                aria-controls={`faq-answer-${idx}`}
+                onClick={() => setOpenIdx(openIdx === idx ? null : idx)}
+                className="w-full p-5 text-left flex items-center justify-between gap-4 font-display font-bold text-base text-fg hover:text-accent-text transition-colors cursor-pointer"
+              >
+                <span>{item.q}</span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={`faq-chevron w-4 h-4 shrink-0 transition-transform duration-200 text-fg/70 ${
+                    openIdx === idx ? 'rotate-180 text-accent-text' : ''
+                  }`}
+                />
+              </button>
+            </h3>
 
             <div
               id={`faq-answer-${idx}`}

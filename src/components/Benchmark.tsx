@@ -11,6 +11,7 @@ const MAX_RAM_MB = 449.8;
 export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
   const [split, setSplit] = useState<number>(50);
   const stageRef = useRef<HTMLDivElement>(null);
+  const touchStateRef = useRef<{ pointerId: number; startX: number; startY: number; dragging: boolean } | null>(null);
 
   const updateSplitFromPointer = (clientX: number) => {
     const stage = stageRef.current;
@@ -23,14 +24,50 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if ((event.target as HTMLElement).closest('input')) return;
+    if (event.pointerType === 'touch') {
+      touchStateRef.current = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        dragging: false,
+      };
+      return;
+    }
     event.currentTarget.setPointerCapture(event.pointerId);
     updateSplitFromPointer(event.clientX);
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'touch') {
+      const state = touchStateRef.current;
+      if (!state || state.pointerId !== event.pointerId) return;
+      if (!state.dragging) {
+        const dx = event.clientX - state.startX;
+        const dy = event.clientY - state.startY;
+        if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+          state.dragging = true;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          updateSplitFromPointer(event.clientX);
+        } else if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+          touchStateRef.current = null;
+        }
+        return;
+      }
+      updateSplitFromPointer(event.clientX);
+      return;
+    }
     if (event.buttons === 0 && event.pointerType === 'mouse') return;
     if (event.currentTarget.hasPointerCapture(event.pointerId) || event.buttons === 1) {
       updateSplitFromPointer(event.clientX);
+    }
+  };
+
+  const handlePointerEnd = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (touchStateRef.current?.pointerId === event.pointerId) {
+      touchStateRef.current = null;
+    }
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
     }
   };
 
@@ -76,6 +113,8 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
             ref={stageRef}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerEnd}
+            onPointerCancel={handlePointerEnd}
             style={{ '--split': `${split}%` } as React.CSSProperties}
             className="compare-stage rounded-2xl border border-fg/15 bg-ink aspect-video cursor-ew-resize"
           >
@@ -119,14 +158,14 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
               </picture>
             </div>
 
-            {/* Corner Metric Labels (stay inside dark viewport so they retain crisp contrast) */}
-            <div className="hidden sm:block pointer-events-none absolute bottom-3 left-3 z-10 max-w-[44%] rounded-lg bg-ink/90 border border-cream/20 px-2.5 py-1.5 font-mono text-xs">
-              <span className="block text-burnt font-bold">{t.benchmark.compare.beforeLabel}</span>
+            {/* Corner Metric Labels (opaque dark pill with high-contrast accent) */}
+            <div className="hidden sm:block pointer-events-none absolute bottom-3 left-3 z-10 max-w-[44%] rounded-lg bg-ink border border-cream/25 px-2.5 py-1.5 font-mono text-xs">
+              <span className="block text-[#F28C5E] font-bold">{t.benchmark.compare.beforeLabel}</span>
               <span className="block text-cream tabular-nums truncate">{t.benchmark.compare.beforeMetric}</span>
             </div>
 
-            <div className="hidden sm:block pointer-events-none absolute bottom-3 right-3 z-10 max-w-[44%] rounded-lg bg-ink/90 border border-cream/20 px-2.5 py-1.5 font-mono text-xs text-right">
-              <span className="block text-burnt font-bold">{t.benchmark.compare.afterLabel}</span>
+            <div className="hidden sm:block pointer-events-none absolute bottom-3 right-3 z-10 max-w-[44%] rounded-lg bg-ink border border-cream/25 px-2.5 py-1.5 font-mono text-xs text-right">
+              <span className="block text-[#F28C5E] font-bold">{t.benchmark.compare.afterLabel}</span>
               <span className="block text-cream tabular-nums truncate">{t.benchmark.compare.afterMetric}</span>
             </div>
 
@@ -154,14 +193,18 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
             <label htmlFor="cache-compare-range" className="sr-only">
               {t.benchmark.compare.sliderAriaLabel}
             </label>
+            <p id="cache-compare-desc" className="sr-only">
+              {t.benchmark.compare.beforeAlt}. {t.benchmark.compare.afterAlt}.
+            </p>
             <input
               id="cache-compare-range"
               type="range"
-              min={0}
-              max={100}
+              min={4}
+              max={96}
               value={split}
               onChange={event => setSplit(Number(event.target.value))}
-              aria-label={t.benchmark.compare.sliderAriaLabel}
+              aria-describedby="cache-compare-desc"
+              aria-valuetext={`${split}% ${t.benchmark.compare.beforeLabel}, ${100 - split}% ${t.benchmark.compare.afterLabel}`}
               className="compare-range flex-1 min-h-11"
             />
             <div className="flex flex-wrap gap-2 shrink-0">

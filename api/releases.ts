@@ -10,8 +10,35 @@ export interface ReleasePayload {
   downloads: number | null;
 }
 
+interface FetchResult {
+  payload: ReleasePayload;
+  cacheControl: string;
+  memoryTtlMs: number;
+}
+
+interface CacheEntry {
+  payload: ReleasePayload;
+  cacheControl: string;
+  expiresAt: number;
+}
+
 const ALLOWED_REPOS = new Set<ProductRepo>(['WallpaperLive', 'TransparentBar']);
-const MAX_RELEASE_PAGES = 20;
+const ALLOWED_ASSET_HOSTS = new Set<string>([
+  'github.com',
+  'objects.githubusercontent.com',
+  'release-assets.githubusercontent.com',
+]);
+const TAG_NAME_RE = /^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+const ASSET_EXT_RE = /\.(?:msi|exe|txt|zip)$/i;
+const MAX_RELEASE_PAGES = 10;
+const TOTAL_BUDGET_MS = 8000;
+const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
+const MEMORY_TTL_MS = 60_000;
+const FALLBACK_MEMORY_TTL_MS = 15_000;
+const MAX_ASSET_REDIRECTS = 3;
+
+const responseCache = new Map<ProductRepo, CacheEntry>();
+const inflight = new Map<ProductRepo, Promise<FetchResult>>();
 
 function record(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
@@ -20,18 +47,58 @@ function record(value: unknown): Record<string, unknown> {
   return value as Record<string, unknown>;
 }
 
+function validateTagName(value: unknown): string {
+  if (typeof value !== 'string') throw new Error('Invalid release tag');
+  const trimmed = value.trim();
+  if (!trimmed || trimmed.includes('..') || !TAG_NAME_RE.test(trimmed)) {
+    throw new Error('Invalid release tag format');
+  }
+  return trimmed;
+}
+
 function safeDownloadUrl(repo: ProductRepo, href: unknown): string {
   if (typeof href !== 'string') throw new Error('Invalid download URL');
   const url = new URL(href);
+  const expectedPrefix = `/Raflyf/${repo}/releases/download/`;
   if (
     url.protocol !== 'https:' ||
-    url.hostname !== 'github.com' ||
-    url.username ||
-    url.password ||
-    !url.pathname.startsWith('/Raflyf/' + repo + '/releases/download/')
+    url.port !== '' ||
+    url.host !== 'github.com' ||
+    url.username !== '' ||
+    url.password !== '' ||
+    url.search !== '' ||
+    url.hash !== '' ||
+    !url.pathname.startsWith(expectedPrefix)
   ) {
     throw new Error('Unexpected download URL');
   }
+
+  const remainder = url.pathname.slice(expectedPrefix.length);
+  if (!remainder || remainder.includes('..') || remainder.includes('\\')) {
+    throw new Error('Invalid download path');
+  }
+  const segments = remainder.split('/');
+  if (segments.length !== 2 || !segments[0] || !segments[1]) {
+    throw new Error('Invalid download path segments');
+  }
+  let decodedTag: string;
+  let decodedFile: string;
+  try {
+    decodedTag = decodeURIComponent(segments[0]);
+    decodedFile = decodeURIComponent(segments[1]);
+  } catch {
+    throw new Error('Malformed download path encoding');
+  }
+  validateTagName(decodedTag);
+  if (
+    decodedFile.includes('/') ||
+    decodedFile.includes('\\') ||
+    decodedFile.includes('..') ||
+    !ASSET_EXT_RE.test(decodedFile)
+  ) {
+    throw new Error('Disallowed asset filename');
+  }
+
   return url.href;
 }
 
@@ -49,26 +116,77 @@ function githubHeaders(): Record<string, string> {
   return headers;
 }
 
+async function readBoundedText(response: Response, maxBytes: number): Promise<string> {
+  const contentLength = response.headers.get('content-length');
+  if (contentLength !== null) {
+    const parsed = Number(contentLength);
+    if (Number.isFinite(parsed) && parsed > maxBytes) {
+      await response.body?.cancel();
+      throw new Error('Upstream response exceeds byte limit');
+    }
+  }
+
+  if (!response.body) {
+    const text = await response.text();
+    if (new TextEncoder().encode(text).byteLength > maxBytes) {
+      throw new Error('Upstream response exceeds byte limit');
+    }
+    return text;
+  }
+
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (value) {
+        totalBytes += value.byteLength;
+        if (totalBytes > maxBytes) {
+          await reader.cancel();
+          throw new Error('Upstream response exceeds byte limit');
+        }
+        chunks.push(value);
+      }
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const merged = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    merged.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(merged);
+}
+
 async function githubJson(url: string, signal: AbortSignal): Promise<unknown> {
   const response = await fetch(url, {
-    signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]),
+    redirect: 'manual',
+    signal,
     headers: githubHeaders(),
   });
-  if (!response.ok) throw new Error('GitHub HTTP ' + response.status);
-  return response.json();
+  if (!response.ok) {
+    await response.body?.cancel();
+    throw new Error('GitHub HTTP ' + response.status);
+  }
+  const text = await readBoundedText(response, MAX_RESPONSE_BYTES);
+  return JSON.parse(text);
 }
 
 function parseApiRelease(repo: ProductRepo, value: unknown): Omit<ReleasePayload, 'downloads'> {
   const release = record(value);
   if (
-    typeof release.tag_name !== 'string' ||
-    !release.tag_name.trim() ||
     release.draft !== false ||
     release.prerelease !== false ||
     !Array.isArray(release.assets)
   ) {
     throw new Error('Invalid latest stable release');
   }
+  const version = validateTagName(release.tag_name);
   const assets = release.assets.map(record);
   const installer = assets.find(
     asset => typeof asset.name === 'string' && /(?:setup|installer).*\.(?:msi|exe)$/i.test(asset.name),
@@ -99,7 +217,7 @@ function parseApiRelease(repo: ProductRepo, value: unknown): Omit<ReleasePayload
 
   return {
     status: 'ready',
-    version: release.tag_name,
+    version,
     downloadUrl,
     sizeMb,
     portableUrl,
@@ -126,24 +244,46 @@ async function sumDownloads(repo: ProductRepo, signal: AbortSignal): Promise<num
           throw new Error('Invalid download count');
         }
         total += asset.download_count;
+        if (!Number.isSafeInteger(total) || total < 0) {
+          throw new Error('Download count out of safe range');
+        }
       }
     }
-    if (releases.length < 100) return total;
+    if (releases.length < 100) break;
+  }
+  if (!Number.isSafeInteger(total) || total < 0) {
+    throw new Error('Invalid total download count');
   }
   return total;
 }
 
-async function resolveAssetSizeMb(url: string, signal: AbortSignal): Promise<string | null> {
+async function resolveAssetSizeMb(initialUrl: string, signal: AbortSignal): Promise<string | null> {
   try {
-    const res = await fetch(url, {
-      method: 'HEAD',
-      redirect: 'follow',
-      signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
-      headers: { 'User-Agent': 'LivelyDesk-Release-Proxy' },
-    });
-    if (!res.ok) return null;
-    const len = Number(res.headers.get('content-length'));
-    return Number.isSafeInteger(len) && len > 0 ? formatSizeMb(len) : null;
+    let currentUrl = initialUrl;
+    for (let hop = 0; hop <= MAX_ASSET_REDIRECTS; hop++) {
+      const parsed = new URL(currentUrl);
+      if (parsed.protocol !== 'https:' || parsed.port !== '' || !ALLOWED_ASSET_HOSTS.has(parsed.host)) {
+        return null;
+      }
+      const res = await fetch(parsed.href, {
+        method: 'HEAD',
+        redirect: 'manual',
+        signal,
+        headers: { 'User-Agent': 'LivelyDesk-Release-Proxy' },
+      });
+      if (res.status >= 300 && res.status < 400) {
+        const nextLocation = res.headers.get('location');
+        await res.body?.cancel();
+        if (!nextLocation) return null;
+        currentUrl = new URL(nextLocation, parsed).href;
+        continue;
+      }
+      await res.body?.cancel();
+      if (!res.ok) return null;
+      const len = Number(res.headers.get('content-length'));
+      return Number.isSafeInteger(len) && len > 0 ? formatSizeMb(len) : null;
+    }
+    return null;
   } catch {
     return null;
   }
@@ -153,24 +293,42 @@ async function fetchWebFallback(repo: ProductRepo, signal: AbortSignal): Promise
   const latestRes = await fetch(`https://github.com/Raflyf/${repo}/releases/latest`, {
     method: 'HEAD',
     redirect: 'manual',
-    signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
+    signal,
     headers: { 'User-Agent': 'LivelyDesk-Release-Proxy' },
   });
   const location = latestRes.headers.get('location');
+  await latestRes.body?.cancel();
   if (!location) throw new Error('Missing release redirect location');
-  const tagMatch = /\/releases\/tag\/([^/?#]+)$/.exec(location);
-  if (!tagMatch) throw new Error('Unexpected release redirect location');
-  const version = decodeURIComponent(tagMatch[1]);
+
+  const redirectUrl = new URL(location, 'https://github.com');
+  const expectedTagPrefix = `/Raflyf/${repo}/releases/tag/`;
+  if (
+    redirectUrl.protocol !== 'https:' ||
+    redirectUrl.port !== '' ||
+    redirectUrl.host !== 'github.com' ||
+    !redirectUrl.pathname.startsWith(expectedTagPrefix)
+  ) {
+    throw new Error('Unexpected release redirect location');
+  }
+  const rawTag = redirectUrl.pathname.slice(expectedTagPrefix.length);
+  if (!rawTag || rawTag.includes('/')) {
+    throw new Error('Unexpected release tag redirect');
+  }
+  const version = validateTagName(decodeURIComponent(rawTag));
 
   const assetsRes = await fetch(
     `https://github.com/Raflyf/${repo}/releases/expanded_assets/${encodeURIComponent(version)}`,
     {
-      signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
+      redirect: 'manual',
+      signal,
       headers: { 'User-Agent': 'LivelyDesk-Release-Proxy' },
     },
   );
-  if (!assetsRes.ok) throw new Error('Expanded assets HTTP ' + assetsRes.status);
-  const html = await assetsRes.text();
+  if (!assetsRes.ok) {
+    await assetsRes.body?.cancel();
+    throw new Error('Expanded assets HTTP ' + assetsRes.status);
+  }
+  const html = await readBoundedText(assetsRes, MAX_RESPONSE_BYTES);
 
   const prefix = `/Raflyf/${repo}/releases/download/${encodeURIComponent(version)}/`;
   const hrefs: string[] = [];
@@ -200,49 +358,131 @@ async function fetchWebFallback(repo: ProductRepo, signal: AbortSignal): Promise
   };
 }
 
+async function fetchReleaseWithBudget(repo: ProductRepo): Promise<FetchResult> {
+  const budgetController = new AbortController();
+  const timeout = setTimeout(() => budgetController.abort(new Error('Upstream budget exceeded')), TOTAL_BUDGET_MS);
+
+  try {
+    try {
+      const [latest, downloads] = await Promise.all([
+        githubJson(`https://api.github.com/repos/Raflyf/${repo}/releases/latest`, budgetController.signal).then(data =>
+          parseApiRelease(repo, data),
+        ),
+        sumDownloads(repo, budgetController.signal).catch(() => null),
+      ]);
+      const payload: ReleasePayload = { ...latest, downloads };
+      const hasAssets = payload.downloadUrl !== null || payload.portableUrl !== null;
+      if (!hasAssets) {
+        return { payload, cacheControl: 'no-store', memoryTtlMs: 0 };
+      }
+      const cacheControl =
+        downloads !== null
+          ? 'public, max-age=120, s-maxage=300, stale-while-revalidate=1800'
+          : 'public, max-age=60, s-maxage=180, stale-while-revalidate=600';
+      return { payload, cacheControl, memoryTtlMs: MEMORY_TTL_MS };
+    } catch (apiError) {
+      if (budgetController.signal.aborted) throw apiError;
+      const fallbackPayload = await fetchWebFallback(repo, budgetController.signal);
+      const hasAssets = fallbackPayload.downloadUrl !== null || fallbackPayload.portableUrl !== null;
+      if (!hasAssets) {
+        return { payload: fallbackPayload, cacheControl: 'no-store', memoryTtlMs: 0 };
+      }
+      return {
+        payload: fallbackPayload,
+        cacheControl: 'public, max-age=30, s-maxage=30',
+        memoryTtlMs: FALLBACK_MEMORY_TTL_MS,
+      };
+    }
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function getOrFetchRelease(repo: ProductRepo): Promise<FetchResult> {
+  const existing = inflight.get(repo);
+  if (existing) return existing;
+
+  const task = fetchReleaseWithBudget(repo)
+    .then(result => {
+      if (result.memoryTtlMs > 0) {
+        responseCache.set(repo, {
+          payload: result.payload,
+          cacheControl: result.cacheControl,
+          expiresAt: Date.now() + result.memoryTtlMs,
+        });
+      }
+      return result;
+    })
+    .finally(() => {
+      inflight.delete(repo);
+    });
+
+  inflight.set(repo, task);
+  return task;
+}
+
+function raceWithSignal<T>(promise: Promise<T>, signal?: AbortSignal): Promise<T> {
+  if (!signal) return promise;
+  if (signal.aborted) return Promise.reject(signal.reason ?? new Error('Request aborted'));
+  return new Promise<T>((resolve, reject) => {
+    const onAbort = () => reject(signal.reason ?? new Error('Request aborted'));
+    signal.addEventListener('abort', onAbort, { once: true });
+    promise.then(
+      value => {
+        signal.removeEventListener('abort', onAbort);
+        resolve(value);
+      },
+      err => {
+        signal.removeEventListener('abort', onAbort);
+        reject(err);
+      },
+    );
+  });
+}
+
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+};
+
 export async function GET(request: Request): Promise<Response> {
   const url = new URL(request.url);
-  const repoParam = url.searchParams.get('repo');
-  if (!repoParam || !ALLOWED_REPOS.has(repoParam as ProductRepo)) {
+  const params = [...url.searchParams.entries()];
+  if (params.length !== 1 || params[0][0] !== 'repo') {
+    return Response.json(
+      { error: 'Invalid query parameters' },
+      { status: 400, headers: { 'Cache-Control': 'no-store', ...SECURITY_HEADERS } },
+    );
+  }
+
+  const repoParam = params[0][1];
+  if (!ALLOWED_REPOS.has(repoParam as ProductRepo)) {
     return Response.json(
       { error: 'Invalid repository parameter' },
-      { status: 400, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } },
+      { status: 400, headers: { 'Cache-Control': 'no-store', ...SECURITY_HEADERS } },
     );
   }
   const repo = repoParam as ProductRepo;
 
-  try {
-    const [latest, downloads] = await Promise.all([
-      githubJson(`https://api.github.com/repos/Raflyf/${repo}/releases/latest`, request.signal).then(data =>
-        parseApiRelease(repo, data),
-      ),
-      sumDownloads(repo, request.signal).catch(() => null),
-    ]);
-    const payload: ReleasePayload = { ...latest, downloads };
-    const cacheHeader =
-      downloads !== null
-        ? 'public, max-age=120, s-maxage=300, stale-while-revalidate=1800'
-        : 'public, max-age=60, s-maxage=180, stale-while-revalidate=600';
-    return Response.json(payload, {
+  const cached = responseCache.get(repo);
+  if (cached && cached.expiresAt > Date.now()) {
+    return Response.json(cached.payload, {
       status: 200,
-      headers: { 'Cache-Control': cacheHeader, 'X-Content-Type-Options': 'nosniff' },
+      headers: { 'Cache-Control': cached.cacheControl, ...SECURITY_HEADERS },
     });
-  } catch (apiError) {
-    try {
-      const fallbackPayload = await fetchWebFallback(repo, request.signal);
-      return Response.json(fallbackPayload, {
-        status: 200,
-        headers: {
-          'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=900',
-          'X-Content-Type-Options': 'nosniff',
-        },
-      });
-    } catch (fallbackError) {
-      console.error('Release proxy failed for', repo, apiError, fallbackError);
-      return Response.json(
-        { error: 'Release metadata unavailable' },
-        { status: 502, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } },
-      );
-    }
+  }
+
+  try {
+    const result = await raceWithSignal(getOrFetchRelease(repo), request.signal);
+    return Response.json(result.payload, {
+      status: 200,
+      headers: { 'Cache-Control': result.cacheControl, ...SECURITY_HEADERS },
+    });
+  } catch (error) {
+    console.error('Release proxy failed for', repo, error);
+    return Response.json(
+      { error: 'Release metadata unavailable' },
+      { status: 502, headers: { 'Cache-Control': 'no-store', ...SECURITY_HEADERS } },
+    );
   }
 }

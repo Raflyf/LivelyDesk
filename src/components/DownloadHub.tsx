@@ -45,10 +45,10 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
         <div data-reveal className="motion-card bg-surface p-6 sm:p-7 lg:p-8 rounded-3xl border border-fg/10 flex flex-col justify-between shadow-xs hover:border-burnt/40">
           <div>
             <div className="flex items-center justify-between gap-2 mb-4">
-              <span className="px-3 py-1 rounded-full bg-inverse text-on-inverse text-xs font-mono font-semibold">
+              <span className="px-3 py-1 rounded-full bg-inverse text-on-inverse text-xs font-mono font-semibold whitespace-nowrap">
                 {wl.version ? `${wl.version} ${t.download.latest}` : statusLabel(wl.status)}
               </span>
-              <span className="text-xs font-mono text-fg/70 shrink-0">GPL-3.0 License</span>
+              <span className="text-xs font-mono text-fg/70 shrink-0">{t.download.wpLicense}</span>
             </div>
 
             <div className="flex items-center gap-4 mb-4">
@@ -109,15 +109,19 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
               <span>{wl.portableUrl ? `${t.download.portableBtn}${wl.portableSizeMb ? ` (${wl.portableSizeMb})` : ''}` : t.download.wpChecksumBtn}</span>
             </a>
 
-            {/* Release version, size, and download count */}
-            <div className="text-center py-0.5">
+            {/* Release version, size, and download count (fixed height to prevent CLS) */}
+            <div className="text-center py-0.5 min-h-[2.75rem] flex flex-col justify-center">
               {wl.version && (
                 <div className="text-[11px] text-fg/70 font-mono">
                   {t.download.version} {wl.version.replace(/^v/, '')}{wl.sizeMb && <>, {t.download.about} {wl.sizeMb}</>}.
                 </div>
               )}
               <div className="text-xs font-mono text-fg/80 mt-0.5">
-                {wl.downloads !== null ? <><strong className="text-fg font-bold text-sm tabular-nums">{wl.downloads.toLocaleString(numberLocale)}</strong> {t.download.downloadsSoFar}</> : t.download.downloadsUnavailable}
+                {wl.downloads !== null
+                  ? <><strong className="text-fg font-bold text-sm tabular-nums">{wl.downloads.toLocaleString(numberLocale)}</strong> {t.download.downloadsSoFar}</>
+                  : wl.status === 'loading'
+                    ? t.download.releaseLoading
+                    : t.download.downloadsUnavailable}
               </div>
             </div>
 
@@ -128,7 +132,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
                 rel="noopener noreferrer"
                 className="min-h-11 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-fg/5 hover:bg-fg/10 text-fg border border-fg/15 text-xs font-medium transition-colors"
               >
-                <span>Releases</span>
+                <span>{t.download.releasesBtn}</span>
                 <ExternalLink className="w-3 h-3 text-fg/70" aria-hidden="true" />
               </a>
 
@@ -149,10 +153,10 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
         <div data-reveal className="motion-card bg-surface p-6 sm:p-7 lg:p-8 rounded-3xl border border-fg/10 flex flex-col justify-between shadow-xs hover:border-burnt/40">
           <div>
             <div className="flex items-center justify-between gap-2 mb-4">
-              <span className="px-3 py-1 rounded-full bg-burnt text-ink text-xs font-mono font-semibold">
+              <span className="px-3 py-1 rounded-full bg-burnt text-ink text-xs font-mono font-semibold whitespace-nowrap">
                 {tb.version ? `${tb.version} ${t.download.latest}` : statusLabel(tb.status)}
               </span>
-              <span className="text-xs font-mono text-fg/70 shrink-0">MIT License</span>
+              <span className="text-xs font-mono text-fg/70 shrink-0">{t.download.tbLicense}</span>
             </div>
 
             <div className="flex items-center gap-4 mb-4">
@@ -208,15 +212,19 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
               <span>{t.download.portableBtn}{tb.portableSizeMb ? ` (${tb.portableSizeMb})` : ''}</span>
             </a>
 
-            {/* Release version, size, and download count */}
-            <div className="text-center py-0.5">
+            {/* Release version, size, and download count (fixed height to prevent CLS) */}
+            <div className="text-center py-0.5 min-h-[2.75rem] flex flex-col justify-center">
               {tb.version && (
                 <div className="text-[11px] text-fg/70 font-mono">
                   {t.download.version} {tb.version.replace(/^v/, '')}{tb.sizeMb && <>, {t.download.about} {tb.sizeMb}</>}.
                 </div>
               )}
               <div className="text-xs font-mono text-fg/80 mt-0.5">
-                {tb.downloads !== null ? <><strong className="text-fg font-bold text-sm tabular-nums">{tb.downloads.toLocaleString(numberLocale)}</strong> {t.download.downloadsSoFar}</> : t.download.downloadsUnavailable}
+                {tb.downloads !== null
+                  ? <><strong className="text-fg font-bold text-sm tabular-nums">{tb.downloads.toLocaleString(numberLocale)}</strong> {t.download.downloadsSoFar}</>
+                  : tb.status === 'loading'
+                    ? t.download.releaseLoading
+                    : t.download.downloadsUnavailable}
               </div>
             </div>
 
@@ -227,7 +235,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
                 rel="noopener noreferrer"
                 className="min-h-11 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-fg/5 hover:bg-fg/10 text-fg border border-fg/15 text-xs font-medium transition-colors"
               >
-                <span>Releases</span>
+                <span>{t.download.releasesBtn}</span>
                 <ExternalLink className="w-3 h-3 text-fg/70" aria-hidden="true" />
               </a>
 
@@ -285,17 +293,17 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
               href="https://github.com/Raflyf/WallpaperLive#code-signing-policy"
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-11 sm:min-h-0 inline-flex items-center text-accent-text underline underline-offset-2"
+              className="min-h-11 sm:min-h-0 pointer-coarse:min-h-11 inline-flex items-center text-accent-text underline underline-offset-2"
             >
-              WallpaperLive verification
+              {t.download.wpVerificationLink}
             </a>
             <a
               href="https://github.com/Raflyf/TransparentBar#code-signing-policy"
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-11 sm:min-h-0 inline-flex items-center text-accent-text underline underline-offset-2"
+              className="min-h-11 sm:min-h-0 pointer-coarse:min-h-11 inline-flex items-center text-accent-text underline underline-offset-2"
             >
-              TransparentBar policy
+              {t.download.tbPolicyLink}
             </a>
           </div>
         </article>
@@ -317,23 +325,26 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
             <p>
               <strong className="text-fg">{t.download.privacyTbLabel}</strong> {t.download.privacyTbText}
             </p>
+            <p>
+              <strong className="text-fg">{t.download.privacyWebLabel}</strong> {t.download.privacyWebText}
+            </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:gap-y-2 pt-3 mt-4 border-t border-fg/10 md:min-h-[3.5rem] lg:min-h-0 font-mono text-[11px]">
             <a
               href="https://github.com/Raflyf/WallpaperLive#privacy-policy"
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-11 sm:min-h-0 inline-flex items-center text-accent-text underline underline-offset-2"
+              className="min-h-11 sm:min-h-0 pointer-coarse:min-h-11 inline-flex items-center text-accent-text underline underline-offset-2"
             >
-              WallpaperLive privacy
+              {t.download.wpPrivacyLink}
             </a>
             <a
               href="https://github.com/Raflyf/TransparentBar#privacy-policy"
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-11 sm:min-h-0 inline-flex items-center text-accent-text underline underline-offset-2"
+              className="min-h-11 sm:min-h-0 pointer-coarse:min-h-11 inline-flex items-center text-accent-text underline underline-offset-2"
             >
-              TransparentBar privacy
+              {t.download.tbPrivacyLink}
             </a>
           </div>
         </article>

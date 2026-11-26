@@ -21,25 +21,75 @@ export const emptyRelease: ReleaseState = {
   downloads: null,
 };
 
+const TAG_NAME_RE = /^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+const ASSET_EXT_RE = /\.(?:msi|exe|txt|zip)$/i;
+const MAX_FALLBACK_PAGES = 5;
+const FETCH_TIMEOUT_MS = 8000;
+
 function record(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Invalid GitHub release response');
   return value as Record<string, unknown>;
 }
 
-function safeDownloadUrl(repo: ProductRepo, href: unknown): string {
+export function validateTagName(value: unknown): string {
+  if (typeof value !== 'string') throw new Error('Invalid release tag');
+  const trimmed = value.trim();
+  if (!trimmed || trimmed.includes('..') || !TAG_NAME_RE.test(trimmed)) {
+    throw new Error('Invalid release tag format');
+  }
+  return trimmed;
+}
+
+export function safeDownloadUrl(repo: ProductRepo, href: unknown): string {
   if (typeof href !== 'string') throw new Error('Invalid installer URL');
   const url = new URL(href);
-  if (url.protocol !== 'https:' || url.hostname !== 'github.com' || url.username || url.password || !url.pathname.startsWith('/Raflyf/' + repo + '/releases/download/')) {
+  const expectedPrefix = '/Raflyf/' + repo + '/releases/download/';
+  if (
+    url.protocol !== 'https:' ||
+    url.port !== '' ||
+    url.host !== 'github.com' ||
+    url.username !== '' ||
+    url.password !== '' ||
+    url.search !== '' ||
+    url.hash !== '' ||
+    !url.pathname.startsWith(expectedPrefix)
+  ) {
     throw new Error('Unexpected installer URL');
+  }
+  const remainder = url.pathname.slice(expectedPrefix.length);
+  if (!remainder || remainder.includes('..') || remainder.includes('\\')) {
+    throw new Error('Invalid installer path');
+  }
+  const segments = remainder.split('/');
+  if (segments.length !== 2 || !segments[0] || !segments[1]) {
+    throw new Error('Invalid installer path segments');
+  }
+  let decodedTag: string;
+  let decodedFile: string;
+  try {
+    decodedTag = decodeURIComponent(segments[0]);
+    decodedFile = decodeURIComponent(segments[1]);
+  } catch {
+    throw new Error('Malformed installer path encoding');
+  }
+  validateTagName(decodedTag);
+  if (
+    decodedFile.includes('/') ||
+    decodedFile.includes('\\') ||
+    decodedFile.includes('..') ||
+    !ASSET_EXT_RE.test(decodedFile)
+  ) {
+    throw new Error('Disallowed asset filename');
   }
   return url.href;
 }
 
 export function parseLatestRelease(repo: ProductRepo, value: unknown): ReleaseState {
   const release = record(value);
-  if (typeof release.tag_name !== 'string' || !release.tag_name.trim() || release.draft !== false || release.prerelease !== false || !Array.isArray(release.assets)) {
+  if (release.draft !== false || release.prerelease !== false || !Array.isArray(release.assets)) {
     throw new Error('Invalid latest stable release');
   }
+  const version = validateTagName(release.tag_name);
   const assets = release.assets.map(record);
   const installer = assets.find(asset => typeof asset.name === 'string' && /(?:setup|installer).*\.(?:msi|exe)$/i.test(asset.name));
   const portable = assets.find(asset => typeof asset.name === 'string' && /\.zip$/i.test(asset.name));
@@ -60,37 +110,62 @@ export function parseLatestRelease(repo: ProductRepo, value: unknown): ReleaseSt
     portableSizeMb = (portable.size / 1_000_000).toFixed(1) + ' MB';
   }
 
-  return { status: 'ready', version: release.tag_name, downloadUrl, sizeMb, portableUrl, portableSizeMb, downloads: null };
+  return { status: 'ready', version, downloadUrl, sizeMb, portableUrl, portableSizeMb, downloads: null };
+}
+
+function createTimeoutSignal(parent: AbortSignal, timeoutMs: number): { signal: AbortSignal; cleanup: () => void } {
+  const controller = new AbortController();
+  const onParentAbort = () => controller.abort(parent.reason ?? new Error('Aborted'));
+  if (parent.aborted) {
+    onParentAbort();
+    return { signal: controller.signal, cleanup: () => {} };
+  }
+  parent.addEventListener('abort', onParentAbort, { once: true });
+  const timer = setTimeout(() => controller.abort(new Error('Request timed out')), timeoutMs);
+  return {
+    signal: controller.signal,
+    cleanup: () => {
+      clearTimeout(timer);
+      parent.removeEventListener('abort', onParentAbort);
+    },
+  };
 }
 
 async function githubJson(url: string, signal: AbortSignal): Promise<unknown> {
-  const response = await fetch(url, {
-    signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
-    headers: { Accept: 'application/vnd.github+json' },
-  });
-  if (!response.ok) throw new Error('GitHub HTTP ' + response.status);
-  return response.json();
+  const timed = createTimeoutSignal(signal, FETCH_TIMEOUT_MS);
+  try {
+    const response = await fetch(url, {
+      signal: timed.signal,
+      headers: { Accept: 'application/vnd.github+json' },
+    });
+    if (!response.ok) throw new Error('GitHub HTTP ' + response.status);
+    return await response.json();
+  } finally {
+    timed.cleanup();
+  }
 }
 
 async function downloadCount(repo: ProductRepo, signal: AbortSignal): Promise<number> {
   let total = 0;
-  for (let page = 1; ; page++) {
+  for (let page = 1; page <= MAX_FALLBACK_PAGES; page++) {
     const releases = await githubJson('https://api.github.com/repos/Raflyf/' + repo + '/releases?per_page=100&page=' + page, signal);
     if (!Array.isArray(releases)) throw new Error('Invalid release list');
     for (const value of releases) {
       const release = record(value);
       if (release.draft === true) continue;
       if (!Array.isArray(release.assets)) throw new Error('Invalid release assets');
-      for (const value of release.assets) {
-        const asset = record(value);
+      for (const rawAsset of release.assets) {
+        const asset = record(rawAsset);
         if (typeof asset.name !== 'string' || !/\.(?:exe|msi|zip)$/i.test(asset.name)) continue;
         if (typeof asset.download_count !== 'number' || !Number.isSafeInteger(asset.download_count) || asset.download_count < 0) throw new Error('Invalid download count');
         total += asset.download_count;
-        if (!Number.isSafeInteger(total)) throw new Error('Download count too large');
+        if (!Number.isSafeInteger(total) || total < 0) throw new Error('Download count too large');
       }
     }
-    if (releases.length < 100) return total;
+    if (releases.length < 100) break;
   }
+  if (!Number.isSafeInteger(total) || total < 0) throw new Error('Invalid total download count');
+  return total;
 }
 
 const CACHE_PREFIX = 'livelydesk:release:v2:';
@@ -98,7 +173,13 @@ const CACHE_TTL_MS = 10 * 60 * 1000;
 const PARTIAL_TTL_MS = 5 * 60 * 1000;
 
 function validateReleaseState(repo: ProductRepo, data: Record<string, unknown>): ReleaseState | null {
-  if (data.status !== 'ready' || typeof data.version !== 'string' || !data.version.trim()) return null;
+  if (data.status !== 'ready') return null;
+  let version: string;
+  try {
+    version = validateTagName(data.version);
+  } catch {
+    return null;
+  }
   const downloadUrl = data.downloadUrl == null ? null : safeDownloadUrl(repo, data.downloadUrl);
   if (data.sizeMb != null && typeof data.sizeMb !== 'string') return null;
   const portableUrl = data.portableUrl == null ? null : safeDownloadUrl(repo, data.portableUrl);
@@ -106,7 +187,7 @@ function validateReleaseState(repo: ProductRepo, data: Record<string, unknown>):
   if (data.downloads != null && !(typeof data.downloads === 'number' && Number.isSafeInteger(data.downloads) && data.downloads >= 0)) return null;
   return {
     status: 'ready',
-    version: data.version,
+    version,
     downloadUrl,
     sizeMb: (data.sizeMb as string | null | undefined) ?? null,
     portableUrl,
@@ -143,14 +224,19 @@ function writeCache(repo: ProductRepo, data: ReleaseState): void {
 }
 
 async function loadFromProxy(repo: ProductRepo, signal: AbortSignal): Promise<ReleaseState> {
-  const response = await fetch('/api/releases?repo=' + encodeURIComponent(repo), {
-    signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
-    headers: { Accept: 'application/json' },
-  });
-  if (!response.ok) throw new Error('Proxy HTTP ' + response.status);
-  const parsed = validateReleaseState(repo, record(await response.json()));
-  if (!parsed) throw new Error('Invalid proxy release payload');
-  return parsed;
+  const timed = createTimeoutSignal(signal, FETCH_TIMEOUT_MS);
+  try {
+    const response = await fetch('/api/releases?repo=' + encodeURIComponent(repo), {
+      signal: timed.signal,
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) throw new Error('Proxy HTTP ' + response.status);
+    const parsed = validateReleaseState(repo, record(await response.json()));
+    if (!parsed) throw new Error('Invalid proxy release payload');
+    return parsed;
+  } finally {
+    timed.cleanup();
+  }
 }
 
 export async function loadRelease(repo: ProductRepo, signal: AbortSignal): Promise<ReleaseState> {

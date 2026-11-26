@@ -66,7 +66,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
                 href="https://github.com/Raflyf/WallpaperLive/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline text-accent-text"
+                className="inline-flex items-center pointer-coarse:min-h-11 underline text-accent-text"
               >
                 WallpaperLive
               </a>{' '}
@@ -75,7 +75,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
                 href="https://github.com/Raflyf/TransparentBar/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline text-accent-text"
+                className="inline-flex items-center pointer-coarse:min-h-11 underline text-accent-text"
               >
                 TransparentBar
               </a>

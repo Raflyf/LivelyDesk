@@ -1,4 +1,4 @@
-import '../index.css';
+import '../tokens.css';
 import './docs.css';
 import { setupMotion } from '../motion';
 import { setupSmoothScroll, scrollToSection } from '../utils/scroll';

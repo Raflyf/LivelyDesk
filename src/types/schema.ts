@@ -27,9 +27,12 @@ export interface Translation {
     downloadBtn: string;
     supportBtn: string;
     docs: string;
+    docsShort: string;
     skipToContent: string;
     menuOpen: string;
     menuClose: string;
+    mobileNavLabel: string;
+    sectionNavLabel: string;
   };
   hero: {
     badge: string;
@@ -88,8 +91,10 @@ export interface Translation {
       f4Desc: string;
       f5Title: string;
       f5Desc: string;
+      f5Spec: string;
       f6Title: string;
       f6Desc: string;
+      f6Spec: string;
     };
   };
   benchmark: {
@@ -166,6 +171,15 @@ export interface Translation {
     privacyWpText: string;
     privacyTbLabel: string;
     privacyTbText: string;
+    privacyWebLabel: string;
+    privacyWebText: string;
+    wpLicense: string;
+    tbLicense: string;
+    releasesBtn: string;
+    wpVerificationLink: string;
+    tbPolicyLink: string;
+    wpPrivacyLink: string;
+    tbPrivacyLink: string;
   };
   support: {
     badge: string;
@@ -195,5 +209,7 @@ export interface Translation {
     byDeveloper: string;
     licensedUnder: string;
     openSourcePromise: string;
+    signingPolicyLink: string;
+    privacyPolicyLink: string;
   };
 }

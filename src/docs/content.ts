@@ -939,7 +939,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
         "blocks": [
           {
             "kind": "p",
-            "text": "Video SDR beresolusi besar diputar dari file asli saat satu worker latar menyandikan salinan H.264/AAC MP4 ukuran layar sesuai preset Quality yang dipilih (Native melewati konversi cache; High, Optimize, Medium, dan Low membuat salinan terpisah per preset). Perangkat yang mendukung memakai encoder GPU h264_nvenc, h264_amf, atau h264_qsv dengan decode d3d11va-copy sesuai preferensi GPU, lalu fallback otomatis ke CPU multi-thread libx264. Sumber kecil tidak diperbesar."
+            "text": "Video SDR beresolusi besar diputar dari file asli saat satu worker latar menyandikan salinan H.264/AAC MP4 ukuran layar sesuai preset Quality yang dipilih (Native melewati konversi cache; High, Optimize, Medium, dan Low membuat salinan terpisah per preset). Perangkat yang mendukung memakai encoder GPU h264_nvenc, h264_amf, atau h264_qsv dengan decode d3d11va-copy sesuai preferensi GPU, lalu fallback otomatis ke CPU multi-thread libx264. Sumber kecil tidak diperbesar. HDR dan gambar animasi menggunakan file asli."
           },
           {
             "kind": "table",

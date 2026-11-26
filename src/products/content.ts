@@ -12,6 +12,7 @@ interface ProductCopy {
 }
 interface Product {
   name: string;
+  version: string;
   icon: string;
   license: string;
   repository: string;
@@ -20,7 +21,7 @@ interface Product {
 
 export const products: Record<ProductSlug, Product> = {
   wallpaperlive: {
-    name: 'WallpaperLive', icon: '/icons/wallpaperlive.png', license: 'GPL-3.0-or-later', repository: 'https://github.com/Raflyf/WallpaperLive',
+    name: 'WallpaperLive', version: '0.2.5', icon: '/icons/wallpaperlive.png', license: 'GPL-3.0-or-later', repository: 'https://github.com/Raflyf/WallpaperLive',
     copy: {
       en: {
         title: 'WallpaperLive: Live Wallpaper App for Windows 11 & 10 | LivelyDesk',
@@ -105,7 +106,7 @@ export const products: Record<ProductSlug, Product> = {
     }
   },
   transparentbar: {
-    name:'TransparentBar',icon:'/icons/transparentbar.png',license:'MIT',repository:'https://github.com/Raflyf/TransparentBar',
+    name:'TransparentBar',version:'0.2.5',icon:'/icons/transparentbar.png',license:'MIT',repository:'https://github.com/Raflyf/TransparentBar',
     copy: {
       en: {
         title:'TransparentBar: Transparent Taskbar App for Windows 11 & 10 | LivelyDesk',
