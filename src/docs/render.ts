@@ -46,6 +46,7 @@ export function renderSiteFooter(lang: 'en' | 'id') {
   return '<footer class="docs-footer"><div data-reveal><span>LivelyDesk</span>' +
     '<a href="' + escapeHtml('/wallpaperlive' + suffix) + '">WallpaperLive</a>' +
     '<a href="' + escapeHtml('/transparentbar' + suffix) + '">TransparentBar</a>' +
+    '<a href="' + escapeHtml('/ferric' + suffix) + '">Ferric</a>' +
     '<a href="' + escapeHtml('/doc' + suffix) + '">' + escapeHtml(id ? 'Panduan' : 'User guide') + '</a>' +
     '<a href="' + escapeHtml(home + '#code-signing-policy') + '">' + escapeHtml(id ? 'Verifikasi rilis' : 'Code signing policy') + '</a>' +
     '<a href="' + escapeHtml(home + '#privacy-policy') + '">' + escapeHtml(id ? 'Kebijakan privasi' : 'Privacy policy') + '</a>' +

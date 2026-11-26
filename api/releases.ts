@@ -1,4 +1,4 @@
-type ProductRepo = 'WallpaperLive' | 'TransparentBar';
+type ProductRepo = 'WallpaperLive' | 'TransparentBar' | 'Ferric';
 
 export interface ReleasePayload {
   status: 'ready';
@@ -22,7 +22,7 @@ interface CacheEntry {
   expiresAt: number;
 }
 
-const ALLOWED_REPOS = new Set<ProductRepo>(['WallpaperLive', 'TransparentBar']);
+const ALLOWED_REPOS = new Set<ProductRepo>(['WallpaperLive', 'TransparentBar', 'Ferric']);
 const ALLOWED_ASSET_HOSTS = new Set<string>([
   'github.com',
   'objects.githubusercontent.com',

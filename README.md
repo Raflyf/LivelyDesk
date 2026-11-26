@@ -5,13 +5,14 @@
 <h1 align="center">LivelyDesk</h1>
 <p align="center">
   <strong>Your desktop, alive and transparent.</strong><br>
-  Official interactive showcase for <a href="https://github.com/Raflyf/WallpaperLive">WallpaperLive</a> and <a href="https://github.com/Raflyf/TransparentBar">TransparentBar</a>.
+  Official interactive showcase for <a href="https://github.com/Raflyf/WallpaperLive">WallpaperLive</a>, <a href="https://github.com/Raflyf/TransparentBar">TransparentBar</a>, and <a href="https://github.com/Raflyf/Ferric">Ferric</a>.
 </p>
 
 <p align="center">
   <a href="https://github.com/Raflyf/LivelyDesk/actions"><img src="https://img.shields.io/badge/Vercel-Production%20Ready-111111?style=flat&logo=vercel" alt="Vercel Ready"></a>
   <a href="https://github.com/Raflyf/WallpaperLive"><img src="https://img.shields.io/github/v/release/Raflyf/WallpaperLive?color=D9541E" alt="WallpaperLive"></a>
   <a href="https://github.com/Raflyf/TransparentBar"><img src="https://img.shields.io/github/v/release/Raflyf/TransparentBar?color=111111" alt="TransparentBar"></a>
+  <a href="https://github.com/Raflyf/Ferric"><img src="https://img.shields.io/github/v/release/Raflyf/Ferric?color=E86A2C" alt="Ferric"></a>
   <a href="https://yapp.ink/raflyf"><img src="https://img.shields.io/badge/Support-Yapp.ink-ff4b4b?style=flat&logo=ko-fi" alt="Yapp.ink"></a>
   <a href="https://saweria.co/BuyMatcha"><img src="https://img.shields.io/badge/Support-Saweria-faae2b?style=flat" alt="Saweria"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Raflyf/LivelyDesk?color=586575" alt="LivelyDesk MIT license"></a>
@@ -34,10 +35,11 @@
 
 ## Overview
 
-**LivelyDesk** is the official unified web portal for two high-performance, native Windows desktop utilities created by [@Raflyf](https://github.com/Raflyf):
+**LivelyDesk** is the official unified web portal for three native Windows desktop applications created by [@Raflyf](https://github.com/Raflyf):
 
 1. **[WallpaperLive](https://github.com/Raflyf/WallpaperLive):** Native Windows live wallpaper engine. Plays local videos (MP4, WebM, GIF, MKV) with hardware-accelerated D3D11 decoding via native libmpv, an in-app 3x3 thumbnail library, 5-tier cache quality presets (`Native`, `High`, `Optimize`, `Medium`, `Low`), an optional Desktop Day Clock widget, and TransparentBar integration in Settings. Playback auto-pauses for maximized or fullscreen apps; resource-use snapshots are documented below.
 2. **[TransparentBar](https://github.com/Raflyf/TransparentBar):** Native Rust taskbar transparency with legacy and XAML taskbar support. Distributed as a per-user WiX `.msi` installer and portable `.zip` with conflict-free versioned bridge DLL upgrades. The tray controls an optional maximized-window connector, its grid pattern and color transitions, startup at sign-in (off by default), optional Saweria/Yapp support links, and GitHub release checks.
+3. **[Ferric](https://github.com/Raflyf/Ferric):** Native Rust desktop Hi-Fi music player with a DirectX 11 UI (`makepad-widgets`), pure-Rust dual-deck gapless/crossfade engine, 10-band parametric Biquad EQ + 24 AutoEq profiles, local lossless library scanning alongside YouTube Music and optional Spotify sync, synchronized and Fullscreen Lyrics, Windows 11 Native Acrylic with adaptive cover accent, full Windows SMTC integration, and per-user MSI/portable releases. Dedicated product pages live at `/ferric` and `/ferric/id`.
 
 The website presents a desktop demo video, native-app screenshots, and resource-use captures before download.
 

@@ -146,6 +146,11 @@ export interface Translation {
     tbIconAlt: string;
     tbStartup: string;
     tbCompatibility: string;
+    frTitle: string;
+    frDesc: string;
+    frIconAlt: string;
+    frChecklist: string[];
+    frCompatibility: string;
     installerBtn: string;
     portableBtn: string;
     wpChecksumBtn: string;
@@ -171,15 +176,20 @@ export interface Translation {
     privacyWpText: string;
     privacyTbLabel: string;
     privacyTbText: string;
+    privacyFrLabel: string;
+    privacyFrText: string;
     privacyWebLabel: string;
     privacyWebText: string;
     wpLicense: string;
     tbLicense: string;
+    frLicense: string;
     releasesBtn: string;
     wpVerificationLink: string;
     tbPolicyLink: string;
+    frPolicyLink: string;
     wpPrivacyLink: string;
     tbPrivacyLink: string;
+    frPrivacyLink: string;
   };
   support: {
     badge: string;

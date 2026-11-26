@@ -1,6 +1,6 @@
 import type { DocBlock } from '../docs/content.ts';
 
-export type ProductSlug = 'wallpaperlive' | 'transparentbar';
+export type ProductSlug = 'wallpaperlive' | 'transparentbar' | 'ferric';
 interface ProductCopy {
   title: string;
   heading: string;
@@ -182,6 +182,195 @@ export const products: Record<ProductSlug, Product> = {
             {kind:'note',title:'Bisa dipakai tanpa memasang aplikasi?',text:'TransparentBar harus berjalan untuk mengatur transparansi. ZIP portable tidak membutuhkan installer, tetapi tetap menjalankan aplikasi beserta bridge-nya.'},
             {kind:'note',title:'Apa yang terjadi saat keluar?',text:'Exit mencoba memulihkan tampilan tersimpan. Bridge XAML juga memantau keluarnya proses host. Kegagalan pemulihan ditampilkan, bukan diabaikan.'}
           ]}
+        ]
+      }
+    }
+  },
+  ferric: {
+    name: 'Ferric',
+    version: '0.1.0',
+    icon: '/icons/ferric.png',
+    license: 'MIT',
+    repository: 'https://github.com/Raflyf/Ferric',
+    copy: {
+      en: {
+        title: 'Ferric: Native Rust Music Player for Windows 11 & 10 | LivelyDesk',
+        heading: 'Native Rust music player for Windows 11 and Windows 10',
+        description: 'Play local lossless music alongside YouTube Music and Spotify libraries with Ferric. Dual-deck crossfade, 10-band EQ, synced lyrics, Windows 11 Acrylic, and SMTC.',
+        intro: 'Ferric is a native Windows desktop music player built in Rust with DirectX 11 hardware UI, a pure-Rust dual-deck audio engine, and local SQLite storage. Combine local FLAC/MP3/Opus folders with YouTube Music discovery, optional Spotify library sync, and synchronized lyrics without Electron.',
+        boundary: 'Ferric is a desktop audio player and library controller. No copyrighted music files are bundled; local folders and optional YouTube Music, Spotify, or OpenSubsonic accounts belong to the user.',
+        guideSection: 'overview',
+        sections: [
+          {
+            id: 'features',
+            title: 'Audiophile playback, synced lyrics, and Windows 11 Acrylic',
+            blocks: [
+              {
+                kind: 'ul',
+                items: [
+                  'Scan local lossless and lossy audio folders (FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, AIFF) alongside YouTube Music Home, Search, and Recommended Stations, plus optional Spotify (Web or OAuth PKCE) and OpenSubsonic/Navidrome sync.',
+                  'Pure-Rust dual-deck engine with gapless album playback, 0-12 s auto-crossfade (140 Hz Bass-Swap Automix, S-Curve Velvet, Equal-Power), 10-band parametric Biquad EQ, 24 built-in AutoEq profiles, Equalizer APO import/export, ReplayGain, Sleep Timer, and one-click bottom-bar Playback Speed (0.75x to 1.5x).',
+                  '4-stage synchronized lyrics waterfall (local .lrc sidecar, embedded tags, LRCLIB, Lyrics.ovh) with timing offset buttons, Fullscreen Lyrics aurora view, and optional docked HD music video clips.',
+                  'Four themes (AMOLED Black default, Native Acrylic, Obsidian Studio, Warm Cream Light) with GPU HSV tint picker, Adaptive Artwork Accent, and Adaptive Acrylic Tint calibrated for WCAG AA contrast.',
+                  'Full Windows SMTC integration (album cover art, live timeline position, and seekbar support for Quick Settings, Nusa Pro, NotchPixel, and ModernFlyouts), taskbar thumbnail media buttons, and device-theme-aware dark/light system tray controls.',
+                  'Integrated-GPU-first DX11 policy keeps discrete laptop GPUs asleep, while Windows DPAPI encrypts saved account credentials at rest and full MSI uninstall cleans all Ferric user data cleanly.'
+                ]
+              },
+              {
+                kind: 'p',
+                text: 'Ferric is built in Rust with makepad-widgets (DX11 + DirectComposition), Symphonia, pure-Rust Opus, Rubato, and SQLite. Optional Discord Rich Presence and Ferric Connect LAN pairing stay inactive unless you turn them on.'
+              }
+            ]
+          },
+          {
+            id: 'setup',
+            title: 'How to install and set up Ferric',
+            blocks: [
+              {
+                kind: 'ol',
+                items: [
+                  'Download the per-user Windows x64 MSI installer (ferricsetup-v0.1.0.msi) or portable ZIP (Ferric-v0.1.0-windows-x86_64.zip) from the official GitHub Release and verify its SHA-256 digest against SHA256SUMS.txt.',
+                  'Run Setup for your user account without administrator privileges, or extract the portable ZIP into a permanent folder.',
+                  'Open Settings > Storage to add your local music folders, or open Settings > Accounts to optionally connect YouTube Music, Spotify, or OpenSubsonic/Navidrome.',
+                  'Open Settings > Appearance to switch between AMOLED Black, Native Acrylic, Obsidian Studio, and Warm Cream Light, or adjust UI zoom (Ctrl - / Ctrl + / Ctrl 0).',
+                  'Use Space to play/pause, Shift+Left/Right to skip tracks, L for Lyrics, F for Fullscreen Lyrics, and Ctrl+K for the Command Palette.'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'requirements',
+            title: 'Requirements and observed resource use',
+            blocks: [
+              {
+                kind: 'table',
+                headings: ['Item', 'Details'],
+                rows: [
+                  ['Operating system', 'Windows 10 or Windows 11 on a 64-bit (x86_64) PC. No administrator rights needed.'],
+                  ['Native Acrylic', 'Hardware DirectComposition Acrylic works best on Windows 11; solid themes work on both Windows 10 and Windows 11.'],
+                  ['GPU policy', 'Prefers the integrated GPU on hybrid systems so discrete NVIDIA/AMD GPUs stay asleep (0 NVIDIA DLLs loaded in idle test).'],
+                  ['Active streaming playback', '153.5 - 188.0 MB RAM, 2.0 - 4.1% CPU in Windows 11 Task Manager snapshots (26 Nov 2026) with cover artwork and synced lyrics active.'],
+                  ['UI open, idle (v0.1.0)', '35.1 MB Private Working Set (18.1 MB Working Set) measured 20 s after launch (27 Nov 2026).'],
+                  ['Minimized to tray (v0.1.0)', '7.4 MB Private Working Set (11.5 MB Working Set, ~0.2% CPU) measured 10 s after close-to-tray (27 Nov 2026).']
+                ]
+              },
+              {
+                kind: 'p',
+                text: 'Measurements were recorded on the author\'s Windows 11 laptop and are not fixed ceilings. Actual memory and CPU depend on library size, display DPI, graphics driver, active streaming codec, and video clip usage.'
+              }
+            ]
+          },
+          {
+            id: 'questions',
+            title: 'Questions before installing Ferric',
+            blocks: [
+              {
+                kind: 'note',
+                title: 'Do I need a Spotify or Google account?',
+                text: 'No. Ferric plays local audio folders and browses public YouTube Music discovery immediately without signing in. Account connections are completely optional.'
+              },
+              {
+                kind: 'note',
+                title: 'What happens when I uninstall or upgrade?',
+                text: 'Upgrading preserves your SQLite library database, equalizer presets, and themes under %LOCALAPPDATA%\\LivelyDesk\\Ferric. Performing a full uninstall via Windows Apps removes Ferric binaries, caches, logs, and user data cleanly without touching sibling LivelyDesk apps.'
+              },
+              {
+                kind: 'note',
+                title: 'Where is the full Ferric documentation?',
+                text: 'Detailed setup and troubleshooting documentation for Ferric is being prepared and will be published on the LivelyDesk Documentation hub.'
+              }
+            ]
+          }
+        ]
+      },
+      id: {
+        title: 'Ferric: Pemutar Musik Native Rust untuk Windows 11 & 10 | LivelyDesk',
+        heading: 'Pemutar musik native Rust untuk Windows 11 dan Windows 10',
+        description: 'Putar koleksi lossless lokal bersama pustaka YouTube Music dan Spotify di Ferric. Dual-deck crossfade, EQ 10-band, lirik tersinkron, Windows 11 Acrylic, dan SMTC.',
+        intro: 'Ferric adalah pemutar musik desktop native Windows yang dibangun dengan Rust, antarmuka DirectX 11, engine audio dual-deck murni Rust, dan penyimpanan SQLite lokal. Gabungkan folder FLAC/MP3/Opus lokal dengan eksplorasi YouTube Music, sinkronisasi pustaka Spotify opsional, dan lirik tersinkron tanpa Electron.',
+        boundary: 'Ferric adalah pemutar audio desktop dan pengelola pustaka. Tidak ada berkas musik berhak cipta yang disertakan; folder lokal serta akun YouTube Music, Spotify, atau OpenSubsonic opsional sepenuhnya milik pengguna.',
+        guideSection: 'overview',
+        sections: [
+          {
+            id: 'features',
+            title: 'Pemutaran audiophile, lirik tersinkron, dan Windows 11 Acrylic',
+            blocks: [
+              {
+                kind: 'ul',
+                items: [
+                  'Pindai folder audio lossless dan lossy lokal (FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, AIFF) bersama YouTube Music Home, Search, dan Recommended Stations, serta sinkronisasi opsional Spotify (Web atau OAuth PKCE) dan OpenSubsonic/Navidrome.',
+                  'Engine dual-deck murni Rust dengan pemutaran album gapless, auto-crossfade 0-12 detik (Bass-Swap Automix 140 Hz, S-Curve Velvet, Equal-Power), EQ parametrik Biquad 10-band, 24 profil AutoEq bawaan, impor/ekspor Equalizer APO, ReplayGain, Sleep Timer, dan tombol Playback Speed (0.75x sampai 1.5x) langsung di bar bawah.',
+                  'Lirik tersinkron 4 tahap (berkas .lrc lokal, tag tertanam, LRCLIB, Lyrics.ovh) lengkap dengan geser waktu (-0.5s / +0.5s), tampilan Fullscreen Lyrics berlatar aurora, serta pemutar klip video HD opsional.',
+                  'Empat preset tema (AMOLED Black bawaan, Native Acrylic, Obsidian Studio, Warm Cream Light) dengan pemilih warna HSV GPU, Adaptive Artwork Accent, dan Adaptive Acrylic Tint yang menjaga kontras WCAG AA.',
+                  'Integrasi penuh Windows SMTC (sampul album, posisi timeline real-time, dan seek untuk Quick Settings, Nusa Pro, NotchPixel, ModernFlyouts), tombol kontrol di thumbnail taskbar, serta menu tray dark/light mengikuti tema Windows.',
+                  'Kebijakan DX11 prioritas iGPU menjaga GPU diskrit laptop tetap tidur, kredensial akun terenkripsi lokal memakai Windows DPAPI, dan uninstall MSI penuh membersihkan seluruh data Ferric sampai ke akar.'
+                ]
+              },
+              {
+                kind: 'p',
+                text: 'Ferric dibuat dengan Rust, makepad-widgets (DX11 + DirectComposition), Symphonia, Opus murni Rust, Rubato, dan SQLite. Discord Rich Presence dan Ferric Connect LAN hanya aktif jika Anda menyalakannya.'
+              }
+            ]
+          },
+          {
+            id: 'setup',
+            title: 'Cara memasang dan mulai memakai Ferric',
+            blocks: [
+              {
+                kind: 'ol',
+                items: [
+                  'Unduh pemasang MSI per pengguna Windows x64 (ferricsetup-v0.1.0.msi) atau ZIP portable (Ferric-v0.1.0-windows-x86_64.zip) dari GitHub Release resmi, lalu cocokkan hash SHA-256 dengan SHA256SUMS.txt.',
+                  'Jalankan Setup untuk akun pengguna Anda tanpa hak administrator, atau ekstrak ZIP portable ke folder permanen.',
+                  'Buka Settings > Storage untuk menambahkan folder musik lokal, atau Settings > Accounts untuk menautkan akun YouTube Music, Spotify, atau OpenSubsonic/Navidrome secara opsional.',
+                  'Buka Settings > Appearance untuk beralih antara AMOLED Black, Native Acrylic, Obsidian Studio, dan Warm Cream Light, atau atur zoom UI (Ctrl - / Ctrl + / Ctrl 0).',
+                  'Gunakan Space untuk play/pause, Shift+Left/Right untuk ganti lagu, L untuk panel Lirik, F untuk Fullscreen Lyrics, dan Ctrl+K untuk Command Palette.'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'requirements',
+            title: 'Kebutuhan sistem dan penggunaan sumber daya terukur',
+            blocks: [
+              {
+                kind: 'table',
+                headings: ['Bagian', 'Detail'],
+                rows: [
+                  ['Sistem operasi', 'Windows 10 atau Windows 11 64-bit (x86_64). Tidak memerlukan hak administrator.'],
+                  ['Native Acrylic', 'Efek Acrylic DirectComposition bekerja paling optimal di Windows 11; tema solid berjalan penuh di Windows 10 maupun Windows 11.'],
+                  ['Kebijakan GPU', 'Memprioritaskan iGPU pada sistem hybrid agar GPU diskrit tetap tidur (0 DLL NVIDIA termuat saat uji idle).'],
+                  ['Pemutaran streaming aktif', '153.5 - 188.0 MB RAM, 2.0 - 4.1% CPU pada tangkapan Task Manager Windows 11 (26 Nov 2026) dengan sampul album dan lirik aktif.'],
+                  ['UI terbuka, idle (v0.1.0)', '35.1 MB Private Working Set (18.1 MB Working Set) diukur 20 detik setelah dibuka (27 Nov 2026).'],
+                  ['Di system tray (v0.1.0)', '7.4 MB Private Working Set (11.5 MB Working Set, ~0.2% CPU) diukur 10 detik setelah ditutup ke tray (27 Nov 2026).']
+                ]
+              },
+              {
+                kind: 'p',
+                text: 'Pengukuran diambil di laptop Windows 11 pengembang dan bukan batas baku. Pemakaian memori serta CPU aktual bergantung pada ukuran pustaka, skala DPI, driver grafis, codec streaming, dan pemakaian klip video.'
+              }
+            ]
+          },
+          {
+            id: 'questions',
+            title: 'Pertanyaan sebelum memasang Ferric',
+            blocks: [
+              {
+                kind: 'note',
+                title: 'Apakah wajib masuk akun Spotify atau Google?',
+                text: 'Tidak. Ferric langsung memutar folder audio lokal dan menelusuri eksplorasi publik YouTube Music tanpa login. Koneksi akun sepenuhnya opsional.'
+              },
+              {
+                kind: 'note',
+                title: 'Apa yang terjadi saat upgrade atau uninstall?',
+                text: 'Upgrade mempertahankan database pustaka SQLite, preset EQ, dan tema di %LOCALAPPDATA%\\LivelyDesk\\Ferric. Uninstall penuh lewat Windows Apps menghapus biner, cache, log, dan data Ferric secara bersih tanpa menyentuh aplikasi LivelyDesk lainnya.'
+              },
+              {
+                kind: 'note',
+                title: 'Di mana dokumentasi lengkap Ferric?',
+                text: 'Panduan penggunaan dan pemecahan masalah lengkap untuk Ferric sedang disiapkan dan akan segera ditambahkan ke halaman Dokumentasi LivelyDesk.'
+              }
+            ]
+          }
         ]
       }
     }

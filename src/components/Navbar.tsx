@@ -134,7 +134,7 @@ export const Navbar: React.FC<NavbarProps> = ({ t, lang, onToggleLang, isDark, o
               LivelyDesk
             </span>
             <span className="hidden lg:block text-[10px] text-fg/70 font-mono tracking-wider uppercase mt-0.5">
-              WallpaperLive <span className="text-accent-text font-normal">&amp;</span> TransparentBar
+              WallpaperLive <span className="text-accent-text font-normal">·</span> TransparentBar <span className="text-accent-text font-normal">·</span> Ferric
             </span>
           </span>
         </button>

@@ -17,7 +17,7 @@ export const Footer: React.FC<FooterProps> = ({ t, lang }) => {
           <img src="/favicon.svg" alt="LivelyDesk" width="32" height="32" loading="lazy" decoding="async" className="h-8 w-8 shrink-0" />
           <div>
             <div className="font-display font-bold text-sm text-fg">
-              WallpaperLive &amp; TransparentBar
+              WallpaperLive · TransparentBar · Ferric
             </div>
             <div className="text-[11px] font-mono text-fg/70">
               {t.footer.licensedUnder}
@@ -54,6 +54,16 @@ export const Footer: React.FC<FooterProps> = ({ t, lang }) => {
           >
             <Github className="w-3.5 h-3.5" aria-hidden="true" />
             <span>TransparentBar</span>
+          </a>
+
+          <a
+            href="https://github.com/Raflyf/Ferric"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-11 sm:min-h-0 pointer-coarse:min-h-11 hover:text-accent-text transition-colors inline-flex items-center gap-1.5"
+          >
+            <Github className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Ferric</span>
           </a>
 
           <a

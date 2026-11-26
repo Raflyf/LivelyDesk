@@ -84,10 +84,17 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
   const home = id ? '/id' : '/';
   const guide = id ? '/doc/id' : '/doc';
   const canonical = siteOrigin + paths[lang];
-  const source = docSources.find(item => item.name === product.name)!;
+  const source = docSources.find(item => item.name === product.name) ?? {
+    name: product.name,
+    revision: 'main',
+    url: product.repository + '/blob/main/README.md',
+  };
   const screenshotUrl = slug === 'wallpaperlive'
     ? siteOrigin + '/images/opt/showcase-library-1280-v2.webp'
-    : siteOrigin + '/images/opt/desktop-preview-1200-v2.webp';
+    : slug === 'ferric'
+      ? siteOrigin + '/images/opt/ferric-home-1280-v2.webp'
+      : siteOrigin + '/images/opt/desktop-preview-1200-v2.webp';
+  const appCategory = slug === 'ferric' ? 'MultimediaApplication' : 'UtilitiesApplication';
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -96,7 +103,7 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
       { '@type': 'SoftwareApplication', '@id': canonical + '#app', name: product.name, url: canonical, description: copy.intro,
         softwareVersion: product.version,
         screenshot: screenshotUrl,
-        operatingSystem: 'Windows 10, Windows 11 (x64)', applicationCategory: 'UtilitiesApplication', isAccessibleForFree: true,
+        operatingSystem: 'Windows 10, Windows 11 (x64)', applicationCategory: appCategory, isAccessibleForFree: true,
         image: siteOrigin + product.icon, downloadUrl: product.repository + '/releases/latest', sameAs: product.repository,
         license: product.license === 'MIT' ? 'https://opensource.org/license/mit' : 'https://www.gnu.org/licenses/gpl-3.0.html',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: product.repository + '/releases/latest' } },
@@ -108,14 +115,20 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
   };
   const ogImage = slug === 'wallpaperlive'
     ? '/images/og-wallpaperlive-v1.jpg'
-    : '/images/og-transparentbar-v1.jpg';
+    : slug === 'ferric'
+      ? '/images/og-ferric-v1.jpg'
+      : '/images/og-transparentbar-v1.jpg';
   const ogImageAlt = slug === 'wallpaperlive'
     ? (id
         ? 'WallpaperLive — Wallpaper bergerak 4K GPU cache dan Day Clock untuk Windows 10 & 11'
         : 'WallpaperLive — 4K GPU-cached live wallpapers and Day Clock for Windows 10 & 11')
-    : (id
-        ? 'TransparentBar — Taskbar transparan ringan 3.9 MB untuk Windows 10 & 11'
-        : 'TransparentBar — Lightweight 3.9 MB transparent taskbar for Windows 10 & 11');
+    : slug === 'ferric'
+      ? (id
+          ? 'Ferric — Pemutar musik native Rust untuk Windows 10 & 11 dengan lirik tersinkron dan Acrylic'
+          : 'Ferric — Native Rust music player for Windows 10 & 11 with synced lyrics and Acrylic')
+      : (id
+          ? 'TransparentBar — Taskbar transparan ringan 3.9 MB untuk Windows 10 & 11'
+          : 'TransparentBar — Lightweight 3.9 MB transparent taskbar for Windows 10 & 11');
   const head = renderPageMetadata({
     title: copy.title,
     description: copy.description,
@@ -126,7 +139,11 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
     imageAlt: ogImageAlt,
   });
   const sections = copy.sections.map(section => '<section data-reveal class="docs-section" id="' + escapeHtml(section.id) + '"><h2>' + escapeHtml(section.title) + '</h2>' + section.blocks.map(block => renderBlock(block, section.title)).join('') + '</section>').join('');
-  const iconWebp = slug === 'wallpaperlive' ? '/icons/wallpaperlive-256-v1.webp' : '/icons/transparentbar-256-v2.webp';
+  const iconWebp = slug === 'wallpaperlive'
+    ? '/icons/wallpaperlive-256-v1.webp'
+    : slug === 'ferric'
+      ? '/icons/ferric-256-v1.webp'
+      : '/icons/transparentbar-256-v2.webp';
 
   let previewBlock: string;
   if (slug === 'wallpaperlive') {
@@ -154,6 +171,8 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
       '<figcaption data-gallery-caption>' + escapeHtml(primary.caption) + ' ' + escapeHtml(id ? 'Artwork bukan bagian unduhan aplikasi.' : 'Artwork is not included in the app download.') + '</figcaption>' +
       '<div class="product-gallery-thumbs" role="group" aria-label="' + escapeHtml(id ? 'Galeri cuplikan WallpaperLive' : 'WallpaperLive screenshot gallery') + '">' + buttons + '</div>' +
       '</figure>';
+  } else if (slug === 'ferric') {
+    previewBlock = '<figure data-reveal class="product-preview"><picture><source type="image/webp" srcSet="/images/opt/ferric-home-640-v2.webp 640w, /images/opt/ferric-home-1280-v2.webp 1280w" sizes="(max-width: 768px) 92vw, 1040px" /><img class="motion-card" src="/images/opt/ferric-home-1280-v2.webp" alt="' + escapeHtml(id ? 'Ruang kerja desktop Ferric v0.1.0 menampilkan sidebar pustaka, Quick Picks, Recommended Stations, antrean, dan bar pemutar bawah.' : 'Ferric v0.1.0 desktop workspace showing library sidebar, Quick Picks, Recommended Stations, queue panel, and bottom player bar.') + '" width="1280" height="780" fetchpriority="high" decoding="async" /></picture><figcaption>' + escapeHtml(id ? 'Tangkapan langsung Ferric v0.1.0 (1600x975). Sampul album dan judul lagu milik pemiliknya masing-masing dan tidak disertakan dalam unduhan aplikasi.' : 'Direct capture of Ferric v0.1.0 (1600x975). Album artwork and track titles belong to their respective owners and are not included in the app download.') + '</figcaption></figure>';
   } else {
     previewBlock = '<figure data-reveal class="product-preview"><picture><source type="image/webp" srcSet="/images/opt/desktop-preview-640-v2.webp 640w, /images/opt/desktop-preview-1200-v2.webp 1200w" sizes="(max-width: 768px) 92vw, 1040px" /><img class="motion-card" src="/images/opt/desktop-preview-1200-v2.webp" alt="' + escapeHtml(id ? 'Pratinjau desktop Windows 11 dengan detail taskbar transparan.' : 'Windows 11 desktop preview with transparent taskbar detail.') + '" width="1200" height="925" fetchpriority="high" decoding="async" /></picture><figcaption>' + escapeHtml(id ? 'Pratinjau desktop Windows 11 dengan detail taskbar transparan. Artwork bukan bagian unduhan aplikasi.' : 'Windows 11 desktop preview with transparent taskbar detail. Artwork is not included in the app download.') + '</figcaption></figure>';
   }
@@ -170,9 +189,13 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
     ? (id
         ? 'WallpaperLive tidak mengumpulkan atau mengirim data pribadi, telemetri, atau path media lokal ke server pengembang maupun pihak ketiga. Pengaturan, pustaka, thumbnail, dan cache tersimpan lokal di %LOCALAPPDATA%\\WallpaperLive. Saat cek pembaruan aktif atau dipicu manual, aplikasi hanya mengirim permintaan HTTPS GET baca-saja ke api.github.com/repos/Raflyf/WallpaperLive/releases/latest tanpa path media atau identitas pribadi; pembaruan terverifikasi dan dekoder libmpv diunduh dari GitHub hanya atas persetujuan pengguna disertai verifikasi SHA-256.'
         : 'WallpaperLive does not collect or transmit personal data, telemetry, or local media paths to developer servers or third parties. Settings, library entries, thumbnails, and cache stay locally under %LOCALAPPDATA%\\WallpaperLive. Update checks send only read-only HTTPS GET requests to api.github.com/repos/Raflyf/WallpaperLive/releases/latest without media paths or personal identifiers; verified updates and the libmpv decoder download from GitHub only with user consent and SHA-256 verification.')
-    : (id
-        ? 'TransparentBar tidak mengumpulkan atau mengirim data pribadi, telemetri, atau tangkapan layar ke server pengembang. Preferensi tersimpan lokal di HKCU\\Software\\TransparentBar dan log startup di %LOCALAPPDATA%\\TransparentBar\\startup.log. Sampel tepi layar konektor hanya diproses di memori. Cek pembaruan hanya mengirim permintaan HTTPS baca-saja ke github.com dan api.github.com untuk membandingkan tag rilis.'
-        : 'TransparentBar does not collect or transmit personal data, telemetry, or screen captures to developer servers. Preferences stay locally under HKCU\\Software\\TransparentBar and startup diagnostics under %LOCALAPPDATA%\\TransparentBar\\startup.log. Connector edge samples remain in memory only. Update checks send only read-only HTTPS requests to github.com and api.github.com to compare release tags.');
+    : slug === 'ferric'
+      ? (id
+          ? 'Ferric tidak mengumpulkan atau mengirim telemetri, analitik, atau path pustaka lokal ke server pengembang. Database SQLite, cache sampul/stream, dan pengaturan tersimpan lokal di %LOCALAPPDATA%\\LivelyDesk\\Ferric dengan kredensial akun terenkripsi Windows DPAPI. Saat dijalankan, aplikasi memeriksa rilis di api.github.com (dapat dimatikan di Settings > Storage) dan memuat feed Home dari music.youtube.com serta CDN sampul (ditambah Spotify Pathfinder jika masuk akun Spotify). Pemutaran online memakai www.youtube.com / *.googlevideo.com, lirik memakai lrclib.net / api.lyrics.ovh bila berkas lokal tidak tersedia, sementara login Google/Spotify/Subsonic, Discord IPC lokal, dan discovery LAN UDP 43821 hanya aktif atas tindakan pengguna.'
+          : 'Ferric does not collect or transmit telemetry, analytics, or local library paths to developer servers. Your SQLite database, caches, and settings stay locally under %LOCALAPPDATA%\\LivelyDesk\\Ferric with saved account credentials encrypted using Windows DPAPI. On startup, Ferric checks api.github.com for releases (opt-out in Settings > Storage) and loads Home shelves from music.youtube.com plus artwork CDNs (and Spotify Pathfinder when signed in to Spotify). On-demand playback uses www.youtube.com / *.googlevideo.com, lyrics query lrclib.net / api.lyrics.ovh when no local lyrics exist, while Google/Spotify/Subsonic sign-in, local Discord IPC, and Connect LAN UDP 43821 operate strictly on user action.')
+      : (id
+          ? 'TransparentBar tidak mengumpulkan atau mengirim data pribadi, telemetri, atau tangkapan layar ke server pengembang. Preferensi tersimpan lokal di HKCU\\Software\\TransparentBar dan log startup di %LOCALAPPDATA%\\TransparentBar\\startup.log. Sampel tepi layar konektor hanya diproses di memori. Cek pembaruan hanya mengirim permintaan HTTPS baca-saja ke github.com dan api.github.com untuk membandingkan tag rilis.'
+          : 'TransparentBar does not collect or transmit personal data, telemetry, or screen captures to developer servers. Preferences stay locally under HKCU\\Software\\TransparentBar and startup diagnostics under %LOCALAPPDATA%\\TransparentBar\\startup.log. Connector edge samples remain in memory only. Update checks send only read-only HTTPS requests to github.com and api.github.com to compare release tags.');
 
   const privacyHeading = id ? 'Kebijakan privasi' : 'Privacy policy';
   const privacyPolicy = '<section data-reveal class="docs-section" id="privacy-policy"><h2>' + escapeHtml(privacyHeading) + '</h2>' +

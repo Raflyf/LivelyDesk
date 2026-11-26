@@ -7,6 +7,8 @@
     { "source": "/wallpaperlive/id", "destination": "/wallpaperlive/id/index.html" },
     { "source": "/transparentbar", "destination": "/transparentbar/index.html" },
     { "source": "/transparentbar/id", "destination": "/transparentbar/id/index.html" },
+    { "source": "/ferric", "destination": "/ferric/index.html" },
+    { "source": "/ferric/id", "destination": "/ferric/id/index.html" },
     { "source": "/doc", "destination": "/doc/index.html" },
     { "source": "/doc/id", "destination": "/doc/id/index.html" }
   ],

@@ -32,3 +32,15 @@ All newly added WallpaperLive showcase captures on the website are served exclus
 | `opt/showcase-video-poster-1280-v2.webp` / `640` | Frame 1 of `wallpaperlive-showcase-v0.2.5.mp4` | 63.6 KB / 26.8 KB (1280x720 / 640x360) | `fb3dd9e3657271885a838d12e494ca1521f58031989ba1fed3a1bd917213a31a` / `15c113cc5d398769e4328fd4261da9bf68c72bd844d7e6dffc6781eb0925efde` |
 | `../video/wallpaperlive-showcase-v0.2.5-v2.webm` | Trimmed 34s VP9 + stereo Opus 64k WebM from `video wallpaperlive.mp4` (v0.2.5) | 3.56 MB (1280x720, 24fps) | `21b1f835b80564ba609d59fe4cd7f6ccffe2aa167be88c11aa7fdba0420ea0f1` |
 | `../video/wallpaperlive-showcase-v0.2.5-v2.mp4` | Trimmed 34s H.264 + stereo AAC 96k faststart MP4 from `video wallpaperlive.mp4` (v0.2.5) | 4.11 MB (1280x720, 24fps) | `30fb96e24c634e7469b4ae88e3af3043ca3c2a0839e2d8ef9dfa423603aa9196` |
+
+## Ferric v0.1.0 assets (27 November 2026)
+
+Ferric product showcase and social preview assets derived from the native `v0.1.0` capture ([ferric-home-v0.1.0.png](https://github.com/Raflyf/Ferric/blob/v0.1.0/assets/screenshots/ferric-home-v0.1.0.png)) and official product icon ([ferric.png](https://github.com/Raflyf/Ferric/blob/v0.1.0/assets/brand/ferric.png)).
+
+| Web asset | Source | Size / Resolution | SHA256 |
+| --- | --- | --- | --- |
+| `opt/ferric-home-1280-v2.webp` | `assets/screenshots/ferric-home-v0.1.0.png` | 90.4 KB (1280x780) | `f640acd9c56d58926fd7ca665539431deed50d50708524387f9b81e634ae256c` |
+| `opt/ferric-home-640-v2.webp` | `assets/screenshots/ferric-home-v0.1.0.png` | 33.6 KB (640x390) | `5ed6a93498f556e7387f280c2a67e342866aab53f69acbc31373fb409f7bab01` |
+| `og-ferric-v1.jpg` | Composed OG card from `ferric.png` + `ferric-home-v0.1.0.png` | 104.4 KB (1200x630) | `fc44ea21dd945e4068d49136a666763abd5a9c3902afee1edba0d77346629c49` |
+| `../icons/ferric-128-v1.webp` | `assets/brand/ferric.png` | 5.8 KB (128x128) | `3c03b361fc862606258a6849d7911d3e5b44b2b98918b75687980d93c056438f` |
+| `../icons/ferric-256-v1.webp` | `assets/brand/ferric.png` | 14.8 KB (256x256) | `8652224f69f9d2a81a1a6cf6e440f40681cd4921caff7f27ff91b3ca02a6edfa` |

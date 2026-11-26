@@ -98,7 +98,11 @@ export default defineConfig({
             return html.replace('<!--HOME_SEO-->', () => renderHomeMetadata(lang)).replace('<!--HOME_BODY-->', () => body);
           }
           if (html.includes('<!--PRODUCT_BODY-->')) {
-            const slug = context.filename.includes('wallpaperlive') ? 'wallpaperlive' : 'transparentbar';
+            const slug = context.filename.includes('ferric')
+              ? 'ferric'
+              : context.filename.includes('wallpaperlive')
+                ? 'wallpaperlive'
+                : 'transparentbar';
             const page = renderProductPage(slug, lang);
             return html.replace('<!--PRODUCT_HEAD-->', () => page.head).replace('<!--PRODUCT_BODY-->', () => page.body);
           }
@@ -147,6 +151,8 @@ export default defineConfig({
         wallpaperliveId: resolve(import.meta.dirname, 'wallpaperlive/id/index.html'),
         transparentbar: resolve(import.meta.dirname, 'transparentbar/index.html'),
         transparentbarId: resolve(import.meta.dirname, 'transparentbar/id/index.html'),
+        ferric: resolve(import.meta.dirname, 'ferric/index.html'),
+        ferricId: resolve(import.meta.dirname, 'ferric/id/index.html'),
         docs: resolve(import.meta.dirname, 'doc/index.html'),
         docsId: resolve(import.meta.dirname, 'doc/id/index.html'),
       },

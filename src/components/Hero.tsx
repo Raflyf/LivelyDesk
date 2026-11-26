@@ -10,7 +10,10 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
-  const anyUnavailable = releases.WallpaperLive.status === 'unavailable' || releases.TransparentBar.status === 'unavailable';
+  const anyUnavailable =
+    releases.WallpaperLive.status === 'unavailable' ||
+    releases.TransparentBar.status === 'unavailable' ||
+    releases.Ferric.status === 'unavailable';
 
   return (
     <section className="relative pt-12 pb-16 md:pt-20 md:pb-24 px-4 sm:px-6 max-w-6xl mx-auto">
@@ -58,7 +61,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
         </div>
 
         <p className="text-xs font-mono text-fg/75 pt-1">
-          WallpaperLive {releases.WallpaperLive.version ?? 'v0.2.5'} · TransparentBar {releases.TransparentBar.version ?? 'v0.2.5'} · {t.hero.metaInfo}
+          WallpaperLive {releases.WallpaperLive.version ?? 'v0.2.5'} · TransparentBar {releases.TransparentBar.version ?? 'v0.2.5'} · Ferric {releases.Ferric.version ?? 'v0.1.0'} · {t.hero.metaInfo}
           {anyUnavailable && (
             <span className="block mt-1">
               {t.download.releaseUnavailable}{' '}
@@ -78,6 +81,15 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
                 className="inline-flex items-center pointer-coarse:min-h-11 underline text-accent-text"
               >
                 TransparentBar
+              </a>{' '}
+              ·{' '}
+              <a
+                href="https://github.com/Raflyf/Ferric/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center pointer-coarse:min-h-11 underline text-accent-text"
+              >
+                Ferric
               </a>
             </span>
           )}

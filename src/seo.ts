@@ -41,8 +41,8 @@ export function renderPageMetadata({
   const imageUrl = siteOrigin + image;
   const resolvedImageAlt = imageAlt ?? (
     lang === 'id'
-      ? 'LivelyDesk — WallpaperLive dan TransparentBar untuk Windows 10 & 11'
-      : 'LivelyDesk — WallpaperLive and TransparentBar for Windows 10 & 11'
+      ? 'LivelyDesk — WallpaperLive, TransparentBar, dan Ferric untuk Windows 10 & 11'
+      : 'LivelyDesk — WallpaperLive, TransparentBar, and Ferric for Windows 10 & 11'
   );
   const json = escapeJsonLd(schema);
   return [
@@ -78,11 +78,11 @@ export function renderPageMetadata({
 
 export function renderHomeMetadata(lang: PageLanguage) {
   const title = lang === 'id'
-    ? 'LivelyDesk | Wallpaper Bergerak & Taskbar Transparan Windows 10 & 11'
-    : 'LivelyDesk | Live Wallpaper & Transparent Taskbar for Windows 10 & 11';
+    ? 'LivelyDesk | WallpaperLive, TransparentBar & Ferric untuk Windows 10 & 11'
+    : 'LivelyDesk | WallpaperLive, TransparentBar & Ferric for Windows 10 & 11';
   const description = lang === 'id'
-    ? 'LivelyDesk: WallpaperLive memutar video dan GIF lokal sebagai wallpaper bergerak, TransparentBar membuat taskbar transparan. Unduh gratis untuk Windows 10 & 11.'
-    : 'LivelyDesk: WallpaperLive plays your own videos and GIFs as live wallpapers, TransparentBar makes the taskbar transparent. Free apps for Windows 10 & 11.';
+    ? 'LivelyDesk: WallpaperLive untuk wallpaper bergerak, TransparentBar untuk taskbar transparan, dan Ferric sebagai pemutar musik native Rust untuk Windows 10 & 11.'
+    : 'LivelyDesk: WallpaperLive plays live wallpapers, TransparentBar makes the taskbar transparent, and Ferric is a native Rust music player for Windows 10 & 11.';
   const paths = { en: '/', id: '/id' };
   const schema = {
     '@context': 'https://schema.org',
@@ -90,7 +90,11 @@ export function renderHomeMetadata(lang: PageLanguage) {
       { '@type': 'WebSite', '@id': siteOrigin + '/#website', name: 'LivelyDesk', alternateName: ['LivelyDesk Windows Suite'], url: siteOrigin + '/', inLanguage: ['en', 'id'], sameAs: 'https://github.com/Raflyf/LivelyDesk' },
       { '@type': 'CollectionPage', '@id': siteOrigin + paths[lang] + '#webpage', url: siteOrigin + paths[lang], name: title, description, inLanguage: lang,
         isPartOf: { '@id': siteOrigin + '/#website' },
-        about: ['wallpaperlive', 'transparentbar'].map(slug => ({ '@type': 'SoftwareApplication', name: slug === 'wallpaperlive' ? 'WallpaperLive' : 'TransparentBar', url: siteOrigin + '/' + slug + (lang === 'id' ? '/id' : '') })) },
+        about: [
+          { '@type': 'SoftwareApplication', name: 'WallpaperLive', url: siteOrigin + '/wallpaperlive' + (lang === 'id' ? '/id' : '') },
+          { '@type': 'SoftwareApplication', name: 'TransparentBar', url: siteOrigin + '/transparentbar' + (lang === 'id' ? '/id' : '') },
+          { '@type': 'SoftwareApplication', name: 'Ferric', url: siteOrigin + '/ferric' + (lang === 'id' ? '/id' : '') },
+        ] },
     ],
   };
   return renderPageMetadata({ title, description, lang, paths, schema });

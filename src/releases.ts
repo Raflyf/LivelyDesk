@@ -1,4 +1,4 @@
-export type ProductRepo = 'WallpaperLive' | 'TransparentBar';
+export type ProductRepo = 'WallpaperLive' | 'TransparentBar' | 'Ferric';
 
 export interface ReleaseState {
   status: 'loading' | 'ready' | 'unavailable';
