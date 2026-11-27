@@ -71,7 +71,7 @@ export function renderDocumentation(lang: 'en' | 'id') {
     inLanguage: lang,
     url: canonical,
     author: { '@type': 'Person', name: 'Rafly Firmansyah', url: 'https://github.com/Raflyf' },
-    image: siteOrigin + '/images/og-livelydesk-v2.jpg',
+    image: siteOrigin + '/images/og-livelydesk-v4.jpg',
     dateModified: '2026-11-27',
     isPartOf: { '@type': 'WebSite', name: 'LivelyDesk', url: siteOrigin + '/' },
     citation: docSources.map(source => source.url),

@@ -41,7 +41,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
         "blocks": [
           {
             "kind": "p",
-            "text": "WallpaperLive plays local videos, GIFs, and images as Windows desktop wallpapers. TransparentBar removes the taskbar background while leaving Windows icons and controls in place. Ferric is a native Rust desktop music player combining local lossless audio folders with YouTube Music discovery, optional Spotify or OpenSubsonic sync, and synchronized lyrics. This LivelyDesk guide covers their separate installers and controls."
+            "text": "WallpaperLive plays local videos, GIFs, and images as Windows desktop wallpapers. TransparentBar removes the taskbar background while leaving Windows icons and controls in place. Ferric is a native Rust desktop music player that lets you sign in and sync your Spotify library (Free & Premium) alongside local lossless audio folders, YouTube Music discovery, OpenSubsonic, and synchronized lyrics. This LivelyDesk guide covers their separate installers and controls."
           },
           {
             "kind": "p",
@@ -461,7 +461,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
           },
           {
             "kind": "p",
-            "text": "The connector follows a thin visible band at the bottom edge of a maximized window, including color changes during scrolling. It samples four rows and smooths nearby columns. This is a softened approximation, not a capture of the entire application. Sampled pixels stay in memory and are not saved or uploaded."
+            "text": "The connector follows a thin visible band at the bottom edge of a maximized window, sampling at 16 ms while active, 64 ms when settled, and 250 ms when static with raw-frame change skipping. It samples four rows and smooths nearby columns. This is a softened approximation, not a capture of the entire application. Sampled pixels stay in memory and are not saved or uploaded."
           },
           {
             "kind": "note",
@@ -470,7 +470,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
           },
           {
             "kind": "p",
-            "text": "Sampling pauses during display sleep or session lock. Disabling the connector also stops its inactive eligibility-check timer."
+            "text": "Sampling pauses during display sleep or session lock. While idle, the overlay window is not allocated; disabling the connector stops its eligibility timer and releases overlay resources."
           }
         ]
       },
@@ -485,13 +485,13 @@ export const docs: Record<'en' | 'id', DocContent> = {
           },
           {
             "kind": "p",
-            "text": "TransparentBar checks GitHub Releases and notifies you through the tray. Check for updates starts a manual check; Update available opens the latest release page. About / license shows version and license information, and Buy me a coffee / Support via Saweria open only when selected."
+            "text": "Check updates at launch toggles automatic startup checks against GitHub Releases. Check for updates starts a manual check; Update available opens the latest release page. About / license shows version and license information, and Buy me a coffee / Support via Saweria open only when selected."
           },
           {
             "kind": "ol",
             "items": [
               "Choose Exit to restore the saved taskbar appearance before closing or removing the app.",
-              "For an MSI installer update, run the new MSI (TransparentBar-setup-v0.2.6.msi). It closes the running instance, restores its saved appearance, preserves the loaded versioned bridge DLL so Explorer never restarts, and sweeps older unlocked bridge DLLs on next launch.",
+              "For an MSI installer update, run the new MSI (TransparentBar-setup-v0.2.7.msi). It closes the running instance, restores its saved appearance, preserves the loaded versioned bridge DLL so Explorer never restarts, and sweeps older unlocked bridge DLLs on next launch.",
               "For an installed package, use its standard uninstall entry when removing it. Keep portable package files together while still in use."
             ]
           },
@@ -533,13 +533,13 @@ export const docs: Record<'en' | 'id', DocContent> = {
             "items": [
               "Open Ferric Releases, download the Windows x64 MSI installer or portable ZIP, and verify its SHA-256 digest against SHA256SUMS.txt.",
               "Run Setup as your normal Windows user without administrator privileges, or extract the portable ZIP to a permanent folder.",
-              "Launch Ferric. Add local music folders under Settings > Storage, or optionally connect YouTube Music, Spotify (Free & Premium), or OpenSubsonic/Navidrome under Settings > Accounts."
+              "Launch Ferric. Open Settings > Accounts to sign in with Spotify (Free & Premium) and sync your Spotify playlists and library directly into Ferric (or connect YouTube Music / OpenSubsonic/Navidrome), and add local music folders under Settings > Storage."
             ]
           },
           {
             "kind": "note",
-            "title": "Local-first and optional accounts",
-            "text": "You do not need a Google or Spotify account to play local audio folders or browse public YouTube Music discovery. Saved account tokens, cookies, and server passwords are encrypted at rest with Windows DPAPI (CryptProtectData)."
+            "title": "Spotify library sync & local-first freedom",
+            "text": "Signing in with Spotify (Free or Premium) syncs your Spotify playlists and library directly into Ferric, with saved tokens encrypted at rest via Windows DPAPI (CryptProtectData). You can also use Ferric offline with local lossless folders or browse public YouTube Music discovery without signing in."
           }
         ]
       },
@@ -556,8 +556,8 @@ export const docs: Record<'en' | 'id', DocContent> = {
             ],
             "rows": [
               [
-                "Unified libraries",
-                "Scans local FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, and AIFF folders alongside YouTube Music Home, Search, and Recommended Stations, unified Spotify (Free & Premium) sync, OpenSubsonic/Navidrome, and public playlist URL or .m3u/.csv import."
+                "Spotify sync & unified libraries",
+                "Sign in directly with Spotify (Free or Premium, no API key or Client ID needed) under Settings > Accounts to sync your Liked Songs, playlists, and Recommended Stations, alongside local FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, and AIFF folders, YouTube Music Home/Search/Smart Radio, OpenSubsonic/Navidrome, and public playlist URL or .m3u/.csv import."
               ],
               [
                 "Dual-deck audio engine",
@@ -605,7 +605,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
               ],
               [
                 "Taskbar & system tray",
-                "Provides taskbar thumbnail media buttons (Prev / Play-Pause / Next) and a Windows-theme-aware dark/light tray menu. Minimizing to tray trims working set (6.5-17.1 MB observed in v0.1.1)."
+                "Provides taskbar thumbnail media buttons (Prev / Play-Pause / Next) and a Windows-theme-aware dark/light tray menu. Minimizing to tray trims working set automatically (13.3 MB in v0.1.1 Task Manager capture; 6.5-17.1 MB across track switches)."
               ],
               [
                 "Hybrid GPU policy",
@@ -815,11 +815,11 @@ export const docs: Record<'en' | 'id', DocContent> = {
               },
               {
                 "label": "TransparentBar license",
-                "url": "https://github.com/Raflyf/TransparentBar/blob/7ac092906efd334b781d487d198cf2ccef35928a/LICENSE.md"
+                "url": "https://github.com/Raflyf/TransparentBar/blob/main/LICENSE.md"
               },
               {
                 "label": "TransparentBar source build instructions",
-                "url": "https://github.com/Raflyf/TransparentBar/blob/7ac092906efd334b781d487d198cf2ccef35928a/README.md"
+                "url": "https://github.com/Raflyf/TransparentBar/blob/main/README.md"
               },
               {
                 "label": "Ferric license",
@@ -877,7 +877,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
         "blocks": [
           {
             "kind": "p",
-            "text": "WallpaperLive memutar video, GIF, dan gambar lokal sebagai wallpaper desktop Windows. TransparentBar menghilangkan latar taskbar tanpa memindahkan ikon dan kontrol Windows. Ferric adalah pemutar musik desktop native Rust yang menggabungkan folder audio lossless lokal dengan eksplorasi YouTube Music, sinkronisasi Spotify atau OpenSubsonic opsional, serta lirik tersinkron. Panduan LivelyDesk ini membahas pemasang serta kontrol masing-masing aplikasi."
+            "text": "WallpaperLive memutar video, GIF, dan gambar lokal sebagai wallpaper desktop Windows. TransparentBar menghilangkan latar taskbar tanpa memindahkan ikon dan kontrol Windows. Ferric adalah pemutar musik desktop native Rust yang mendukung login dan sinkronisasi library Spotify (Free & Premium) bersama folder audio lossless lokal, eksplorasi YouTube Music, OpenSubsonic, serta lirik tersinkron. Panduan LivelyDesk ini membahas pemasang serta kontrol masing-masing aplikasi."
           },
           {
             "kind": "p",
@@ -1297,7 +1297,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
           },
           {
             "kind": "p",
-            "text": "Konektor mengikuti pita tipis yang terlihat di tepi bawah jendela maximized, termasuk perubahan warna saat menggulir. Konektor mengambil sampel empat baris dan menghaluskan kolom di sekitarnya. Hasilnya merupakan pendekatan lembut, bukan tangkapan seluruh aplikasi. Piksel sampel tetap di memori dan tidak disimpan atau diunggah."
+            "text": "Konektor mengikuti pita tipis yang terlihat di tepi bawah jendela maximized dengan pengambilan sampel 16 ms saat aktif, 64 ms saat tenang, dan 250 ms saat statis disertai skip frame identik. Konektor mengambil sampel empat baris dan menghaluskan kolom di sekitarnya. Hasilnya merupakan pendekatan lembut, bukan tangkapan seluruh aplikasi. Piksel sampel tetap di memori dan tidak disimpan atau diunggah."
           },
           {
             "kind": "note",
@@ -1306,7 +1306,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
           },
           {
             "kind": "p",
-            "text": "Pengambilan sampel berhenti sementara saat layar tidur atau sesi terkunci. Menonaktifkan konektor juga menghentikan timer pemeriksaan kelayakan jendela saat konektor tidak aktif."
+            "text": "Pengambilan sampel berhenti sementara saat layar tidur atau sesi terkunci. Saat diam, jendela overlay tidak dialokasikan; menonaktifkan konektor menghentikan timer kelayakan dan melepaskan sumber daya overlay."
           }
         ]
       },
@@ -1321,13 +1321,13 @@ export const docs: Record<'en' | 'id', DocContent> = {
           },
           {
             "kind": "p",
-            "text": "TransparentBar memeriksa GitHub Releases dan memberi pemberitahuan melalui tray. Check for updates memulai pemeriksaan manual; Update available membuka halaman rilis terbaru. About / license menampilkan versi serta lisensi, dan Buy me a coffee / Support via Saweria terbuka hanya saat dipilih."
+            "text": "Check updates at launch mengatur pemeriksaan pembaruan otomatis saat aplikasi dimulai. Check for updates memulai pemeriksaan manual; Update available membuka halaman rilis terbaru. About / license menampilkan versi serta lisensi, dan Buy me a coffee / Support via Saweria terbuka hanya saat dipilih."
           },
           {
             "kind": "ol",
             "items": [
               "Pilih Exit untuk memulihkan tampilan taskbar yang tersimpan sebelum menutup atau menghapus aplikasi.",
-              "Untuk pembaruan melalui pemasang MSI, jalankan MSI baru (TransparentBar-setup-v0.2.6.msi). Pemasang menutup instance aktif, memulihkan tampilan tersimpan, mempertahankan DLL bridge berversi yang sedang dimuat agar Explorer tidak perlu restart, dan membersihkan DLL lama yang tidak terkunci saat aplikasi dimulai.",
+              "Untuk pembaruan melalui pemasang MSI, jalankan MSI baru (TransparentBar-setup-v0.2.7.msi). Pemasang menutup instance aktif, memulihkan tampilan tersimpan, mempertahankan DLL bridge berversi yang sedang dimuat agar Explorer tidak perlu restart, dan membersihkan DLL lama yang tidak terkunci saat aplikasi dimulai.",
               "Untuk paket terpasang, gunakan entri uninstall standar saat menghapusnya. Tetap simpan file paket portable bersama selama masih digunakan."
             ]
           },
@@ -1369,13 +1369,13 @@ export const docs: Record<'en' | 'id', DocContent> = {
             "items": [
               "Buka Ferric Releases, unduh pemasang MSI Windows x64 atau ZIP portable, lalu cocokkan digest SHA-256 dengan SHA256SUMS.txt.",
               "Jalankan Setup sebagai pengguna Windows biasa tanpa hak administrator, atau ekstrak ZIP portable ke folder permanen.",
-              "Buka Ferric. Tambahkan folder musik lokal melalui Settings > Storage, atau tautkan YouTube Music, Spotify (Free & Premium), atau OpenSubsonic/Navidrome secara opsional di Settings > Accounts."
+              "Buka Ferric. Masuk melalui Settings > Accounts menggunakan akun Spotify (Free & Premium) untuk menyinkronkan playlist dan library Spotify langsung ke Ferric (atau hubungkan YouTube Music / OpenSubsonic/Navidrome), serta tambahkan folder musik lokal lewat Settings > Storage."
             ]
           },
           {
             "kind": "note",
-            "title": "Berbasis lokal dan akun opsional",
-            "text": "Anda tidak memerlukan akun Google atau Spotify untuk memutar folder audio lokal maupun menjelajahi feed publik YouTube Music. Token, cookie, dan kata sandi server yang disimpan dienkripsi lokal memakai Windows DPAPI (CryptProtectData)."
+            "title": "Sinkronisasi library Spotify & tetap bebas tanpa login",
+            "text": "Masuk memakai akun Spotify (Free maupun Premium) langsung menyinkronkan playlist dan library Spotify Anda ke Ferric dengan token terenkripsi lokal melalui Windows DPAPI (CryptProtectData). Anda tetap dapat memutar folder audio lossless lokal atau menjelajahi feed publik YouTube Music tanpa perlu login."
           }
         ]
       },
@@ -1392,8 +1392,8 @@ export const docs: Record<'en' | 'id', DocContent> = {
             ],
             "rows": [
               [
-                "Pustaka terpadu",
-                "Memindai folder lokal FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, dan AIFF bersama YouTube Music Home, Search, dan Recommended Stations, sinkronisasi Spotify (Free & Premium), OpenSubsonic/Navidrome, serta impor URL playlist publik atau .m3u/.csv."
+                "Sinkronisasi Spotify & pustaka terpadu",
+                "Login langsung memakai akun Spotify (Free maupun Premium, tanpa API key atau Client ID) di Settings > Accounts untuk menyinkronkan Liked Songs, playlist, dan Recommended Stations, berdampingan dengan folder lokal FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, dan AIFF, YouTube Music Home/Search/Smart Radio, OpenSubsonic/Navidrome, serta impor URL playlist publik atau .m3u/.csv."
               ],
               [
                 "Engine audio dual-deck",
@@ -1441,7 +1441,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
               ],
               [
                 "Taskbar & system tray",
-                "Menyediakan tombol media pada thumbnail taskbar (Prev / Play-Pause / Next) dan menu tray gelap/terang mengikuti tema Windows. Meminimalkan ke tray memangkas working set (terukur 6.5-17.1 MB pada v0.1.1)."
+                "Menyediakan tombol media pada thumbnail taskbar (Prev / Play-Pause / Next) dan menu tray gelap/terang mengikuti tema Windows. Meminimalkan ke tray memangkas working set otomatis (tercatat 13.3 MB pada tangkapan Task Manager v0.1.1; 6.5-17.1 MB lintas ganti lagu)."
               ],
               [
                 "Kebijakan GPU hybrid",
@@ -1651,11 +1651,11 @@ export const docs: Record<'en' | 'id', DocContent> = {
               },
               {
                 "label": "Lisensi TransparentBar",
-                "url": "https://github.com/Raflyf/TransparentBar/blob/7ac092906efd334b781d487d198cf2ccef35928a/LICENSE.md"
+                "url": "https://github.com/Raflyf/TransparentBar/blob/main/LICENSE.md"
               },
               {
                 "label": "Petunjuk build TransparentBar",
-                "url": "https://github.com/Raflyf/TransparentBar/blob/7ac092906efd334b781d487d198cf2ccef35928a/README.md"
+                "url": "https://github.com/Raflyf/TransparentBar/blob/main/README.md"
               },
               {
                 "label": "Lisensi Ferric",
@@ -1705,8 +1705,8 @@ export const docSources = [
   },
   {
     "name": "TransparentBar",
-    "revision": "7ac092906efd334b781d487d198cf2ccef35928a",
-    "url": "https://github.com/Raflyf/TransparentBar/blob/7ac092906efd334b781d487d198cf2ccef35928a/README.md"
+    "revision": "main",
+    "url": "https://github.com/Raflyf/TransparentBar/blob/main/README.md"
   },
   {
     "name": "Ferric",

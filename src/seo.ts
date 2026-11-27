@@ -18,7 +18,7 @@ export function renderPageMetadata({
   lang,
   paths,
   schema,
-  image = '/images/og-livelydesk-v2.jpg',
+  image = '/images/og-livelydesk-v4.jpg',
   imageAlt,
   imageWidth = 1200,
   imageHeight = 630,
@@ -81,8 +81,8 @@ export function renderHomeMetadata(lang: PageLanguage) {
     ? 'LivelyDesk | WallpaperLive, TransparentBar & Ferric untuk Windows 10 & 11'
     : 'LivelyDesk | WallpaperLive, TransparentBar & Ferric for Windows 10 & 11';
   const description = lang === 'id'
-    ? 'LivelyDesk: WallpaperLive untuk wallpaper bergerak, TransparentBar untuk taskbar transparan, dan Ferric sebagai pemutar musik native Rust untuk Windows 10 & 11.'
-    : 'LivelyDesk: WallpaperLive plays live wallpapers, TransparentBar makes the taskbar transparent, and Ferric is a native Rust music player for Windows 10 & 11.';
+    ? 'LivelyDesk: WallpaperLive untuk wallpaper bergerak, TransparentBar untuk taskbar transparan, dan Ferric sebagai pemutar musik native Rust dengan login dan sinkronisasi library Spotify.'
+    : 'LivelyDesk: WallpaperLive plays live wallpapers, TransparentBar clears the taskbar, and Ferric is a native Rust music player with Spotify login and library sync for Windows 10 & 11.';
   const paths = { en: '/', id: '/id' };
   const schema = {
     '@context': 'https://schema.org',

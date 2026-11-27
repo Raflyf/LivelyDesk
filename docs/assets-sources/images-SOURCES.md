@@ -9,11 +9,15 @@ The website uses [resource-use-orange.png](<resource-use-orange.png>), copied fr
 
 These are v0.1.5 snapshots supplied on 8 November 2026: tray playback 20.3 MB / 0.5% CPU and auto-pause 4.5 MB / 0% CPU. Changing annotation color does not create a new benchmark or promote capture versions.
 
-## TransparentBar
+## TransparentBar v0.2.7 assets (27 November 2026)
 
-[transparentbar-resource-use-v0.2.4.png](<transparentbar-resource-use-v0.2.4.png>) is an unchanged copy of the [author-supplied capture](https://github.com/Raflyf/TransparentBar/blob/e6c17bf9f730921666fb74a82517669e2fdcd056/assets/resource-usage-v0.2.4.png), referenced by the [README at the same revision](https://github.com/Raflyf/TransparentBar/blob/e6c17bf9f730921666fb74a82517669e2fdcd056/README.md#resource-use). It is 728 by 41 pixels and shows host memory of 3.9 MB, 0% CPU, 0 MB/s disk, and 0 Mbps network. The Explorer bridge is not included.
+Updated dark-mode desktop preview and Open Graph assets derived from TransparentBar `v0.2.7` ([desktop-preview.png](https://github.com/Raflyf/TransparentBar/blob/main/assets/desktop-preview.png), [resource-usage.png](https://github.com/Raflyf/TransparentBar/blob/main/assets/resource-usage.png) showing `0.2 MB` host memory, `0%` CPU, `0 MB/s` disk, `0 Mbps` network, excluding the Explorer bridge).
 
-SHA256: `1e36f81ff7794f1a7d87be97c49c2f37320309482b596b8386f6edb18f5d5fd4`.
+| Web asset | Source | Size / Resolution | SHA256 |
+| --- | --- | --- | --- |
+| `opt/desktop-preview-1200-v3.webp` | `assets/desktop-preview.png` (`v0.2.7`) | 65.6 KB (1200x925) | `dd1e6ac01e3b203562c9de46af32c43bed05ec98959166134097346fe5075d31` |
+| `opt/desktop-preview-640-v3.webp` | `assets/desktop-preview.png` (`v0.2.7`) | 23.5 KB (640x493) | `ad5c1920c2f365e1a3c709aa36b7cc006c3dbadce2fdc36b5ca089521acc0886` |
+| `og-transparentbar-v2.jpg` | Composed OG card from `transparentbar.png` + cropped `desktop-preview.png` (`v0.2.7`) | 113.3 KB (1200x630) | `4ce53d8b8858fe7d93d5b08210c6d56bbfd650a67c4fd021b037780c04fd285c` |
 
 ## WallpaperLive v0.2.5 / v0.2.4 showcase assets (21 November 2026)
 
@@ -35,13 +39,19 @@ All newly added WallpaperLive showcase captures on the website are served exclus
 
 ## Ferric v0.1.1 assets (27 November 2026)
 
-Ferric product showcase, icon WebPs, and social preview assets derived from the native `v0.1.0` capture ([ferric-home-v0.1.0.png](https://github.com/Raflyf/Ferric/blob/v0.1.1/assets/screenshots/ferric-home-v0.1.0.png), matching `v0.1.1` layout) and frameless `v0.1.1` product icon ([ferric.png](https://github.com/Raflyf/Ferric/blob/v0.1.1/assets/brand/ferric.png)).
+Ferric product showcase, interactive gallery WebPs, icon WebPs, and social preview assets derived from the native `v0.1.1` captures ([ferric-home-v0.1.1.png](https://github.com/Raflyf/Ferric/blob/main/assets/screenshots/ferric-home-v0.1.1.png), [ferric-lyrics-v0.1.1.png](https://github.com/Raflyf/Ferric/blob/main/assets/screenshots/ferric-lyrics-v0.1.1.png), [ferric-taskmgr-lyrics-v0.1.1.jpg](https://github.com/Raflyf/Ferric/blob/main/assets/screenshots/ferric-taskmgr-lyrics-v0.1.1.jpg), [ferric-taskmgr-tray-v0.1.1.jpg](https://github.com/Raflyf/Ferric/blob/main/assets/screenshots/ferric-taskmgr-tray-v0.1.1.jpg)) and frameless `v0.1.1` product icon ([ferric.png](https://github.com/Raflyf/Ferric/blob/main/assets/brand/ferric.png)).
 
 | Web asset | Source | Size / Resolution | SHA256 |
 | --- | --- | --- | --- |
-| `opt/ferric-home-1280-v2.webp` | `assets/screenshots/ferric-home-v0.1.0.png` | 90.4 KB (1280x780) | `f640acd9c56d58926fd7ca665539431deed50d50708524387f9b81e634ae256c` |
-| `opt/ferric-home-640-v2.webp` | `assets/screenshots/ferric-home-v0.1.0.png` | 33.6 KB (640x390) | `5ed6a93498f556e7387f280c2a67e342866aab53f69acbc31373fb409f7bab01` |
-| `og-ferric-v4.jpg` | Composed OG card from `ferric.png` + `ferric-home-1280-v2.webp` | 124.7 KB (1200x630) | `56bfb018955438a97b8c3b81aea40f38642858ab3f1bc88f08e030d199e28e7f` |
+| `opt/ferric-home-1280-v3.webp` | `assets/screenshots/ferric-home-v0.1.1.png` | 77.4 KB (1024x558) | `1b698de5676d2871f605c76b6b871cf7fb88ca6512809563d44e7e0716725f04` |
+| `opt/ferric-home-640-v3.webp` | `assets/screenshots/ferric-home-v0.1.1.png` | 38.3 KB (640x349) | `3cfb33b88d7b97b290486ccddf2f9f07b7209657afc6dbbb6d932cbbc28d1c4c` |
+| `opt/ferric-lyrics-1280-v1.webp` | `assets/screenshots/ferric-lyrics-v0.1.1.png` | 29.7 KB (1024x558) | `a4b5dd3e9f805971eaf1251eeadfc197848353b4fd3af913eedefdbe0d6fc4b6` |
+| `opt/ferric-lyrics-640-v1.webp` | `assets/screenshots/ferric-lyrics-v0.1.1.png` | 15.8 KB (640x349) | `298a355b1563d088ca0ecc44aa323516278fa3cbee36315e1268aa75478c8280` |
+| `opt/ferric-taskmgr-lyrics-1280-v1.webp` | `assets/screenshots/ferric-taskmgr-lyrics-v0.1.1.jpg` | 46.0 KB (1024x555) | `ce853a78d373160e06369c2e7f2800eb5154be194cc742227e221e033a03467b` |
+| `opt/ferric-taskmgr-lyrics-640-v1.webp` | `assets/screenshots/ferric-taskmgr-lyrics-v0.1.1.jpg` | 22.0 KB (640x347) | `c3508c1aee232be290d360ca5f6cbc45ab9db3a1f330d64f0efde886449591ff` |
+| `opt/ferric-taskmgr-tray-1280-v1.webp` | `assets/screenshots/ferric-taskmgr-tray-v0.1.1.jpg` | 37.1 KB (1024x551) | `ce9ae4e1550e4ce4a89f594270fac083f533e5e1af1c0e79b90479bbfeeb08b7` |
+| `opt/ferric-taskmgr-tray-640-v1.webp` | `assets/screenshots/ferric-taskmgr-tray-v0.1.1.jpg` | 18.4 KB (640x344) | `37f57f3c8398985f74bedc78cb6b84932103988b3d45339b694b277cd6b11ef7` |
+| `og-ferric-v5.jpg` | Composed OG card from `ferric.png`, `ferric-home-v0.1.1.png`, and `ferric-lyrics-v0.1.1.png` | 141.0 KB (1200x630) | `97161d8f2a7ce5e3708ed21fab0b827aae70c266e17a3a09e1fd0bb028ccdc7b` |
 | `../icons/ferric-128-v2.webp` | `assets/brand/ferric.png` (`v0.1.1`) | 6.9 KB (128x128) | `33c1fdce0c2acd3b0bb458fa84ed078e238c456e4b1f7c88d922a0d18ceb1640` |
 | `../icons/ferric-256-v2.webp` | `assets/brand/ferric.png` (`v0.1.1`) | 17.0 KB (256x256) | `888609129bcab8f2c9abdf6cf5550916703f82da7dc8a2cc2afedf197772b62a` |
 
@@ -49,4 +59,4 @@ Ferric product showcase, icon WebPs, and social preview assets derived from the 
 
 | Web asset | Source | Size / Resolution | SHA256 |
 | --- | --- | --- | --- |
-| `og-livelydesk-v2.jpg` | Composed 3-app suite OG card from `favicon.svg`, official product icons, `showcase-library-1280-v2.webp`, and `ferric-home-1280-v2.webp` | 138.1 KB (1200x630) | `6819b4c27adcf962700e0a669171805af3a15ff7df1e602ba3ebce2f52b9595d` |
+| `og-livelydesk-v4.jpg` | Composed 3-app suite OG card from `favicon.svg`, official product icons, `showcase-library-1280-v2.webp`, and `ferric-home-1280-v3.webp` (with TransparentBar `0.2 MB` and Ferric Spotify Sync) | 145.8 KB (1200x630) | `8ab3ed157986161616f9583afc3f55fbe4814e0eddbe3535f29b1919e9c1beec` |

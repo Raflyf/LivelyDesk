@@ -106,12 +106,12 @@ export const products: Record<ProductSlug, Product> = {
     }
   },
   transparentbar: {
-    name:'TransparentBar',version:'0.2.6',icon:'/icons/transparentbar.png',license:'MIT',repository:'https://github.com/Raflyf/TransparentBar',
+    name:'TransparentBar',version:'0.2.7',icon:'/icons/transparentbar.png',license:'MIT',repository:'https://github.com/Raflyf/TransparentBar',
     copy: {
       en: {
         title:'TransparentBar: Transparent Taskbar App for Windows 11 & 10 | LivelyDesk',
         heading:'A transparent taskbar for Windows 11 and Windows 10',
-        description:'Make your Windows taskbar transparent with TransparentBar, a free Rust app with tray controls, optional startup, and a maximized-window connector.',
+        description:'Make your Windows taskbar transparent with TransparentBar, a free Rust app (0.2 MB host) with tray controls, optional startup, and a maximized-window connector.',
         intro:'TransparentBar removes the taskbar background while keeping Windows icons and system controls in place. Your wallpaper stays visible behind pinned apps, with settings available from a native tray menu.',
         boundary:'This is a Windows x64 application, not a registry-only tweak. It supports legacy and XAML taskbar paths. Windows updates and other shell tools can affect compatibility.',
         guideSection:'transparentbar-install',
@@ -119,16 +119,16 @@ export const products: Record<ProductSlug, Product> = {
           {id:'features',title:'Taskbar transparency with tray controls',blocks:[
             {kind:'ul',items:[
               'Apply a clear taskbar background without blur or color effects, while preserving the existing Windows icons and controls.',
-              'Optionally enable a connector strip along the visible bottom edge of a maximized window. Its colors follow nearby content; fullscreen windows hide the strip.',
-              'Use Taskbar connector, Connector pattern, and Reduce connector animation in the tray to control the strip and its transitions.',
-              'Enable Run at sign-in if you want startup with Windows. This option is off by default.',
+              'Optionally enable a connector strip along the visible bottom edge of a maximized window (16 ms active, 64 ms settled, 250 ms static backoff with raw-frame change skipping); fullscreen windows hide the strip.',
+              'Use Taskbar connector, Connector pattern, and Reduce connector animation in the tray to control the strip and its transitions. When idle or disabled, the overlay window is not allocated.',
+              'Enable Run at sign-in and Check updates at launch independently from the tray menu. Startup at sign-in is off by default.',
               'Check GitHub Releases automatically or from the tray, then open the release page when an update is available. The app does not handle donation payments.'
             ]},
             {kind:'p',text:'The interface is built with Rust and Windows APIs, without a browser engine. Screen samples for the connector stay in memory rather than being saved or uploaded.'}
           ]},
           {id:'setup',title:'How to make the Windows taskbar transparent',blocks:[
             {kind:'ol',items:[
-              'Choose the per-user MSI installer (TransparentBar-setup-v0.2.6.msi) or portable ZIP from the official Releases page. Normal use does not require administrator access.',
+              'Choose the per-user MSI installer (TransparentBar-setup-v0.2.7.msi) or portable ZIP from the official Releases page. Normal use does not require administrator access.',
               'For portable use, extract the entire ZIP into a permanent folder and keep the executable and versioned bridge DLL together. MSI upgrades keep the loaded bridge DLL intact without restarting Explorer and clean up older unlocked DLLs on startup.',
               'Close other taskbar customization tools, then open TransparentBar. Find its tray icon near the clock or in the tray overflow menu.',
               'Use Taskbar connector to enable or disable the maximized-window strip. Set Run at sign-in only if you want it.',
@@ -136,8 +136,8 @@ export const products: Record<ProductSlug, Product> = {
             ]}
           ]},
           {id:'requirements',title:'Compatibility and connector limits',blocks:[
-            {kind:'table',headings:['Item','Supported scope'],rows:[['Operating system','Windows 10 or Windows 11 on x64. ARM64 is not supported.'],['Taskbar','Separate legacy and XAML paths. Compatibility can change after Windows updates.'],['Connector','Primary and secondary bottom-docked taskbars with auto-hide off. Other placements and fullscreen windows hide it.'],['Screen sampling','A thin band above the overlay, not a capture of the whole application. Display sleep and session lock pause sampling.'],['Portable updates','Keep EXE and versioned bridge DLL together. If you move the folder, disable and re-enable startup from the new location.']]},
-            {kind:'p',text:'The v0.2.4 Task Manager capture showed 3.9 MB for the host and 0% rounded CPU, excluding the bridge inside Explorer. It is one snapshot, not a fixed memory budget or a guarantee for other Windows setups.'}
+            {kind:'table',headings:['Item','Supported scope'],rows:[['Operating system','Windows 10 or Windows 11 on x64. ARM64 is not supported.'],['Taskbar','Separate legacy and XAML paths. Compatibility can change after Windows updates.'],['Connector','Primary and secondary bottom-docked taskbars with auto-hide off. Other placements and fullscreen windows hide it.'],['Screen sampling','A thin band above the overlay (16 ms active, 64 ms settled, 250 ms static), not a capture of the whole application. Display sleep and session lock pause sampling.'],['Portable updates','Keep EXE and versioned bridge DLL together. If you move the folder, disable and re-enable startup from the new location.']]},
+            {kind:'p',text:'The v0.2.7 Task Manager capture showed 0.2 MB for the host and 0% rounded CPU, excluding the bridge inside Explorer. It is one snapshot, not a fixed memory budget or a guarantee for other Windows setups.'}
           ]},
           {id:'questions',title:'Common taskbar questions',blocks:[
             {kind:'note',title:'Why is the taskbar still opaque?',text:'Close other taskbar tools and check whether a Windows update or shell modification changed the taskbar. The guide includes startup logs and the --diagnose command for a bug report.'},
@@ -149,7 +149,7 @@ export const products: Record<ProductSlug, Product> = {
       id: {
         title:'TransparentBar: Aplikasi Taskbar Transparan Windows 11 & 10 | LivelyDesk',
         heading:'Taskbar transparan untuk Windows 11 dan Windows 10',
-        description:'Buat taskbar Windows transparan dengan TransparentBar. Aplikasi Rust gratis dengan menu tray, startup opsional, dan konektor untuk jendela yang dimaksimalkan.',
+        description:'Buat taskbar Windows transparan dengan TransparentBar. Aplikasi Rust gratis (host 0.2 MB) dengan menu tray, startup opsional, dan konektor untuk jendela yang dimaksimalkan.',
         intro:'TransparentBar menghapus latar taskbar tanpa menghilangkan ikon dan kontrol Windows. Wallpaper tetap terlihat di belakang aplikasi yang disematkan, dengan pengaturan melalui menu tray native.',
         boundary:'Ini aplikasi Windows x64, bukan perubahan registry tanpa aplikasi. TransparentBar mendukung taskbar legacy dan XAML. Pembaruan Windows serta alat shell lain dapat memengaruhi kompatibilitas.',
         guideSection:'transparentbar-install',
@@ -157,16 +157,16 @@ export const products: Record<ProductSlug, Product> = {
           {id:'features',title:'Taskbar transparan dengan pengaturan tray',blocks:[
             {kind:'ul',items:[
               'Terapkan latar taskbar bening tanpa blur atau efek warna, dengan ikon dan kontrol Windows tetap di tempatnya.',
-              'Aktifkan strip konektor opsional pada tepi bawah jendela yang dimaksimalkan. Warnanya mengikuti konten terdekat; jendela fullscreen menyembunyikan strip.',
-              'Gunakan Taskbar connector, Connector pattern, dan Reduce connector animation di tray untuk mengatur strip dan transisi warnanya.',
-              'Aktifkan Run at sign-in jika ingin aplikasi berjalan bersama Windows. Pilihan ini mati secara default.',
+              'Aktifkan strip konektor opsional pada tepi bawah jendela yang dimaksimalkan (16 ms aktif, 64 ms tenang, 250 ms saat statis dengan skip frame identik); jendela fullscreen menyembunyikan strip.',
+              'Gunakan Taskbar connector, Connector pattern, dan Reduce connector animation di tray untuk mengatur strip dan transisinya. Saat tidak aktif atau dimatikan, jendela overlay tidak dialokasikan.',
+              'Atur Run at sign-in dan Check updates at launch secara terpisah dari menu tray. Startup saat sign-in mati secara default.',
               'Periksa GitHub Releases secara otomatis atau dari tray, lalu buka halaman rilis saat pembaruan tersedia. Aplikasi tidak memproses pembayaran dukungan.'
             ]},
             {kind:'p',text:'Antarmuka memakai Rust dan API Windows tanpa mesin browser. Sampel layar untuk konektor berada di memori, tidak disimpan atau diunggah.'}
           ]},
           {id:'setup',title:'Cara membuat taskbar transparan di Windows',blocks:[
             {kind:'ol',items:[
-              'Pilih pemasang MSI per pengguna (TransparentBar-setup-v0.2.6.msi) atau ZIP portable dari halaman Releases resmi. Pemakaian normal tidak memerlukan hak administrator.',
+              'Pilih pemasang MSI per pengguna (TransparentBar-setup-v0.2.7.msi) atau ZIP portable dari halaman Releases resmi. Pemakaian normal tidak memerlukan hak administrator.',
               'Untuk versi portable, ekstrak seluruh ZIP ke folder permanen lalu simpan EXE dan DLL bridge berversi bersama. Pembaruan MSI mempertahankan DLL bridge yang sedang dimuat agar Explorer tidak perlu restart dan otomatis membersihkan DLL lama yang tidak terkunci saat aplikasi dimulai.',
               'Tutup alat kustomisasi taskbar lain, lalu buka TransparentBar. Cari ikon tray di dekat jam atau pada menu ikon tersembunyi.',
               'Gunakan Taskbar connector untuk mengaktifkan atau mematikan strip jendela. Pilih Run at sign-in hanya jika diperlukan.',
@@ -174,8 +174,8 @@ export const products: Record<ProductSlug, Product> = {
             ]}
           ]},
           {id:'requirements',title:'Kompatibilitas dan batas konektor',blocks:[
-            {kind:'table',headings:['Bagian','Cakupan dukungan'],rows:[['Sistem operasi','Windows 10 atau Windows 11 x64. ARM64 tidak didukung.'],['Taskbar','Jalur legacy dan XAML terpisah. Kompatibilitas dapat berubah setelah pembaruan Windows.'],['Konektor','Taskbar bawah pada monitor utama dan sekunder, dengan auto-hide dimatikan. Posisi lain dan fullscreen menyembunyikan konektor.'],['Sampling layar','Pita tipis di atas overlay, bukan tangkapan seluruh aplikasi. Layar tidur dan sesi terkunci menjeda sampling.'],['Pembaruan portable','Simpan EXE dan DLL bridge berversi bersama. Jika folder dipindah, matikan lalu aktifkan startup dari lokasi baru.']]},
-            {kind:'p',text:'Cuplikan Task Manager v0.2.4 menunjukkan host sebesar 3.9 MB dan CPU dibulatkan 0%, tanpa bridge di dalam Explorer. Ini satu cuplikan, bukan anggaran memori tetap atau jaminan untuk sistem Windows lain.'}
+            {kind:'table',headings:['Bagian','Cakupan dukungan'],rows:[['Sistem operasi','Windows 10 atau Windows 11 x64. ARM64 tidak didukung.'],['Taskbar','Jalur legacy dan XAML terpisah. Kompatibilitas dapat berubah setelah pembaruan Windows.'],['Konektor','Taskbar bawah pada monitor utama dan sekunder, dengan auto-hide dimatikan. Posisi lain dan fullscreen menyembunyikan konektor.'],['Sampling layar','Pita tipis di atas overlay (16 ms aktif, 64 ms tenang, 250 ms statis), bukan tangkapan seluruh aplikasi. Layar tidur dan sesi terkunci menjeda sampling.'],['Pembaruan portable','Simpan EXE dan DLL bridge berversi bersama. Jika folder dipindah, matikan lalu aktifkan startup dari lokasi baru.']]},
+            {kind:'p',text:'Cuplikan Task Manager v0.2.7 menunjukkan host sebesar 0.2 MB dan CPU dibulatkan 0%, tanpa bridge di dalam Explorer. Ini satu cuplikan, bukan anggaran memori tetap atau jaminan untuk sistem Windows lain.'}
           ]},
           {id:'questions',title:'Pertanyaan tentang taskbar',blocks:[
             {kind:'note',title:'Kenapa taskbar belum transparan?',text:'Tutup alat taskbar lain dan periksa apakah pembaruan Windows atau modifikasi shell mengubah taskbar. Panduan menjelaskan log startup dan perintah --diagnose untuk laporan masalah.'},
@@ -194,26 +194,27 @@ export const products: Record<ProductSlug, Product> = {
     repository: 'https://github.com/Raflyf/Ferric',
     copy: {
       en: {
-        title: 'Ferric: Native Rust Music Player for Windows 11 & 10 | LivelyDesk',
-        heading: 'Native Rust music player for Windows 11 and Windows 10',
-        description: 'Play local lossless music alongside YouTube Music and Spotify libraries with Ferric. Dual-deck crossfade, 10-band EQ, synced lyrics, Windows 11 Acrylic, and SMTC.',
-        intro: 'Ferric is a native Windows desktop music player built in Rust with DirectX 11 hardware UI, a pure-Rust dual-deck audio engine, and local SQLite storage. Combine local FLAC/MP3/Opus folders with YouTube Music discovery, optional Spotify library sync, and synchronized lyrics without Electron.',
+        title: 'Ferric: Native Rust Music Player with Spotify Library Sync | LivelyDesk',
+        heading: 'Native Rust music player with Spotify library sync for Windows',
+        description: 'Sign in and sync your Spotify library (Free & Premium) alongside local lossless music and YouTube Music with Ferric. Dual-deck crossfade, 10-band EQ, synced lyrics, and Windows 11 Acrylic.',
+        intro: 'Ferric is a native Windows desktop music player built in Rust with DirectX 11 hardware UI, a pure-Rust dual-deck audio engine, and local SQLite storage. Sign in with your Spotify account (Free & Premium) to sync your playlists and library alongside local FLAC/MP3/Opus folders, YouTube Music discovery, and synchronized lyrics without Electron.',
         boundary: 'Ferric is a desktop audio player and library controller. No copyrighted music files are bundled; local folders and optional YouTube Music, Spotify, or OpenSubsonic accounts belong to the user.',
         guideSection: 'ferric-install',
         sections: [
           {
             id: 'features',
-            title: 'Audiophile playback, synced lyrics, and Windows 11 Acrylic',
+            title: 'Spotify library sync, audiophile playback, and Windows 11 Acrylic',
             blocks: [
               {
                 kind: 'ul',
                 items: [
-                  'Scan local lossless and lossy audio folders (FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, AIFF) alongside YouTube Music Home, Search, and Recommended Stations, plus optional Spotify (Free & Premium) and OpenSubsonic/Navidrome sync.',
+                  'Sign in directly with Spotify (Free or Premium, no API key or Developer Client ID required) under Settings > Accounts to sync your Liked Songs, personal and followed playlists, and personalized Recommended Stations into Ferric.',
+                  'Scan local lossless/lossy folders (FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, AIFF), browse YouTube Music Home/Search/Smart Radio, connect OpenSubsonic/Navidrome, or import public playlist URLs and .m3u/.csv files.',
                   'Pure-Rust dual-deck engine with gapless album playback, 0-12 s auto-crossfade (140 Hz Bass-Swap Automix, S-Curve Velvet, Equal-Power), 10-band parametric Biquad EQ, 24 built-in AutoEq profiles, Equalizer APO import/export, ReplayGain, Sleep Timer, and one-click bottom-bar Playback Speed (0.75x to 1.5x).',
-                  '4-stage synchronized lyrics waterfall (local .lrc sidecar, embedded tags, LRCLIB, Lyrics.ovh) with timing offset buttons, Fullscreen Lyrics aurora view, and optional docked HD music video clips.',
+                  '4-stage synchronized lyrics waterfall (local .lrc sidecar, embedded tags, LRCLIB, Lyrics.ovh) with timing offset buttons (-0.5s / +0.5s), Fullscreen Synced Lyrics aurora stage with live signal path telemetry, and optional docked HD music video clips.',
                   'Four themes (AMOLED Black default, Native Acrylic, Obsidian Studio, Warm Cream Light) with GPU HSV tint picker, Adaptive Artwork Accent, and Adaptive Acrylic Tint calibrated for WCAG AA contrast.',
                   'Full Windows SMTC integration (album cover art, live timeline position, and seekbar support for Quick Settings, Nusa Pro, NotchPixel, and ModernFlyouts), taskbar thumbnail media buttons, and device-theme-aware dark/light system tray controls.',
-                  'Integrated-GPU-first DX11 policy keeps discrete laptop GPUs asleep, while Windows DPAPI encrypts saved account credentials at rest and full MSI uninstall cleans all Ferric user data cleanly.'
+                  'Integrated-GPU-first DX11 policy keeps discrete laptop GPUs asleep, while Windows DPAPI encrypts saved Spotify and account credentials at rest and full MSI uninstall cleans all Ferric user data cleanly.'
                 ]
               },
               {
@@ -224,14 +225,14 @@ export const products: Record<ProductSlug, Product> = {
           },
           {
             id: 'setup',
-            title: 'How to install and set up Ferric',
+            title: 'How to install and sync your Spotify or local library',
             blocks: [
               {
                 kind: 'ol',
                 items: [
                   'Download the per-user Windows x64 MSI installer (ferricsetup-v0.1.1.msi) or portable ZIP (Ferric-v0.1.1-windows-x86_64.zip) from the official GitHub Release and verify its SHA-256 digest against SHA256SUMS.txt.',
                   'Run Setup for your user account without administrator privileges, or extract the portable ZIP into a permanent folder.',
-                  'Open Settings > Storage to add your local music folders, or open Settings > Accounts to optionally connect YouTube Music, Spotify, or OpenSubsonic/Navidrome.',
+                  'Open Settings > Accounts and sign in through the unified Spotify Account (Free & Premium) card to sync your Spotify playlists and library, or connect YouTube Music / OpenSubsonic. Add local music folders under Settings > Storage.',
                   'Open Settings > Appearance to switch between AMOLED Black, Native Acrylic, Obsidian Studio, and Warm Cream Light, or adjust UI zoom (Ctrl - / Ctrl + / Ctrl 0).',
                   'Use Space to play/pause, Shift+Left/Right to skip tracks, L for Lyrics, F for Fullscreen Lyrics, and Ctrl+K for the Command Palette.'
                 ]
@@ -248,15 +249,16 @@ export const products: Record<ProductSlug, Product> = {
                 rows: [
                   ['Operating system', 'Windows 10 or Windows 11 on a 64-bit (x86_64) PC. No administrator rights needed.'],
                   ['Native Acrylic', 'Hardware DirectComposition Acrylic works best on Windows 11; solid themes work on both Windows 10 and Windows 11.'],
-                  ['GPU policy', 'Prefers the integrated GPU on hybrid systems so discrete NVIDIA/AMD GPUs stay asleep (0 NVIDIA DLLs loaded in idle test).'],
-                  ['Active streaming playback (v0.1.1)', '35.5 - 49.5 MB Private Working Set, 0.59 - 0.82% CPU, 2.0 - 2.7% iGPU across track switches with cover artwork and synced lyrics active (47.1 MB peak with Fullscreen Lyrics).'],
-                  ['UI open, idle (v0.1.1)', '6.0 MB Private Working Set (8.3 MB Working Set), 0.00% CPU, 0.0% GPU measured 10 s after launch.'],
-                  ['Minimized to tray, playing (v0.1.1)', '6.5 - 17.1 MB Private Working Set, 0.14% CPU, 0.0% GPU across 4 live track switches in tray.']
+                  ['GPU policy', 'Prefers the integrated GPU on hybrid systems so discrete NVIDIA/AMD GPUs stay asleep (0 dGPU DLLs loaded in idle test).'],
+                  ['UI open, idle (v0.1.1)', '6.0 MB memory, 0.0% CPU, 0.0% GPU (iGPU only, 0 dGPU DLLs loaded, measured 10 s after launch).'],
+                  ['Active streaming playback, UI open (v0.1.1)', '49.0 MB memory, 0.3% CPU, 0 MB/s disk, 0 Mbps steady after buffer (35.5 - 49.5 MB across track switches).'],
+                  ['Fullscreen Synced Lyrics active (v0.1.1)', '51.6 MB memory, 2.8% CPU, 0 MB/s disk with live ambient aurora shader and real-time visualizer on iGPU.'],
+                  ['Minimized to tray, playing (v0.1.1)', '13.3 MB memory, 0.5% CPU, 0.0% GPU with automatic working-set trimming (6.5 - 17.1 MB across track switches).']
                 ]
               },
               {
                 kind: 'p',
-                text: 'Measurements were recorded on the author\'s Windows 11 laptop and are not fixed ceilings. Actual memory and CPU depend on library size, display DPI, graphics driver, active streaming codec, and video clip usage.'
+                text: 'Observed on the author\'s Windows 11 laptop (x86_64, Intel iGPU + hybrid dGPU), not fixed ceilings or guarantees. Actual memory, CPU, and GPU depend on library size, display DPI, graphics driver, streaming codec, and Fullscreen Lyrics or video clip usage.'
               }
             ]
           },
@@ -266,8 +268,8 @@ export const products: Record<ProductSlug, Product> = {
             blocks: [
               {
                 kind: 'note',
-                title: 'Do I need a Spotify or Google account?',
-                text: 'No. Ferric plays local audio folders and browses public YouTube Music discovery immediately without signing in. Account connections are completely optional.'
+                title: 'Can I sign in with Spotify and sync my Spotify playlists?',
+                text: 'Yes. Open Settings > Accounts and sign in with your Spotify account (both Free and Premium are supported in one unified sign-in card) to sync your playlists and library into Ferric. Credentials are encrypted locally with Windows DPAPI, and signing in remains optional if you only want local lossless files or public YouTube Music discovery.'
               },
               {
                 kind: 'note',
@@ -277,33 +279,34 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'note',
                 title: 'Does Ferric wake my discrete laptop GPU or run Electron?',
-                text: 'No. Ferric is compiled natively in Rust with a DirectX 11 UI and an integrated-GPU-first adapter policy (0 NVIDIA DLLs loaded in idle testing), with zero Chromium or Electron runtime overhead.'
+                text: 'No. Ferric is compiled natively in Rust with a DirectX 11 UI and an integrated-GPU-first adapter policy (0 dGPU DLLs loaded in idle testing), with zero Chromium or Electron runtime overhead.'
               }
             ]
           }
         ]
       },
       id: {
-        title: 'Ferric: Pemutar Musik Native Rust untuk Windows 11 & 10 | LivelyDesk',
-        heading: 'Pemutar musik native Rust untuk Windows 11 dan Windows 10',
-        description: 'Putar koleksi lossless lokal bersama pustaka YouTube Music dan Spotify di Ferric. Dual-deck crossfade, EQ 10-band, lirik tersinkron, Windows 11 Acrylic, dan SMTC.',
-        intro: 'Ferric adalah pemutar musik desktop native Windows yang dibangun dengan Rust, antarmuka DirectX 11, engine audio dual-deck murni Rust, dan penyimpanan SQLite lokal. Gabungkan folder FLAC/MP3/Opus lokal dengan eksplorasi YouTube Music, sinkronisasi pustaka Spotify opsional, dan lirik tersinkron tanpa Electron.',
+        title: 'Ferric: Pemutar Musik Native Rust & Sinkronisasi Library Spotify | LivelyDesk',
+        heading: 'Pemutar musik native Rust dengan login dan sinkronisasi library Spotify',
+        description: 'Login dan sinkronkan library Spotify (Free & Premium) bersama koleksi lossless lokal dan YouTube Music di Ferric. Dual-deck crossfade, EQ 10-band, lirik tersinkron, dan Windows 11 Acrylic.',
+        intro: 'Ferric adalah pemutar musik desktop native Windows yang dibangun dengan Rust, antarmuka DirectX 11, engine audio dual-deck murni Rust, dan penyimpanan SQLite lokal. Masuk dengan akun Spotify Anda (Free & Premium) untuk menyinkronkan playlist dan library Spotify bersama folder FLAC/MP3/Opus lokal, eksplorasi YouTube Music, dan lirik tersinkron tanpa Electron.',
         boundary: 'Ferric adalah pemutar audio desktop dan pengelola pustaka. Tidak ada berkas musik berhak cipta yang disertakan; folder lokal serta akun YouTube Music, Spotify, atau OpenSubsonic opsional sepenuhnya milik pengguna.',
         guideSection: 'ferric-install',
         sections: [
           {
             id: 'features',
-            title: 'Pemutaran audiophile, lirik tersinkron, dan Windows 11 Acrylic',
+            title: 'Sinkronisasi library Spotify, pemutaran audiophile, dan Windows 11 Acrylic',
             blocks: [
               {
                 kind: 'ul',
                 items: [
-                  'Pindai folder audio lossless dan lossy lokal (FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, AIFF) bersama YouTube Music Home, Search, dan Recommended Stations, serta sinkronisasi opsional Spotify (Free & Premium) dan OpenSubsonic/Navidrome.',
+                  'Login langsung memakai akun Spotify (Free maupun Premium, tanpa API key atau Developer Client ID) di Settings > Accounts untuk menyinkronkan Liked Songs, playlist pribadi maupun yang diikuti, serta Recommended Stations langsung ke Ferric.',
+                  'Pindai folder audio lossless/lossy lokal (FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, AIFF), jelajahi YouTube Music Home/Search/Smart Radio, hubungkan OpenSubsonic/Navidrome, atau impor URL playlist publik dan berkas .m3u/.csv.',
                   'Engine dual-deck murni Rust dengan pemutaran album gapless, auto-crossfade 0-12 detik (Bass-Swap Automix 140 Hz, S-Curve Velvet, Equal-Power), EQ parametrik Biquad 10-band, 24 profil AutoEq bawaan, impor/ekspor Equalizer APO, ReplayGain, Sleep Timer, dan tombol Playback Speed (0.75x sampai 1.5x) langsung di bar bawah.',
-                  'Lirik tersinkron 4 tahap (berkas .lrc lokal, tag tertanam, LRCLIB, Lyrics.ovh) lengkap dengan geser waktu (-0.5s / +0.5s), tampilan Fullscreen Lyrics berlatar aurora, serta pemutar klip video HD opsional.',
+                  'Lirik tersinkron 4 tahap (berkas .lrc lokal, tag tertanam, LRCLIB, Lyrics.ovh) lengkap dengan geser waktu (-0.5s / +0.5s), tampilan Fullscreen Synced Lyrics berlatar aurora beserta telemetri jalur sinyal real-time, serta pemutar klip video HD opsional.',
                   'Empat preset tema (AMOLED Black bawaan, Native Acrylic, Obsidian Studio, Warm Cream Light) dengan pemilih warna HSV GPU, Adaptive Artwork Accent, dan Adaptive Acrylic Tint yang menjaga kontras WCAG AA.',
                   'Integrasi penuh Windows SMTC (sampul album, posisi timeline real-time, dan seek untuk Quick Settings, Nusa Pro, NotchPixel, ModernFlyouts), tombol kontrol di thumbnail taskbar, serta menu tray dark/light mengikuti tema Windows.',
-                  'Kebijakan DX11 prioritas iGPU menjaga GPU diskrit laptop tetap tidur, kredensial akun terenkripsi lokal memakai Windows DPAPI, dan uninstall MSI penuh membersihkan seluruh data Ferric sampai ke akar.'
+                  'Kebijakan DX11 prioritas iGPU menjaga GPU diskrit laptop tetap tidur, kredensial Spotify dan akun terenkripsi lokal memakai Windows DPAPI, dan uninstall MSI penuh membersihkan seluruh data Ferric sampai ke akar.'
                 ]
               },
               {
@@ -314,14 +317,14 @@ export const products: Record<ProductSlug, Product> = {
           },
           {
             id: 'setup',
-            title: 'Cara memasang dan mulai memakai Ferric',
+            title: 'Cara memasang dan menyinkronkan library Spotify atau musik lokal',
             blocks: [
               {
                 kind: 'ol',
                 items: [
                   'Unduh pemasang MSI per pengguna Windows x64 (ferricsetup-v0.1.1.msi) atau ZIP portable (Ferric-v0.1.1-windows-x86_64.zip) dari GitHub Release resmi, lalu cocokkan hash SHA-256 dengan SHA256SUMS.txt.',
                   'Jalankan Setup untuk akun pengguna Anda tanpa hak administrator, atau ekstrak ZIP portable ke folder permanen.',
-                  'Buka Settings > Storage untuk menambahkan folder musik lokal, atau Settings > Accounts untuk menautkan akun YouTube Music, Spotify, atau OpenSubsonic/Navidrome secara opsional.',
+                  'Buka Settings > Accounts lalu login melalui kartu terpadu Spotify Account (Free & Premium) untuk menyinkronkan playlist dan library Spotify Anda, atau hubungkan YouTube Music / OpenSubsonic. Tambahkan folder musik lokal lewat Settings > Storage.',
                   'Buka Settings > Appearance untuk beralih antara AMOLED Black, Native Acrylic, Obsidian Studio, dan Warm Cream Light, atau atur zoom UI (Ctrl - / Ctrl + / Ctrl 0).',
                   'Gunakan Space untuk play/pause, Shift+Left/Right untuk ganti lagu, L untuk panel Lirik, F untuk Fullscreen Lyrics, dan Ctrl+K untuk Command Palette.'
                 ]
@@ -338,15 +341,16 @@ export const products: Record<ProductSlug, Product> = {
                 rows: [
                   ['Sistem operasi', 'Windows 10 atau Windows 11 64-bit (x86_64). Tidak memerlukan hak administrator.'],
                   ['Native Acrylic', 'Efek Acrylic DirectComposition bekerja paling optimal di Windows 11; tema solid berjalan penuh di Windows 10 maupun Windows 11.'],
-                  ['Kebijakan GPU', 'Memprioritaskan iGPU pada sistem hybrid agar GPU diskrit tetap tidur (0 DLL NVIDIA termuat saat uji idle).'],
-                  ['Pemutaran streaming aktif (v0.1.1)', '35.5 - 49.5 MB Private Working Set, 0.59 - 0.82% CPU, 2.0 - 2.7% iGPU saat perpindahan lagu dengan sampul album dan lirik aktif (puncak 47.1 MB saat Fullscreen Lyrics).'],
-                  ['UI terbuka, idle (v0.1.1)', '6.0 MB Private Working Set (8.3 MB Working Set), 0.00% CPU, 0.0% GPU diukur 10 detik setelah dibuka.'],
-                  ['Di system tray sambil memutar (v0.1.1)', '6.5 - 17.1 MB Private Working Set, 0.14% CPU, 0.0% GPU setelah 4 kali ganti lagu di tray.']
+                  ['Kebijakan GPU', 'Memprioritaskan iGPU pada sistem hybrid agar GPU diskrit tetap tidur (0 DLL dGPU termuat saat uji idle).'],
+                  ['UI terbuka, idle (v0.1.1)', '6.0 MB memori, 0.0% CPU, 0.0% GPU (iGPU saja, 0 DLL dGPU termuat, diukur 10 detik setelah dibuka).'],
+                  ['Pemutaran streaming aktif, UI terbuka (v0.1.1)', '49.0 MB memori, 0.3% CPU, 0 MB/s disk, 0 Mbps stabil setelah buffer (35.5 - 49.5 MB lintas ganti lagu).'],
+                  ['Fullscreen Synced Lyrics aktif (v0.1.1)', '51.6 MB memori, 2.8% CPU, 0 MB/s disk dengan shader aurora adaptif dan visualizer real-time di iGPU.'],
+                  ['Di system tray sambil memutar (v0.1.1)', '13.3 MB memori, 0.5% CPU, 0.0% GPU dengan pemangkasan working set otomatis (6.5 - 17.1 MB lintas ganti lagu).']
                 ]
               },
               {
                 kind: 'p',
-                text: 'Pengukuran diambil di laptop Windows 11 pengembang dan bukan batas baku. Pemakaian memori serta CPU aktual bergantung pada ukuran pustaka, skala DPI, driver grafis, codec streaming, dan pemakaian klip video.'
+                text: 'Diamati di laptop Windows 11 pengembang (x86_64, Intel iGPU + hybrid dGPU), bukan batas baku atau jaminan. Pemakaian memori, CPU, dan GPU aktual bergantung pada ukuran pustaka, skala DPI, driver grafis, codec streaming, serta penggunaan Fullscreen Lyrics atau klip video.'
               }
             ]
           },
@@ -356,8 +360,8 @@ export const products: Record<ProductSlug, Product> = {
             blocks: [
               {
                 kind: 'note',
-                title: 'Apakah wajib masuk akun Spotify atau Google?',
-                text: 'Tidak. Ferric langsung memutar folder audio lokal dan menelusuri eksplorasi publik YouTube Music tanpa login. Koneksi akun sepenuhnya opsional.'
+                title: 'Apakah bisa login akun Spotify dan menyinkronkan playlist Spotify?',
+                text: 'Ya. Buka Settings > Accounts dan masuk memakai akun Spotify Anda (mendukung Free maupun Premium dalam satu kartu login terpadu) untuk menyinkronkan playlist dan library Spotify langsung ke Ferric. Kredensial dienkripsi lokal dengan Windows DPAPI, dan login tetap opsional jika Anda hanya ingin memutar folder lossless lokal atau feed publik YouTube Music.'
               },
               {
                 kind: 'note',
@@ -367,7 +371,7 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'note',
                 title: 'Apakah Ferric membangunkan GPU diskrit laptop atau memakai Electron?',
-                text: 'Tidak. Ferric dikompilasi native dengan Rust, antarmuka DirectX 11, dan kebijakan prioritas iGPU (0 DLL NVIDIA termuat saat uji idle), tanpa runtime Chromium maupun Electron.'
+                text: 'Tidak. Ferric dikompilasi native dengan Rust, antarmuka DirectX 11, dan kebijakan prioritas iGPU (0 DLL dGPU termuat saat uji idle), tanpa runtime Chromium maupun Electron.'
               }
             ]
           }

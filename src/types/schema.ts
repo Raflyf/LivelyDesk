@@ -1,21 +1,6 @@
 export type Language = 'id' | 'en';
 
-export type SimulatorTabKey = 'desktop' | 'library' | 'clock' | 'settings' | 'taskbar' | 'ferric' | 'telemetry';
-export type TelemetryStateKey = 'tray' | 'openPanel' | 'cached' | 'paused';
-
-export interface TelemetryStateSpec {
-  label: string;
-  versionTag: string;
-  ram: string;
-  cpu: string;
-  disk: string;
-  net: string;
-  caption: string;
-  alt: string;
-  imageBase: string;
-  width: number;
-  height: number;
-}
+export type SimulatorTabKey = 'desktop' | 'library' | 'taskbar' | 'ferric';
 
 export interface Translation {
   nav: {
@@ -62,16 +47,9 @@ export interface Translation {
     soundOff: string;
     soundOn: string;
     tabs: Record<SimulatorTabKey, string>;
-    tags: Record<Exclude<SimulatorTabKey, 'telemetry'>, string>;
-    alts: Record<Exclude<SimulatorTabKey, 'telemetry'>, string>;
+    tags: Record<SimulatorTabKey, string>;
+    alts: Record<SimulatorTabKey, string>;
     captions: Record<SimulatorTabKey, { title: string; desc: string }>;
-    telemetryStates: Record<TelemetryStateKey, TelemetryStateSpec>;
-    telemetryMetricsLabel: {
-      ram: string;
-      cpu: string;
-      disk: string;
-      net: string;
-    };
   };
   features: {
     badge: string;
@@ -123,13 +101,21 @@ export interface Translation {
     cpuCol: string;
     notesCol: string;
     contextTitle: string;
-    rows: {
-      state: string;
-      ram: string;
-      ramMb: number;
-      cpu: string;
-      notes: string;
-      highlight?: 'accent' | 'subtle';
+    groups: {
+      id: 'wallpaperlive' | 'ferric' | 'transparentbar';
+      name: string;
+      version: string;
+      icon: string;
+      summary: string;
+      maxRamMb: number;
+      rows: {
+        state: string;
+        ram: string;
+        ramMb: number;
+        cpu: string;
+        notes: string;
+        highlight?: 'accent' | 'subtle';
+      }[];
     }[];
     disclaimer: string;
   };

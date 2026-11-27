@@ -39,7 +39,7 @@
 
 1. **[WallpaperLive](https://github.com/Raflyf/WallpaperLive):** Native Windows live wallpaper engine. Plays local videos, GIFs, and images with hardware-accelerated D3D11 decoding via native `libmpv`, GPU-accelerated 4K SDR caching (`NVENC` / `AMF` / `QSV` + `libx264` CPU fallback), an in-app 3x3 thumbnail library, 5-tier cache quality presets (`Native`, `High`, `Optimize`, `Medium`, `Low`), Smoked Ink Black Acrylic UI, an optional Desktop Day Clock widget, and `Open TransparentBar` integration in Settings. Playback auto-pauses per display for maximized or fullscreen apps.
 2. **[TransparentBar](https://github.com/Raflyf/TransparentBar):** Native Rust taskbar transparency with legacy and XAML taskbar support. Distributed as a per-user WiX `.msi` installer and portable `.zip` with conflict-free versioned bridge DLL upgrades. The tray controls an optional maximized-window connector, its grid pattern and color transitions, startup at sign-in (off by default), optional Saweria/Yapp support links, and GitHub release checks.
-3. **[Ferric](https://github.com/Raflyf/Ferric):** Native Rust desktop Hi-Fi music player with a DirectX 11 UI (`makepad-widgets`), pure-Rust dual-deck gapless/crossfade engine, 10-band parametric Biquad EQ + 24 AutoEq profiles, local lossless library scanning alongside YouTube Music and optional Spotify (Free & Premium) or OpenSubsonic/Navidrome sync, 4-stage synchronized and Fullscreen Lyrics, Windows 11 Native Acrylic with adaptive cover accent, full Windows SMTC integration, DPAPI-encrypted local credentials, and per-user MSI/portable releases.
+3. **[Ferric](https://github.com/Raflyf/Ferric):** Native Rust desktop Hi-Fi music player with a DirectX 11 UI (`makepad-widgets`), unified Spotify account login & library sync (Free & Premium), pure-Rust dual-deck gapless/crossfade engine, 10-band parametric Biquad EQ + 24 AutoEq profiles, local lossless library scanning alongside YouTube Music and OpenSubsonic/Navidrome, 4-stage synchronized and Fullscreen Synced Lyrics, Windows 11 Native Acrylic with Adaptive Acrylic Tint, full Windows SMTC integration, DPAPI-encrypted local credentials, and per-user MSI/portable releases.
 
 The website presents a live 1080p desktop demo video, native-app screenshots across all three apps, an interactive 4K GPU cache before/after scrubber, and observed resource-use measurements before download.
 
@@ -61,22 +61,22 @@ Values below reproduce the upstream resource-use measurements recorded on the au
 
 Continuous live playback video (`14:50-14:52`, `v0.2.5`) showed roughly `26-39 MB` RAM and `1.3-2.3%` CPU. See the upstream [WallpaperLive resource-use section](https://github.com/Raflyf/WallpaperLive#resource-use) and [screenshot source record](https://github.com/Raflyf/WallpaperLive/blob/main/assets/screenshots/SOURCES.md).
 
-### TransparentBar (`v0.2.4` Host)
+### TransparentBar (`v0.2.7` Host, 27 November 2026)
 
 | Host process memory | CPU | Disk | Network |
 | ---: | ---: | ---: | ---: |
-| 3.9 MB | 0% | 0 MB/s | 0 Mbps |
+| 0.2 MB | 0% | 0 MB/s | 0 Mbps |
 
 Values follow the upstream [TransparentBar resource-use section](https://github.com/Raflyf/TransparentBar#resource-use). The row covers the host process only, **excluding the bridge loaded inside Explorer**. CPU is rounded; these are capture-time values, not a benchmark or upper limit.
 
 ### Ferric (`v0.1.1`, 27 November 2026)
 
-| State | Private Working Set | CPU | GPU | Capture notes |
-| :--- | ---: | ---: | ---: | :--- |
-| UI open, idle (10 s after launch) | 6.0 MB | 0.00% | 0.0% | `8.3 MB` Working Set, `168.3 MB` Commit, iGPU only (`0` dGPU DLLs loaded) |
-| Active streaming playback, UI open | 35.5 – 49.5 MB | 0.59 – 0.82% | 2.0 – 2.7% | Across 5 track switches + reopen, cover art & synced lyrics active |
-| Fullscreen Lyrics active (6 s) | 47.1 MB | 0.90% | 39.6% | Live ambient aurora shader on Intel iGPU (`67.0 MB` shared GPU memory) |
-| Minimized to system tray, playing | 6.5 – 17.1 MB | 0.14% | 0.0% | Across 4 real track switches in tray (`53.5 MB` flat shared GPU memory) |
+| State | Memory (Task Manager / PrivWS) | CPU | Disk / GPU notes |
+| :--- | ---: | ---: | :--- |
+| UI open, idle (10 s after launch) | 6.0 MB | 0.0% | `0.0%` GPU, iGPU only (`0` dGPU DLLs loaded) |
+| Active streaming playback, UI open | 49.0 MB | 0.3% | `0 MB/s` Disk, `0 Mbps` steady after buffer (`35.5 - 49.5 MB` across switches) |
+| Fullscreen Synced Lyrics active | 51.6 MB | 2.8% | `0 MB/s` Disk, live ambient aurora shader + real-time visualizer on iGPU |
+| Minimized to system tray, playing | 13.3 MB | 0.5% | `0.0%` GPU, working set trimmed automatically (`6.5 - 17.1 MB` across switches) |
 
 Values follow the upstream [Ferric resource-use section](https://github.com/Raflyf/Ferric#resource-use). Memory, CPU, and GPU depend on library size, display scaling, graphics driver, streaming codec, and whether Fullscreen Lyrics or video clips are active.
 
@@ -84,17 +84,14 @@ Values follow the upstream [Ferric resource-use section](https://github.com/Rafl
 
 ## Product Showcase
 
-The homepage workbench exposes seven interactive tabs covering all three native apps:
+The homepage workbench exposes four focused interactive tabs covering all three native apps:
 
 1. **Live Video:** Continuous 1080p WallpaperLive `v0.2.5` playback with Day Clock and Task Manager (`WebM` + faststart `MP4`).
 2. **Library & Acrylic:** Smoked Ink Black Acrylic 3x3 Library UI.
-3. **Day Clock:** Desktop Day Clock studio with Anurati typography and HSV/hex controls.
-4. **Settings & Cache:** Playback safeguards, 2 GiB SDR cache controls, Acrylic blur toggle, and `Open TransparentBar`.
-5. **TransparentBar:** Clear Windows 11 taskbar preview with enlarged detail.
-6. **Ferric:** DirectX 11 native Rust workspace (`ferric-home-1280-v2.webp`) showing Library sidebar, Quick Picks, Recommended Stations, Queue/Lyrics, and bottom playback bar.
-7. **Task Manager:** Switcher across four unmodified Windows 11 Task Manager states (`Tray + Day Clock`, `Panel Open`, `Cached Post-4K`, `Paused`).
+3. **TransparentBar:** Dark-mode Windows 11 desktop preview (`v0.2.7`, `desktop-preview-1200-v3.webp`) with enlarged transparent taskbar detail.
+4. **Ferric:** DirectX 11 native Rust workspace (`v0.1.1`, `ferric-home-1280-v3.webp`) showing Windows 11 Native Acrylic with Adaptive Acrylic Tint, synced Spotify playlists, Quick Picks, Recommended Stations, Queue, and bottom playback bar.
 
-The Performance section pairs an interactive before/after 4K GPU cache comparison scrubber (`449.8 MB` vs `35.4 MB`) with a unified resource-use table spanning WallpaperLive, TransparentBar, and Ferric. See [image provenance](<docs/assets-sources/images-SOURCES.md>).
+The Performance section pairs an interactive before/after 4K GPU cache comparison scrubber (`449.8 MB` vs `35.4 MB`) with separate per-application performance cards for WallpaperLive, Ferric (`v0.1.1`), and TransparentBar (`v0.2.7`, `0.2 MB` host). Additional multi-shot galleries live on `/wallpaperlive` (`Day Clock`, `Settings`, `Cache Ready`) and `/ferric` (`Desktop & Spotify Sync`, `Fullscreen Lyrics`, `Lyrics Task Manager`, `Tray Playback`). See [image provenance](<docs/assets-sources/images-SOURCES.md>).
 
 ---
 
@@ -149,7 +146,7 @@ The [English guide](https://livelydesk.vercel.app/doc) and [Indonesian guide](ht
 - Ferric: [English](https://livelydesk.vercel.app/ferric) and [Indonesia](https://livelydesk.vercel.app/ferric/id).
 - Documentation: [English](https://livelydesk.vercel.app/doc) and [Indonesia](https://livelydesk.vercel.app/doc/id).
 
-Canonicals, reciprocal `hreflang` alternatives, Open Graph banners (`og-livelydesk-v2.jpg`, `og-wallpaperlive-v1.jpg`, `og-transparentbar-v1.jpg`, `og-ferric-v4.jpg`), JSON-LD schema, internal links, and [sitemap.xml](<public/sitemap.xml>) cover every published URL.
+Canonicals, reciprocal `hreflang` alternatives, Open Graph banners (`og-livelydesk-v4.jpg`, `og-wallpaperlive-v1.jpg`, `og-transparentbar-v2.jpg`, `og-ferric-v5.jpg`), JSON-LD schema, internal links, and [sitemap.xml](<public/sitemap.xml>) cover every published URL.
 
 ---
 
@@ -229,7 +226,7 @@ Published releases across **WallpaperLive**, **TransparentBar**, and **Ferric** 
 WallpaperLive, TransparentBar, Ferric, and the LivelyDesk website do not collect, store, or transmit personal analytics, crash telemetry, or local library paths to developer servers.
 
 - **WallpaperLive:** Settings, library entries, thumbnails, and cached SDR media copies stay locally under `%LOCALAPPDATA%\WallpaperLive`. Update checks send a single read-only HTTPS `GET` to `https://api.github.com/repos/Raflyf/WallpaperLive/releases/latest` (`User-Agent: WallpaperLive/<version>`, no cookies or auth). Confirmed updates and the pinned `libmpv` decoder download only from GitHub hosts with SHA-256 verification. See [WallpaperLive Privacy policy](https://github.com/Raflyf/WallpaperLive#privacy-policy).
-- **TransparentBar:** Preferences stay locally under `HKCU\Software\TransparentBar`, optional sign-in startup under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, and diagnostics under `%LOCALAPPDATA%\TransparentBar\startup.log`. Connector screen samples remain strictly in memory. Update checks send read-only HTTPS requests to `github.com` / `api.github.com`. See [TransparentBar Privacy policy](https://github.com/Raflyf/TransparentBar#privacy-policy).
+- **TransparentBar:** Preferences (`TaskbarConnector`, `TaskbarPattern`, `ReduceMotion`, `CheckUpdatesAtStartup`) stay locally under `HKCU\Software\TransparentBar`, optional sign-in startup under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, and auto-trimmed diagnostics under `%LOCALAPPDATA%\TransparentBar\startup.log`. Connector screen samples remain strictly in memory. Update checks send read-only HTTPS requests to `github.com` / `api.github.com`. See [TransparentBar Privacy policy](https://github.com/Raflyf/TransparentBar#privacy-policy).
 - **Ferric:** Your SQLite library, settings, cached artwork, and stream cache stay locally under `%LOCALAPPDATA%\LivelyDesk\Ferric`, with saved account tokens, cookies, and server passwords encrypted at rest via Windows DPAPI (`CryptProtectData`). Startup update checks (`api.github.com/repos/Raflyf/Ferric/releases/latest`) can be toggled off in **Settings > About**; updates download only after clicking **Update Now** and verify against `SHA256SUMS.txt`. Home discovery queries `music.youtube.com` and cover CDNs (plus Spotify Pathfinder when signed in to Spotify). On-demand playback resolves via `www.youtube.com` / `*.googlevideo.com`, lyrics fall back to `lrclib.net` / `api.lyrics.ovh` when no local lyrics exist, while Google/Spotify/OpenSubsonic login, local Discord IPC (`\\.\pipe\discord-ipc-0..9`), and Connect LAN UDP `43821` run strictly on user action. See [Ferric Privacy policy](https://github.com/Raflyf/Ferric#privacy-policy).
 - **LivelyDesk website:** Static web portal deployed on Vercel without user accounts, analytics scripts, or tracking cookies. Browser `localStorage` stores only theme, language, and short-lived public release metadata cache, while `/api/releases` fetches public GitHub release metadata from `api.github.com`.
 

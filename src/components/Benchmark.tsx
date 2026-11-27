@@ -6,8 +6,6 @@ interface BenchmarkProps {
   t: Translation;
 }
 
-const MAX_RAM_MB = 449.8;
-
 export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
   const [split, setSplit] = useState<number>(50);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -242,77 +240,150 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
           </div>
         </div>
 
-        {/* Real Task Manager Captured Data + Proportional Bars */}
-        <div data-reveal data-lenis-prevent-horizontal className="mb-10">
-          {/* Mobile stacked cards (< 768px) to prevent horizontal table clipping */}
-          <div className="space-y-3 md:hidden">
-            {t.benchmark.rows.map((row, idx) => {
-              const pct = Math.max(2, Math.round((row.ramMb / MAX_RAM_MB) * 100));
-              return (
-                <div
-                  key={idx}
-                  className={`rounded-2xl border border-fg/10 p-4 ${
-                    row.highlight === 'accent'
-                      ? 'bg-burnt/10 border-l-2 border-l-burnt'
-                      : row.highlight === 'subtle'
-                        ? 'bg-fg/[0.04] border-l-2 border-l-fg/40'
-                        : 'bg-canvas/50'
-                  }`}
-                >
-                  <div className="font-sans text-sm font-bold text-fg mb-2">{row.state}</div>
-                  <div className="telemetry-bar-track mb-3" aria-hidden="true">
-                    <div className="telemetry-bar-fill" style={{ width: `${pct}%` }} />
+        {/* Per-Application Performance Cards (Clean, Scannable Separation) */}
+        <div className="space-y-5 mb-10">
+          {t.benchmark.groups.slice(0, 1).map(group => (
+            <section
+              key={group.id}
+              data-reveal
+              aria-label={group.name}
+              className="rounded-2xl border border-fg/10 bg-canvas/55 p-4 sm:p-6"
+            >
+              <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-2 sm:gap-3 pb-4 mb-4 border-b border-fg/10">
+                <div className="flex items-start gap-3 min-w-0">
+                  <img src={group.icon} alt="" width="32" height="32" loading="lazy" decoding="async" className="h-8 w-8 object-contain shrink-0 mt-0.5" />
+                  <div className="min-w-0">
+                    <h3 className="font-display text-lg font-bold text-fg leading-tight">{group.name}</h3>
+                    <p className="text-xs text-fg/70 mt-0.5 leading-snug">{group.summary}</p>
                   </div>
-                  <dl className="grid grid-cols-2 gap-3 font-mono text-xs mb-2.5 pb-2.5 border-b border-fg/10">
-                    <div>
-                      <dt className="text-[10px] uppercase tracking-wider text-accent-text mb-0.5">{t.benchmark.ramCol}</dt>
-                      <dd className="tabular-nums font-bold text-fg">{row.ram}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-[10px] uppercase tracking-wider text-fg/70 mb-0.5">{t.benchmark.cpuCol}</dt>
-                      <dd className="tabular-nums font-bold text-fg">{row.cpu}</dd>
-                    </div>
-                  </dl>
-                  <p className="font-mono text-[11px] leading-relaxed text-fg/75">{row.notes}</p>
                 </div>
-              );
-            })}
-          </div>
+                <span className="shrink-0 px-2.5 py-1 rounded-full bg-fg/5 border border-fg/10 font-mono text-[11px] font-semibold text-accent-text whitespace-nowrap">
+                  {group.version}
+                </span>
+              </div>
 
-          <div className="hidden md:block overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm font-mono border-collapse">
-              <thead>
-                <tr className="border-b border-fg/15 text-fg/70 text-[11px] uppercase tracking-wider">
-                  <th className="py-3 px-4">{t.benchmark.stateCol}</th>
-                  <th className="py-3 px-4 text-fg whitespace-nowrap">{t.benchmark.ramCol}</th>
-                  <th className="py-3 px-4 whitespace-nowrap">{t.benchmark.cpuCol}</th>
-                  <th className="py-3 px-4">{t.benchmark.notesCol}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-fg/10 text-fg/90">
-                {t.benchmark.rows.map((row, idx) => {
-                  const pct = Math.max(2, Math.round((row.ramMb / MAX_RAM_MB) * 100));
-                  const rowBg = row.highlight === 'accent'
-                    ? 'bg-burnt/10 border-l-2 border-burnt hover:bg-burnt/15'
-                    : row.highlight === 'subtle'
-                      ? 'bg-fg/[0.03] hover:bg-fg/[0.06]'
-                      : 'hover:bg-fg/[0.04]';
+              {/* Mobile stacked rows */}
+              <div className="space-y-2.5 md:hidden">
+                {group.rows.map((row, idx) => {
+                  const pct = Math.max(3, Math.min(100, Math.round((row.ramMb / group.maxRamMb) * 100)));
                   return (
-                    <tr key={idx} className={`${rowBg} transition-colors`}>
-                      <td className="py-3.5 px-4 font-sans font-bold text-fg">{row.state}</td>
-                      <td className="py-3.5 px-4 min-w-[11rem]">
-                        <div className="tabular-nums font-bold text-fg mb-1.5">{row.ram}</div>
-                        <div className="telemetry-bar-track" aria-hidden="true">
-                          <div className="telemetry-bar-fill" style={{ width: `${pct}%` }} />
-                        </div>
-                      </td>
-                      <td className="py-3.5 px-4 tabular-nums whitespace-nowrap font-bold text-fg">{row.cpu}</td>
-                      <td className="py-3.5 px-4 text-fg/75 text-xs">{row.notes}</td>
-                    </tr>
+                    <div
+                      key={idx}
+                      className={`rounded-xl border border-fg/10 p-3.5 ${
+                        row.highlight === 'accent'
+                          ? 'bg-burnt/10 border-l-2 border-l-burnt'
+                          : 'bg-surface/80'
+                      }`}
+                    >
+                      <div className="flex items-baseline justify-between gap-3 mb-1.5">
+                        <span className="font-sans text-sm font-bold text-fg">{row.state}</span>
+                        <span className="font-mono text-xs font-bold text-fg tabular-nums shrink-0">{row.ram}</span>
+                      </div>
+                      <div className="telemetry-bar-track mb-2" aria-hidden="true">
+                        <div className="telemetry-bar-fill" style={{ width: `${pct}%` }} />
+                      </div>
+                      <div className="flex items-center justify-between gap-3 font-mono text-[11px] text-fg/75">
+                        <span>{row.notes}</span>
+                        <span className="font-bold text-fg tabular-nums shrink-0">{row.cpu} CPU</span>
+                      </div>
+                    </div>
                   );
                 })}
-              </tbody>
-            </table>
+              </div>
+
+              {/* Desktop compact table */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left text-xs font-mono border-collapse">
+                  <thead>
+                    <tr className="border-b border-fg/10 text-fg/65 text-[10px] uppercase tracking-wider">
+                      <th className="py-2.5 px-3">{t.benchmark.stateCol}</th>
+                      <th className="py-2.5 px-3 text-fg whitespace-nowrap">{t.benchmark.ramCol}</th>
+                      <th className="py-2.5 px-3 whitespace-nowrap">{t.benchmark.cpuCol}</th>
+                      <th className="py-2.5 px-3">{t.benchmark.notesCol}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-fg/8 text-fg/90">
+                    {group.rows.map((row, idx) => {
+                      const pct = Math.max(3, Math.min(100, Math.round((row.ramMb / group.maxRamMb) * 100)));
+                      const rowBg = row.highlight === 'accent'
+                        ? 'bg-burnt/10 border-l-2 border-burnt'
+                        : 'hover:bg-fg/[0.03]';
+                      return (
+                        <tr key={idx} className={`${rowBg} transition-colors`}>
+                          <td className="py-3 px-3 font-sans text-sm font-bold text-fg whitespace-nowrap">{row.state}</td>
+                          <td className="py-3 px-3 min-w-[10.5rem]">
+                            <div className="tabular-nums font-bold text-fg mb-1">{row.ram}</div>
+                            <div className="telemetry-bar-track" aria-hidden="true">
+                              <div className="telemetry-bar-fill" style={{ width: `${pct}%` }} />
+                            </div>
+                          </td>
+                          <td className="py-3 px-3 tabular-nums whitespace-nowrap font-bold text-fg">{row.cpu}</td>
+                          <td className="py-3 px-3 text-fg/75">{row.notes}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ))}
+
+          {/* Side-by-side cards for Ferric & TransparentBar */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {t.benchmark.groups.slice(1).map(group => (
+              <section
+                key={group.id}
+                data-reveal
+                aria-label={group.name}
+                className="rounded-2xl border border-fg/10 bg-canvas/55 p-4 sm:p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3 pb-4 mb-4 border-b border-fg/10">
+                    <div className="flex items-start gap-3 min-w-0">
+                      <img src={group.icon} alt="" width="32" height="32" loading="lazy" decoding="async" className="h-8 w-8 object-contain shrink-0 mt-0.5" />
+                      <div className="min-w-0">
+                        <h3 className="font-display text-lg font-bold text-fg leading-tight">{group.name}</h3>
+                        <p className="text-xs text-fg/70 mt-0.5 leading-snug">{group.summary}</p>
+                      </div>
+                    </div>
+                    <span className="shrink-0 px-2.5 py-1 rounded-full bg-fg/5 border border-fg/10 font-mono text-[11px] font-semibold text-accent-text whitespace-nowrap">
+                      {group.version}
+                    </span>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {group.rows.map((row, idx) => {
+                      const pct = Math.max(4, Math.min(100, Math.round((row.ramMb / group.maxRamMb) * 100)));
+                      return (
+                        <div
+                          key={idx}
+                          className={`rounded-xl border border-fg/10 p-3.5 ${
+                            row.highlight === 'accent'
+                              ? 'bg-burnt/10 border-l-2 border-l-burnt'
+                              : 'bg-surface/80'
+                          }`}
+                        >
+                          <div className="flex items-baseline justify-between gap-3 mb-1.5">
+                            <span className="font-sans text-sm font-bold text-fg min-w-0">{row.state}</span>
+                            <div className="flex items-center gap-3 font-mono text-xs tabular-nums shrink-0">
+                              <span className="font-bold text-fg">{row.ram}</span>
+                              <span className="hidden sm:inline text-fg/70">{row.cpu} CPU</span>
+                            </div>
+                          </div>
+                          <div className="telemetry-bar-track mb-2" aria-hidden="true">
+                            <div className="telemetry-bar-fill" style={{ width: `${pct}%` }} />
+                          </div>
+                          <div className="flex items-baseline justify-between gap-3 font-mono text-[11px] text-fg/75 leading-relaxed">
+                            <span>{row.notes}</span>
+                            <span className="sm:hidden font-bold text-fg tabular-nums shrink-0">{row.cpu} CPU</span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </section>
+            ))}
           </div>
         </div>
 

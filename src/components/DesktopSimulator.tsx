@@ -2,62 +2,44 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { setupVideoVisibility } from '../motion';
 import { pauseSmoothScroll, resumeSmoothScroll } from '../utils/scroll';
 import { Translation } from '../types/content';
-import type { SimulatorTabKey, TelemetryStateKey } from '../types/schema';
-import { Monitor, LayoutGrid, Clock, Settings, Layers, Music, Activity, ExternalLink, Maximize2, X, Volume2, VolumeX } from 'lucide-react';
+import type { SimulatorTabKey } from '../types/schema';
+import { Monitor, LayoutGrid, Layers, Music, ExternalLink, Maximize2, X, Volume2, VolumeX } from 'lucide-react';
 
 interface SimulatorProps {
   t: Translation;
 }
 
-const TAB_KEYS: SimulatorTabKey[] = ['desktop', 'library', 'clock', 'settings', 'taskbar', 'ferric', 'telemetry'];
-const TELEMETRY_KEYS: TelemetryStateKey[] = ['tray', 'openPanel', 'cached', 'paused'];
+const TAB_KEYS: SimulatorTabKey[] = ['desktop', 'library', 'taskbar', 'ferric'];
 
-const IMAGE_MEDIA_MAP: Record<Exclude<SimulatorTabKey, 'desktop' | 'telemetry'>, { base: string; width: number; height: number; repoLink: string }> = {
+const IMAGE_MEDIA_MAP: Record<Exclude<SimulatorTabKey, 'desktop'>, {
+  src: string;
+  srcSet: string;
+  width: number;
+  height: number;
+  repoLink: string;
+}> = {
   library: {
-    base: 'showcase-library',
-    width: 1280,
-    height: 720,
-    repoLink: 'https://github.com/Raflyf/WallpaperLive',
-  },
-  clock: {
-    base: 'showcase-clock',
-    width: 1280,
-    height: 720,
-    repoLink: 'https://github.com/Raflyf/WallpaperLive',
-  },
-  settings: {
-    base: 'showcase-settings',
+    src: '/images/opt/showcase-library-1280-v2.webp',
+    srcSet: '/images/opt/showcase-library-640-v2.webp 640w, /images/opt/showcase-library-1280-v2.webp 1280w',
     width: 1280,
     height: 720,
     repoLink: 'https://github.com/Raflyf/WallpaperLive',
   },
   taskbar: {
-    base: 'desktop-preview',
+    src: '/images/opt/desktop-preview-1200-v3.webp',
+    srcSet: '/images/opt/desktop-preview-640-v3.webp 640w, /images/opt/desktop-preview-1200-v3.webp 1200w',
     width: 1200,
     height: 925,
     repoLink: 'https://github.com/Raflyf/TransparentBar',
   },
   ferric: {
-    base: 'ferric-home',
-    width: 1280,
-    height: 780,
+    src: '/images/opt/ferric-home-1280-v3.webp',
+    srcSet: '/images/opt/ferric-home-640-v3.webp 640w, /images/opt/ferric-home-1280-v3.webp 1024w',
+    width: 1024,
+    height: 558,
     repoLink: 'https://github.com/Raflyf/Ferric',
   },
 };
-
-function webpUrl(base: string, size: 640 | 1200 | 1280): string {
-  if (base === 'desktop-preview') {
-    return `/images/opt/desktop-preview-${size === 640 ? '640' : '1200'}-v2.webp`;
-  }
-  return `/images/opt/${base}-${size}-v2.webp`;
-}
-
-function webpSrcSet(base: string): string {
-  if (base === 'desktop-preview') {
-    return '/images/opt/desktop-preview-640-v2.webp 640w, /images/opt/desktop-preview-1200-v2.webp 1200w';
-  }
-  return `/images/opt/${base}-640-v2.webp 640w, /images/opt/${base}-1280-v2.webp 1280w`;
-}
 
 interface LightboxPayload {
   src: string;
@@ -69,7 +51,6 @@ interface LightboxPayload {
 
 export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
   const [activeTab, setActiveTab] = useState<SimulatorTabKey>('desktop');
-  const [telemetryKey, setTelemetryKey] = useState<TelemetryStateKey>('tray');
   const [videoMuted, setVideoMuted] = useState<boolean>(true);
   const [videoPlaying, setVideoPlaying] = useState<boolean>(false);
   const [lightboxMedia, setLightboxMedia] = useState<LightboxPayload | null>(null);
@@ -88,11 +69,8 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
   const tabRefs = useRef<Record<SimulatorTabKey, HTMLButtonElement | null>>({
     desktop: null,
     library: null,
-    clock: null,
-    settings: null,
     taskbar: null,
     ferric: null,
-    telemetry: null,
   });
 
   const openLightbox = (media: LightboxPayload) => {
@@ -201,40 +179,23 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
     switch (key) {
       case 'desktop': return <Monitor className="w-4 h-4 shrink-0" aria-hidden="true" />;
       case 'library': return <LayoutGrid className="w-4 h-4 shrink-0" aria-hidden="true" />;
-      case 'clock': return <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />;
-      case 'settings': return <Settings className="w-4 h-4 shrink-0" aria-hidden="true" />;
       case 'taskbar': return <Layers className="w-4 h-4 shrink-0" aria-hidden="true" />;
       case 'ferric': return <Music className="w-4 h-4 shrink-0" aria-hidden="true" />;
-      case 'telemetry': return <Activity className="w-4 h-4 shrink-0" aria-hidden="true" />;
     }
   };
 
-  const activeTelemetry = t.simulator.telemetryStates[telemetryKey];
   const caption = t.simulator.captions[activeTab];
-
   let frameTag = t.simulator.desktopTag;
   let repoLink = 'https://github.com/Raflyf/WallpaperLive';
   let activeImageSpec: { src: string; srcSet: string; alt: string; captionText: string; width: number; height: number } | null = null;
 
-  if (activeTab === 'telemetry') {
-    frameTag = activeTelemetry.versionTag;
-    repoLink = 'https://github.com/Raflyf/WallpaperLive#resource-use';
-    const fullSrc = webpUrl(activeTelemetry.imageBase, 1280);
-    activeImageSpec = {
-      src: fullSrc,
-      srcSet: webpSrcSet(activeTelemetry.imageBase),
-      alt: activeTelemetry.alt,
-      captionText: activeTelemetry.caption,
-      width: activeTelemetry.width,
-      height: activeTelemetry.height,
-    };
-  } else if (activeTab !== 'desktop') {
+  if (activeTab !== 'desktop') {
     const meta = IMAGE_MEDIA_MAP[activeTab];
     frameTag = t.simulator.tags[activeTab];
     repoLink = meta.repoLink;
     activeImageSpec = {
-      src: webpUrl(meta.base, meta.base === 'desktop-preview' ? 1200 : 1280),
-      srcSet: webpSrcSet(meta.base),
+      src: meta.src,
+      srcSet: meta.srcSet,
       alt: t.simulator.alts[activeTab],
       captionText: caption.desc,
       width: meta.width,
@@ -369,55 +330,6 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
           </div>
         </div>
 
-        {/* Sub-Switcher Inside Telemetry Tab */}
-        {activeTab === 'telemetry' && (
-          <div className="mb-3 space-y-3">
-            <div className="flex flex-wrap gap-2" role="group" aria-label={t.simulator.tabs.telemetry}>
-              {TELEMETRY_KEYS.map(key => {
-                const stateSpec = t.simulator.telemetryStates[key];
-                const selected = telemetryKey === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => setTelemetryKey(key)}
-                    className={`min-h-11 px-3.5 py-2 rounded-xl text-xs font-mono transition-colors cursor-pointer flex items-center gap-2 ${
-                      selected
-                        ? 'bg-burnt text-ink font-bold'
-                        : 'bg-fg/5 hover:bg-fg/10 text-fg/85 border border-fg/15'
-                    }`}
-                  >
-                    <span>{stateSpec.label}</span>
-                    <span className={`tabular-nums ${selected ? 'text-ink' : 'text-fg/75'}`}>
-                      {stateSpec.ram}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 rounded-2xl bg-canvas/70 border border-fg/10 p-3 font-mono text-xs">
-              <div>
-                <dt className="text-[10px] uppercase tracking-wider text-fg/70">{t.simulator.telemetryMetricsLabel.ram}</dt>
-                <dd className="text-sm font-bold text-fg tabular-nums mt-0.5">{activeTelemetry.ram}</dd>
-              </div>
-              <div>
-                <dt className="text-[10px] uppercase tracking-wider text-fg/70">{t.simulator.telemetryMetricsLabel.cpu}</dt>
-                <dd className="text-sm font-bold text-fg tabular-nums mt-0.5">{activeTelemetry.cpu}</dd>
-              </div>
-              <div>
-                <dt className="text-[10px] uppercase tracking-wider text-fg/70">{t.simulator.telemetryMetricsLabel.disk}</dt>
-                <dd className="text-sm font-bold text-fg tabular-nums mt-0.5">{activeTelemetry.disk}</dd>
-              </div>
-              <div>
-                <dt className="text-[10px] uppercase tracking-wider text-fg/70">{t.simulator.telemetryMetricsLabel.net}</dt>
-                <dd className="text-sm font-bold text-fg tabular-nums mt-0.5">{activeTelemetry.net}</dd>
-              </div>
-            </dl>
-          </div>
-        )}
-
         {/* Lightweight WebM + Faststart MP4 Video / WebP Screenshot Stage */}
         <div className="relative rounded-2xl overflow-hidden bg-ink flex items-center justify-center border border-fg/15 aspect-video">
           {activeTab === 'desktop' && !videoPlaying && (
@@ -485,13 +397,13 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
         </div>
 
         {/* Caption Bar */}
-        <div key={`${activeTab}-${telemetryKey}`} className="motion-swap mt-4 px-3.5 py-3 rounded-2xl bg-canvas/70 border border-fg/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-fg">
+        <div key={activeTab} className="motion-swap mt-4 px-3.5 py-3 rounded-2xl bg-canvas/70 border border-fg/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-fg">
           <div>
             <h3 className="font-display font-bold text-sm text-fg">
-              {activeTab === 'telemetry' ? `${caption.title}: ${activeTelemetry.label}` : caption.title}
+              {caption.title}
             </h3>
             <p className="text-xs text-fg/75 mt-0.5 leading-relaxed">
-              {activeTab === 'telemetry' ? activeTelemetry.caption : caption.desc}
+              {caption.desc}
             </p>
           </div>
           <span className="px-3 py-1 rounded-full bg-burnt text-ink text-[11px] font-mono shrink-0 font-bold">
