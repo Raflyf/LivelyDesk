@@ -18,7 +18,7 @@ export function renderPageMetadata({
   lang,
   paths,
   schema,
-  image = '/images/og-livelydesk-v1.jpg',
+  image = '/images/og-livelydesk-v2.jpg',
   imageAlt,
   imageWidth = 1200,
   imageHeight = 630,
@@ -41,8 +41,8 @@ export function renderPageMetadata({
   const imageUrl = siteOrigin + image;
   const resolvedImageAlt = imageAlt ?? (
     lang === 'id'
-      ? 'LivelyDesk — WallpaperLive, TransparentBar, dan Ferric untuk Windows 10 & 11'
-      : 'LivelyDesk — WallpaperLive, TransparentBar, and Ferric for Windows 10 & 11'
+      ? 'LivelyDesk - WallpaperLive, TransparentBar, dan Ferric untuk Windows 10 & 11'
+      : 'LivelyDesk - WallpaperLive, TransparentBar, and Ferric for Windows 10 & 11'
   );
   const json = escapeJsonLd(schema);
   return [
