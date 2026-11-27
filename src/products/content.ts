@@ -188,7 +188,7 @@ export const products: Record<ProductSlug, Product> = {
   },
   ferric: {
     name: 'Ferric',
-    version: '0.1.0',
+    version: '0.1.1',
     icon: '/icons/ferric.png',
     license: 'MIT',
     repository: 'https://github.com/Raflyf/Ferric',
@@ -229,7 +229,7 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'ol',
                 items: [
-                  'Download the per-user Windows x64 MSI installer (ferricsetup-v0.1.0.msi) or portable ZIP (Ferric-v0.1.0-windows-x86_64.zip) from the official GitHub Release and verify its SHA-256 digest against SHA256SUMS.txt.',
+                  'Download the per-user Windows x64 MSI installer (ferricsetup-v0.1.1.msi) or portable ZIP (Ferric-v0.1.1-windows-x86_64.zip) from the official GitHub Release and verify its SHA-256 digest against SHA256SUMS.txt.',
                   'Run Setup for your user account without administrator privileges, or extract the portable ZIP into a permanent folder.',
                   'Open Settings > Storage to add your local music folders, or open Settings > Accounts to optionally connect YouTube Music, Spotify, or OpenSubsonic/Navidrome.',
                   'Open Settings > Appearance to switch between AMOLED Black, Native Acrylic, Obsidian Studio, and Warm Cream Light, or adjust UI zoom (Ctrl - / Ctrl + / Ctrl 0).',
@@ -249,9 +249,9 @@ export const products: Record<ProductSlug, Product> = {
                   ['Operating system', 'Windows 10 or Windows 11 on a 64-bit (x86_64) PC. No administrator rights needed.'],
                   ['Native Acrylic', 'Hardware DirectComposition Acrylic works best on Windows 11; solid themes work on both Windows 10 and Windows 11.'],
                   ['GPU policy', 'Prefers the integrated GPU on hybrid systems so discrete NVIDIA/AMD GPUs stay asleep (0 NVIDIA DLLs loaded in idle test).'],
-                  ['Active streaming playback', '153.5 - 188.0 MB RAM, 2.0 - 4.1% CPU in Windows 11 Task Manager snapshots (26 Nov 2026) with cover artwork and synced lyrics active.'],
-                  ['UI open, idle (v0.1.0)', '35.1 MB Private Working Set (18.1 MB Working Set) measured 20 s after launch (27 Nov 2026).'],
-                  ['Minimized to tray (v0.1.0)', '7.4 MB Private Working Set (11.5 MB Working Set, ~0.2% CPU) measured 10 s after close-to-tray (27 Nov 2026).']
+                  ['Active streaming playback (v0.1.1)', '35.5 - 49.5 MB Private Working Set, 0.59 - 0.82% CPU, 2.0 - 2.7% iGPU across track switches with cover artwork and synced lyrics active (47.1 MB peak with Fullscreen Lyrics).'],
+                  ['UI open, idle (v0.1.1)', '6.0 MB Private Working Set (8.3 MB Working Set), 0.00% CPU, 0.0% GPU measured 10 s after launch.'],
+                  ['Minimized to tray, playing (v0.1.1)', '6.5 - 17.1 MB Private Working Set, 0.14% CPU, 0.0% GPU across 4 live track switches in tray.']
                 ]
               },
               {
@@ -319,7 +319,7 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'ol',
                 items: [
-                  'Unduh pemasang MSI per pengguna Windows x64 (ferricsetup-v0.1.0.msi) atau ZIP portable (Ferric-v0.1.0-windows-x86_64.zip) dari GitHub Release resmi, lalu cocokkan hash SHA-256 dengan SHA256SUMS.txt.',
+                  'Unduh pemasang MSI per pengguna Windows x64 (ferricsetup-v0.1.1.msi) atau ZIP portable (Ferric-v0.1.1-windows-x86_64.zip) dari GitHub Release resmi, lalu cocokkan hash SHA-256 dengan SHA256SUMS.txt.',
                   'Jalankan Setup untuk akun pengguna Anda tanpa hak administrator, atau ekstrak ZIP portable ke folder permanen.',
                   'Buka Settings > Storage untuk menambahkan folder musik lokal, atau Settings > Accounts untuk menautkan akun YouTube Music, Spotify, atau OpenSubsonic/Navidrome secara opsional.',
                   'Buka Settings > Appearance untuk beralih antara AMOLED Black, Native Acrylic, Obsidian Studio, dan Warm Cream Light, atau atur zoom UI (Ctrl - / Ctrl + / Ctrl 0).',
@@ -339,9 +339,9 @@ export const products: Record<ProductSlug, Product> = {
                   ['Sistem operasi', 'Windows 10 atau Windows 11 64-bit (x86_64). Tidak memerlukan hak administrator.'],
                   ['Native Acrylic', 'Efek Acrylic DirectComposition bekerja paling optimal di Windows 11; tema solid berjalan penuh di Windows 10 maupun Windows 11.'],
                   ['Kebijakan GPU', 'Memprioritaskan iGPU pada sistem hybrid agar GPU diskrit tetap tidur (0 DLL NVIDIA termuat saat uji idle).'],
-                  ['Pemutaran streaming aktif', '153.5 - 188.0 MB RAM, 2.0 - 4.1% CPU pada tangkapan Task Manager Windows 11 (26 Nov 2026) dengan sampul album dan lirik aktif.'],
-                  ['UI terbuka, idle (v0.1.0)', '35.1 MB Private Working Set (18.1 MB Working Set) diukur 20 detik setelah dibuka (27 Nov 2026).'],
-                  ['Di system tray (v0.1.0)', '7.4 MB Private Working Set (11.5 MB Working Set, ~0.2% CPU) diukur 10 detik setelah ditutup ke tray (27 Nov 2026).']
+                  ['Pemutaran streaming aktif (v0.1.1)', '35.5 - 49.5 MB Private Working Set, 0.59 - 0.82% CPU, 2.0 - 2.7% iGPU saat perpindahan lagu dengan sampul album dan lirik aktif (puncak 47.1 MB saat Fullscreen Lyrics).'],
+                  ['UI terbuka, idle (v0.1.1)', '6.0 MB Private Working Set (8.3 MB Working Set), 0.00% CPU, 0.0% GPU diukur 10 detik setelah dibuka.'],
+                  ['Di system tray sambil memutar (v0.1.1)', '6.5 - 17.1 MB Private Working Set, 0.14% CPU, 0.0% GPU setelah 4 kali ganti lagu di tray.']
                 ]
               },
               {

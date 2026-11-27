@@ -61,7 +61,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
         </div>
 
         <p className="text-xs font-mono text-fg/75 pt-1">
-          WallpaperLive {releases.WallpaperLive.version ?? 'v0.2.5'} · TransparentBar {releases.TransparentBar.version ?? 'v0.2.5'} · Ferric {releases.Ferric.version ?? 'v0.1.0'} · {t.hero.metaInfo}
+          WallpaperLive {releases.WallpaperLive.version ?? 'v0.2.5'} · TransparentBar {releases.TransparentBar.version ?? 'v0.2.5'} · Ferric {releases.Ferric.version ?? 'v0.1.1'} · {t.hero.metaInfo}
           {anyUnavailable && (
             <span className="block mt-1">
               {t.download.releaseUnavailable}{' '}

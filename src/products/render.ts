@@ -116,7 +116,7 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
   const ogImage = slug === 'wallpaperlive'
     ? '/images/og-wallpaperlive-v1.jpg'
     : slug === 'ferric'
-      ? '/images/og-ferric-v1.jpg'
+      ? '/images/og-ferric-v2.jpg'
       : '/images/og-transparentbar-v1.jpg';
   const ogImageAlt = slug === 'wallpaperlive'
     ? (id
@@ -142,7 +142,7 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
   const iconWebp = slug === 'wallpaperlive'
     ? '/icons/wallpaperlive-256-v1.webp'
     : slug === 'ferric'
-      ? '/icons/ferric-256-v1.webp'
+      ? '/icons/ferric-256-v2.webp'
       : '/icons/transparentbar-256-v2.webp';
 
   let previewBlock: string;
