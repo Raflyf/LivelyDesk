@@ -129,13 +129,8 @@ export const Navbar: React.FC<NavbarProps> = ({ t, lang, onToggleLang, isDark, o
           className="flex min-h-11 min-w-11 shrink-0 items-center gap-2.5 group cursor-pointer text-left"
         >
           <img src="/favicon.svg" alt="" width="36" height="36" className="h-9 w-9 shrink-0 group-hover:scale-105 transition-transform motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
-          <span className="sr-only sm:not-sr-only sm:flex sm:flex-col">
-            <span className="font-display font-bold text-base tracking-tight text-fg leading-none">
-              LivelyDesk
-            </span>
-            <span className="hidden lg:block text-[9.5px] text-fg/70 font-mono tracking-normal uppercase mt-0.5 whitespace-nowrap">
-              WallpaperLive <span className="text-accent-text font-normal">·</span> TransparentBar <span className="text-accent-text font-normal">·</span> Ferric
-            </span>
+          <span className="sr-only sm:not-sr-only font-display font-bold text-base tracking-tight text-fg leading-none">
+            LivelyDesk
           </span>
         </button>
 
