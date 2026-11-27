@@ -208,7 +208,7 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'ul',
                 items: [
-                  'Scan local lossless and lossy audio folders (FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, AIFF) alongside YouTube Music Home, Search, and Recommended Stations, plus optional Spotify (Web or OAuth PKCE) and OpenSubsonic/Navidrome sync.',
+                  'Scan local lossless and lossy audio folders (FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, AIFF) alongside YouTube Music Home, Search, and Recommended Stations, plus optional Spotify (Free & Premium) and OpenSubsonic/Navidrome sync.',
                   'Pure-Rust dual-deck engine with gapless album playback, 0-12 s auto-crossfade (140 Hz Bass-Swap Automix, S-Curve Velvet, Equal-Power), 10-band parametric Biquad EQ, 24 built-in AutoEq profiles, Equalizer APO import/export, ReplayGain, Sleep Timer, and one-click bottom-bar Playback Speed (0.75x to 1.5x).',
                   '4-stage synchronized lyrics waterfall (local .lrc sidecar, embedded tags, LRCLIB, Lyrics.ovh) with timing offset buttons, Fullscreen Lyrics aurora view, and optional docked HD music video clips.',
                   'Four themes (AMOLED Black default, Native Acrylic, Obsidian Studio, Warm Cream Light) with GPU HSV tint picker, Adaptive Artwork Accent, and Adaptive Acrylic Tint calibrated for WCAG AA contrast.',
@@ -298,7 +298,7 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'ul',
                 items: [
-                  'Pindai folder audio lossless dan lossy lokal (FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, AIFF) bersama YouTube Music Home, Search, dan Recommended Stations, serta sinkronisasi opsional Spotify (Web atau OAuth PKCE) dan OpenSubsonic/Navidrome.',
+                  'Pindai folder audio lossless dan lossy lokal (FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, AIFF) bersama YouTube Music Home, Search, dan Recommended Stations, serta sinkronisasi opsional Spotify (Free & Premium) dan OpenSubsonic/Navidrome.',
                   'Engine dual-deck murni Rust dengan pemutaran album gapless, auto-crossfade 0-12 detik (Bass-Swap Automix 140 Hz, S-Curve Velvet, Equal-Power), EQ parametrik Biquad 10-band, 24 profil AutoEq bawaan, impor/ekspor Equalizer APO, ReplayGain, Sleep Timer, dan tombol Playback Speed (0.75x sampai 1.5x) langsung di bar bawah.',
                   'Lirik tersinkron 4 tahap (berkas .lrc lokal, tag tertanam, LRCLIB, Lyrics.ovh) lengkap dengan geser waktu (-0.5s / +0.5s), tampilan Fullscreen Lyrics berlatar aurora, serta pemutar klip video HD opsional.',
                   'Empat preset tema (AMOLED Black bawaan, Native Acrylic, Obsidian Studio, Warm Cream Light) dengan pemilih warna HSV GPU, Adaptive Artwork Accent, dan Adaptive Acrylic Tint yang menjaga kontras WCAG AA.',

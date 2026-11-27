@@ -116,7 +116,7 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
   const ogImage = slug === 'wallpaperlive'
     ? '/images/og-wallpaperlive-v1.jpg'
     : slug === 'ferric'
-      ? '/images/og-ferric-v2.jpg'
+      ? '/images/og-ferric-v3.jpg'
       : '/images/og-transparentbar-v1.jpg';
   const ogImageAlt = slug === 'wallpaperlive'
     ? (id
