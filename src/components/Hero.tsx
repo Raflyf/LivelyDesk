@@ -1,6 +1,6 @@
 import React from 'react';
 import { Translation } from '../types/content';
-import { Download, Heart, ArrowRight, Layers, Zap, PauseCircle } from 'lucide-react';
+import { Download, Heart, ArrowRight, Layers, Zap, Music } from 'lucide-react';
 import { scrollToSection } from '../utils/scroll';
 import type { ProductReleases } from '../releases';
 
@@ -26,8 +26,8 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
       </div>
 
       {/* Main Editorial Headline */}
-      <div className="text-center max-w-3xl mx-auto space-y-6">
-        <h1 className="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-fg leading-[1.06]">
+      <div className="text-center max-w-4xl mx-auto space-y-6">
+        <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[4.15rem] font-extrabold tracking-tight text-fg leading-[1.06]">
           <span className="hero-line block">{t.hero.titlePart1}</span>
           <span className="hero-line block text-burnt italic font-normal">
             {t.hero.titlePart2}
@@ -61,7 +61,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
         </div>
 
         <p className="text-xs font-mono text-fg/75 pt-1">
-          WallpaperLive {releases.WallpaperLive.version ?? 'v0.2.5'} · TransparentBar {releases.TransparentBar.version ?? 'v0.2.5'} · Ferric {releases.Ferric.version ?? 'v0.1.1'} · {t.hero.metaInfo}
+          WallpaperLive {releases.WallpaperLive.version ?? 'v0.2.5'} · TransparentBar {releases.TransparentBar.version ?? 'v0.2.6'} · Ferric {releases.Ferric.version ?? 'v0.1.1'} · {t.hero.metaInfo}
           {anyUnavailable && (
             <span className="block mt-1">
               {t.download.releaseUnavailable}{' '}
@@ -114,7 +114,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
 
         <div className="motion-card bg-surface p-5 rounded-2xl border border-fg/10 flex items-start gap-3.5">
           <div className="p-2.5 rounded-xl bg-fg/5 text-accent-text shrink-0">
-            <PauseCircle className="w-5 h-5" aria-hidden="true" />
+            <Layers className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
             <div className="font-display font-bold text-2xl text-fg tabular-nums">
@@ -128,7 +128,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
 
         <div className="motion-card bg-surface p-5 rounded-2xl border border-fg/10 flex items-start gap-3.5">
           <div className="p-2.5 rounded-xl bg-fg/5 text-accent-text shrink-0">
-            <Layers className="w-5 h-5" aria-hidden="true" />
+            <Music className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
             <div className="font-display font-bold text-2xl text-fg tabular-nums">

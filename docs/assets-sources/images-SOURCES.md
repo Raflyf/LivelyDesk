@@ -33,14 +33,20 @@ All newly added WallpaperLive showcase captures on the website are served exclus
 | `../video/wallpaperlive-showcase-v0.2.5-v2.webm` | Trimmed 34s VP9 + stereo Opus 64k WebM from `video wallpaperlive.mp4` (v0.2.5) | 3.56 MB (1280x720, 24fps) | `21b1f835b80564ba609d59fe4cd7f6ccffe2aa167be88c11aa7fdba0420ea0f1` |
 | `../video/wallpaperlive-showcase-v0.2.5-v2.mp4` | Trimmed 34s H.264 + stereo AAC 96k faststart MP4 from `video wallpaperlive.mp4` (v0.2.5) | 4.11 MB (1280x720, 24fps) | `30fb96e24c634e7469b4ae88e3af3043ca3c2a0839e2d8ef9dfa423603aa9196` |
 
-## Ferric v0.1.0 assets (27 November 2026)
+## Ferric v0.1.1 assets (27 November 2026)
 
-Ferric product showcase and social preview assets derived from the native `v0.1.0` capture ([ferric-home-v0.1.0.png](https://github.com/Raflyf/Ferric/blob/v0.1.0/assets/screenshots/ferric-home-v0.1.0.png)) and official product icon ([ferric.png](https://github.com/Raflyf/Ferric/blob/v0.1.0/assets/brand/ferric.png)).
+Ferric product showcase, icon WebPs, and social preview assets derived from the native `v0.1.0` capture ([ferric-home-v0.1.0.png](https://github.com/Raflyf/Ferric/blob/v0.1.1/assets/screenshots/ferric-home-v0.1.0.png), matching `v0.1.1` layout) and frameless `v0.1.1` product icon ([ferric.png](https://github.com/Raflyf/Ferric/blob/v0.1.1/assets/brand/ferric.png)).
 
 | Web asset | Source | Size / Resolution | SHA256 |
 | --- | --- | --- | --- |
 | `opt/ferric-home-1280-v2.webp` | `assets/screenshots/ferric-home-v0.1.0.png` | 90.4 KB (1280x780) | `f640acd9c56d58926fd7ca665539431deed50d50708524387f9b81e634ae256c` |
 | `opt/ferric-home-640-v2.webp` | `assets/screenshots/ferric-home-v0.1.0.png` | 33.6 KB (640x390) | `5ed6a93498f556e7387f280c2a67e342866aab53f69acbc31373fb409f7bab01` |
-| `og-ferric-v1.jpg` | Composed OG card from `ferric.png` + `ferric-home-v0.1.0.png` | 104.4 KB (1200x630) | `fc44ea21dd945e4068d49136a666763abd5a9c3902afee1edba0d77346629c49` |
-| `../icons/ferric-128-v1.webp` | `assets/brand/ferric.png` | 5.8 KB (128x128) | `3c03b361fc862606258a6849d7911d3e5b44b2b98918b75687980d93c056438f` |
-| `../icons/ferric-256-v1.webp` | `assets/brand/ferric.png` | 14.8 KB (256x256) | `8652224f69f9d2a81a1a6cf6e440f40681cd4921caff7f27ff91b3ca02a6edfa` |
+| `og-ferric-v4.jpg` | Composed OG card from `ferric.png` + `ferric-home-1280-v2.webp` | 124.7 KB (1200x630) | `56bfb018955438a97b8c3b81aea40f38642858ab3f1bc88f08e030d199e28e7f` |
+| `../icons/ferric-128-v2.webp` | `assets/brand/ferric.png` (`v0.1.1`) | 6.9 KB (128x128) | `33c1fdce0c2acd3b0bb458fa84ed078e238c456e4b1f7c88d922a0d18ceb1640` |
+| `../icons/ferric-256-v2.webp` | `assets/brand/ferric.png` (`v0.1.1`) | 17.0 KB (256x256) | `888609129bcab8f2c9abdf6cf5550916703f82da7dc8a2cc2afedf197772b62a` |
+
+## Suite Open Graph banner (27 November 2026)
+
+| Web asset | Source | Size / Resolution | SHA256 |
+| --- | --- | --- | --- |
+| `og-livelydesk-v2.jpg` | Composed 3-app suite OG card from `favicon.svg`, official product icons, `showcase-library-1280-v2.webp`, and `ferric-home-1280-v2.webp` | 138.1 KB (1200x630) | `6819b4c27adcf962700e0a669171805af3a15ff7df1e602ba3ebce2f52b9595d` |

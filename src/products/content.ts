@@ -106,7 +106,7 @@ export const products: Record<ProductSlug, Product> = {
     }
   },
   transparentbar: {
-    name:'TransparentBar',version:'0.2.5',icon:'/icons/transparentbar.png',license:'MIT',repository:'https://github.com/Raflyf/TransparentBar',
+    name:'TransparentBar',version:'0.2.6',icon:'/icons/transparentbar.png',license:'MIT',repository:'https://github.com/Raflyf/TransparentBar',
     copy: {
       en: {
         title:'TransparentBar: Transparent Taskbar App for Windows 11 & 10 | LivelyDesk',
@@ -128,7 +128,7 @@ export const products: Record<ProductSlug, Product> = {
           ]},
           {id:'setup',title:'How to make the Windows taskbar transparent',blocks:[
             {kind:'ol',items:[
-              'Choose the per-user MSI installer (TransparentBar-setup-v0.2.5.msi) or portable ZIP from the official Releases page. Normal use does not require administrator access.',
+              'Choose the per-user MSI installer (TransparentBar-setup-v0.2.6.msi) or portable ZIP from the official Releases page. Normal use does not require administrator access.',
               'For portable use, extract the entire ZIP into a permanent folder and keep the executable and versioned bridge DLL together. MSI upgrades keep the loaded bridge DLL intact without restarting Explorer and clean up older unlocked DLLs on startup.',
               'Close other taskbar customization tools, then open TransparentBar. Find its tray icon near the clock or in the tray overflow menu.',
               'Use Taskbar connector to enable or disable the maximized-window strip. Set Run at sign-in only if you want it.',
@@ -166,7 +166,7 @@ export const products: Record<ProductSlug, Product> = {
           ]},
           {id:'setup',title:'Cara membuat taskbar transparan di Windows',blocks:[
             {kind:'ol',items:[
-              'Pilih pemasang MSI per pengguna (TransparentBar-setup-v0.2.5.msi) atau ZIP portable dari halaman Releases resmi. Pemakaian normal tidak memerlukan hak administrator.',
+              'Pilih pemasang MSI per pengguna (TransparentBar-setup-v0.2.6.msi) atau ZIP portable dari halaman Releases resmi. Pemakaian normal tidak memerlukan hak administrator.',
               'Untuk versi portable, ekstrak seluruh ZIP ke folder permanen lalu simpan EXE dan DLL bridge berversi bersama. Pembaruan MSI mempertahankan DLL bridge yang sedang dimuat agar Explorer tidak perlu restart dan otomatis membersihkan DLL lama yang tidak terkunci saat aplikasi dimulai.',
               'Tutup alat kustomisasi taskbar lain, lalu buka TransparentBar. Cari ikon tray di dekat jam atau pada menu ikon tersembunyi.',
               'Gunakan Taskbar connector untuk mengaktifkan atau mematikan strip jendela. Pilih Run at sign-in hanya jika diperlukan.',
@@ -199,7 +199,7 @@ export const products: Record<ProductSlug, Product> = {
         description: 'Play local lossless music alongside YouTube Music and Spotify libraries with Ferric. Dual-deck crossfade, 10-band EQ, synced lyrics, Windows 11 Acrylic, and SMTC.',
         intro: 'Ferric is a native Windows desktop music player built in Rust with DirectX 11 hardware UI, a pure-Rust dual-deck audio engine, and local SQLite storage. Combine local FLAC/MP3/Opus folders with YouTube Music discovery, optional Spotify library sync, and synchronized lyrics without Electron.',
         boundary: 'Ferric is a desktop audio player and library controller. No copyrighted music files are bundled; local folders and optional YouTube Music, Spotify, or OpenSubsonic accounts belong to the user.',
-        guideSection: 'overview',
+        guideSection: 'ferric-install',
         sections: [
           {
             id: 'features',
@@ -276,8 +276,8 @@ export const products: Record<ProductSlug, Product> = {
               },
               {
                 kind: 'note',
-                title: 'Where is the full Ferric documentation?',
-                text: 'Detailed setup and troubleshooting documentation for Ferric is being prepared and will be published on the LivelyDesk Documentation hub.'
+                title: 'Does Ferric wake my discrete laptop GPU or run Electron?',
+                text: 'No. Ferric is compiled natively in Rust with a DirectX 11 UI and an integrated-GPU-first adapter policy (0 NVIDIA DLLs loaded in idle testing), with zero Chromium or Electron runtime overhead.'
               }
             ]
           }
@@ -289,7 +289,7 @@ export const products: Record<ProductSlug, Product> = {
         description: 'Putar koleksi lossless lokal bersama pustaka YouTube Music dan Spotify di Ferric. Dual-deck crossfade, EQ 10-band, lirik tersinkron, Windows 11 Acrylic, dan SMTC.',
         intro: 'Ferric adalah pemutar musik desktop native Windows yang dibangun dengan Rust, antarmuka DirectX 11, engine audio dual-deck murni Rust, dan penyimpanan SQLite lokal. Gabungkan folder FLAC/MP3/Opus lokal dengan eksplorasi YouTube Music, sinkronisasi pustaka Spotify opsional, dan lirik tersinkron tanpa Electron.',
         boundary: 'Ferric adalah pemutar audio desktop dan pengelola pustaka. Tidak ada berkas musik berhak cipta yang disertakan; folder lokal serta akun YouTube Music, Spotify, atau OpenSubsonic opsional sepenuhnya milik pengguna.',
-        guideSection: 'overview',
+        guideSection: 'ferric-install',
         sections: [
           {
             id: 'features',
@@ -366,8 +366,8 @@ export const products: Record<ProductSlug, Product> = {
               },
               {
                 kind: 'note',
-                title: 'Di mana dokumentasi lengkap Ferric?',
-                text: 'Panduan penggunaan dan pemecahan masalah lengkap untuk Ferric sedang disiapkan dan akan segera ditambahkan ke halaman Dokumentasi LivelyDesk.'
+                title: 'Apakah Ferric membangunkan GPU diskrit laptop atau memakai Electron?',
+                text: 'Tidak. Ferric dikompilasi native dengan Rust, antarmuka DirectX 11, dan kebijakan prioritas iGPU (0 DLL NVIDIA termuat saat uji idle), tanpa runtime Chromium maupun Electron.'
               }
             ]
           }

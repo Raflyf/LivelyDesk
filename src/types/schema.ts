@@ -1,6 +1,6 @@
 export type Language = 'id' | 'en';
 
-export type SimulatorTabKey = 'desktop' | 'library' | 'clock' | 'settings' | 'taskbar' | 'telemetry';
+export type SimulatorTabKey = 'desktop' | 'library' | 'clock' | 'settings' | 'taskbar' | 'ferric' | 'telemetry';
 export type TelemetryStateKey = 'tray' | 'openPanel' | 'cached' | 'paused';
 
 export interface TelemetryStateSpec {
@@ -78,6 +78,7 @@ export interface Translation {
     title: string;
     subtitle: string;
     featuredBadge: string;
+    featuredBadge2: string;
     items: {
       f1Title: string;
       f1Desc: string;
@@ -213,6 +214,8 @@ export interface Translation {
     a3: string;
     q4: string;
     a4: string;
+    q5: string;
+    a5: string;
   };
   footer: {
     rights: string;

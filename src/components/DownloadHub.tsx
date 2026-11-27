@@ -60,7 +60,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
                 </a>
               </h3>
             </div>
-            <p className="text-sm text-fg/75 mb-4 leading-relaxed md:min-h-[5.75rem] lg:min-h-[4.25rem]">
+            <p className="text-sm text-fg/75 mb-4 leading-relaxed md:min-h-[5.75rem] lg:min-h-[7.25rem]">
               {t.download.wpDesc}
             </p>
             <a href={lang === 'id' ? '/wallpaperlive/id' : '/wallpaperlive'} className="mb-6 min-h-11 inline-flex items-center text-sm font-semibold text-accent-text underline underline-offset-4">
@@ -68,7 +68,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
             </a>
 
             {/* Feature Checklist */}
-            <ul className="text-xs font-mono text-fg/70 space-y-2 mb-6 md:min-h-[7rem] lg:min-h-[5rem] xl:min-h-[4rem]">
+            <ul className="text-xs font-mono text-fg/70 space-y-2 mb-6 md:min-h-[7rem] lg:min-h-[7.25rem]">
               {t.download.wpChecklist.map((item, idx) => (
                 <li key={idx} className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-burnt shrink-0" aria-hidden="true"></span>
@@ -76,7 +76,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
                 </li>
               ))}
             </ul>
-            <p className="text-xs text-fg/70 leading-relaxed mb-6 md:min-h-[6.1rem] lg:min-h-[3.75rem]">
+            <p className="text-xs text-fg/70 leading-relaxed mb-6 md:min-h-[6.1rem] lg:min-h-[5.75rem]">
               {t.download.wpCompatibility}
             </p>
           </div>
@@ -154,7 +154,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
         <div data-reveal className="motion-card bg-surface p-6 sm:p-7 lg:p-8 rounded-3xl border border-fg/10 flex flex-col justify-between shadow-xs hover:border-burnt/40">
           <div>
             <div className="flex items-center justify-between gap-2 mb-4">
-              <span className="px-3 py-1 rounded-full bg-burnt text-ink text-xs font-mono font-semibold whitespace-nowrap">
+              <span className="px-3 py-1 rounded-full bg-inverse text-on-inverse text-xs font-mono font-semibold whitespace-nowrap">
                 {tb.version ? `${tb.version} ${t.download.latest}` : statusLabel(tb.status)}
               </span>
               <span className="text-xs font-mono text-fg/70 shrink-0">{t.download.tbLicense}</span>
@@ -168,7 +168,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
                 </a>
               </h3>
             </div>
-            <p className="text-sm text-fg/75 mb-4 leading-relaxed md:min-h-[5.75rem] lg:min-h-[4.25rem]">
+            <p className="text-sm text-fg/75 mb-4 leading-relaxed md:min-h-[5.75rem] lg:min-h-[7.25rem]">
               {t.download.tbDesc}
             </p>
             <a href={lang === 'id' ? '/transparentbar/id' : '/transparentbar'} className="mb-6 min-h-11 inline-flex items-center text-sm font-semibold text-accent-text underline underline-offset-4">
@@ -176,10 +176,10 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
             </a>
 
             {/* Feature Checklist */}
-            <ul className="text-xs font-mono text-fg/70 space-y-2 mb-6 md:min-h-[7rem] lg:min-h-[5rem] xl:min-h-[4rem]">
+            <ul className="text-xs font-mono text-fg/70 space-y-2 mb-6 md:min-h-[7rem] lg:min-h-[7.25rem]">
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-burnt shrink-0" aria-hidden="true"></span>
-                <span>{t.hero.stat3} · {t.hero.stat3Sub}</span>
+                <span>{t.hero.stat2} · {t.hero.stat2Sub}</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-burnt shrink-0" aria-hidden="true"></span>
@@ -190,7 +190,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
                 <span>{t.download.tbStartup}</span>
               </li>
             </ul>
-            <p className="text-xs text-fg/70 leading-relaxed mb-6 md:min-h-[6.1rem] lg:min-h-[3.75rem]">
+            <p className="text-xs text-fg/70 leading-relaxed mb-6 md:min-h-[6.1rem] lg:min-h-[5.75rem]">
               {t.download.tbCompatibility}
             </p>
           </div>
@@ -199,9 +199,9 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
             {/* Direct dynamic download link to latest installer */}
             <a
               href={tb.downloadUrl ?? 'https://github.com/Raflyf/TransparentBar/releases/latest'}
-              className="motion-button w-full min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-inverse text-on-inverse font-semibold text-xs sm:text-sm hover:bg-inverse/90 shadow-sm"
+              className="motion-button w-full min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-burnt text-ink font-semibold text-xs sm:text-sm hover:bg-burnt-hover shadow-md shadow-burnt/20"
             >
-              <Download className="w-4 h-4 text-burnt shrink-0" aria-hidden="true" />
+              <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{installerLabel(tb.downloadUrl)}</span>
             </a>
 
@@ -257,7 +257,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
         <div data-reveal className="motion-card md:col-span-2 lg:col-span-1 bg-surface p-6 sm:p-7 lg:p-8 rounded-3xl border border-fg/10 flex flex-col justify-between shadow-xs hover:border-burnt/40">
           <div>
             <div className="flex items-center justify-between gap-2 mb-4">
-              <span className="px-3 py-1 rounded-full bg-burnt text-ink text-xs font-mono font-semibold whitespace-nowrap">
+              <span className="px-3 py-1 rounded-full bg-inverse text-on-inverse text-xs font-mono font-semibold whitespace-nowrap">
                 {fr.version ? `${fr.version} ${t.download.latest}` : statusLabel(fr.status)}
               </span>
               <span className="text-xs font-mono text-fg/70 shrink-0">{t.download.frLicense}</span>
@@ -271,7 +271,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
                 </a>
               </h3>
             </div>
-            <p className="text-sm text-fg/75 mb-4 leading-relaxed md:min-h-[5.75rem] lg:min-h-[4.25rem]">
+            <p className="text-sm text-fg/75 mb-4 leading-relaxed md:min-h-[5.75rem] lg:min-h-[7.25rem]">
               {t.download.frDesc}
             </p>
             <a href={lang === 'id' ? '/ferric/id' : '/ferric'} className="mb-6 min-h-11 inline-flex items-center text-sm font-semibold text-accent-text underline underline-offset-4">
@@ -279,7 +279,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
             </a>
 
             {/* Feature Checklist */}
-            <ul className="text-xs font-mono text-fg/70 space-y-2 mb-6 md:min-h-[7rem] lg:min-h-[5rem] xl:min-h-[4rem]">
+            <ul className="text-xs font-mono text-fg/70 space-y-2 mb-6 md:min-h-[7rem] lg:min-h-[7.25rem]">
               {t.download.frChecklist.map((item, idx) => (
                 <li key={idx} className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-burnt shrink-0" aria-hidden="true"></span>
@@ -287,7 +287,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
                 </li>
               ))}
             </ul>
-            <p className="text-xs text-fg/70 leading-relaxed mb-6 md:min-h-[6.1rem] lg:min-h-[3.75rem]">
+            <p className="text-xs text-fg/70 leading-relaxed mb-6 md:min-h-[6.1rem] lg:min-h-[5.75rem]">
               {t.download.frCompatibility}
             </p>
           </div>
@@ -310,25 +310,20 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
               <span>{t.download.portableBtn}{fr.portableSizeMb ? ` (${fr.portableSizeMb})` : ''}</span>
             </a>
 
-            <a
-              href={
-                fr.version
-                  ? `https://github.com/Raflyf/Ferric/releases/download/${encodeURIComponent(fr.version)}/SHA256SUMS.txt`
-                  : 'https://github.com/Raflyf/Ferric/releases/latest'
-              }
-              target="_blank"
-              rel="noopener noreferrer"
-              className="motion-button w-full min-h-11 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-fg/5 hover:bg-fg/10 text-fg border border-fg/15 font-semibold text-xs"
-            >
-              <ShieldCheck className="w-4 h-4 text-accent-text shrink-0" aria-hidden="true" />
-              <span>{t.download.wpChecksumBtn}</span>
-            </a>
-
-            {/* Release version, size, and download count (fixed height to prevent CLS) */}
+            {/* Release version, size, SHA-256 link, and download count (fixed height matching sibling cards) */}
             <div className="text-center py-0.5 min-h-[2.75rem] flex flex-col justify-center">
               {fr.version && (
-                <div className="text-[11px] text-fg/70 font-mono">
-                  {t.download.version} {fr.version.replace(/^v/, '')}{fr.sizeMb && <>, {t.download.about} {fr.sizeMb}</>}.
+                <div className="text-[11px] text-fg/70 font-mono whitespace-nowrap">
+                  {t.download.version} {fr.version.replace(/^v/, '')}{fr.sizeMb && <>, {t.download.about} {fr.sizeMb}</>} ·{' '}
+                  <a
+                    href={`https://github.com/Raflyf/Ferric/releases/download/${encodeURIComponent(fr.version)}/SHA256SUMS.txt`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-accent-text underline underline-offset-2"
+                    title="SHA256SUMS.txt"
+                  >
+                    SHA-256
+                  </a>
                 </div>
               )}
               <div className="text-xs font-mono text-fg/80 mt-0.5">

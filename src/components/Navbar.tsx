@@ -133,14 +133,14 @@ export const Navbar: React.FC<NavbarProps> = ({ t, lang, onToggleLang, isDark, o
             <span className="font-display font-bold text-base tracking-tight text-fg leading-none">
               LivelyDesk
             </span>
-            <span className="hidden lg:block text-[10px] text-fg/70 font-mono tracking-wider uppercase mt-0.5">
+            <span className="hidden lg:block text-[9.5px] text-fg/70 font-mono tracking-normal uppercase mt-0.5 whitespace-nowrap">
               WallpaperLive <span className="text-accent-text font-normal">·</span> TransparentBar <span className="text-accent-text font-normal">·</span> Ferric
             </span>
           </span>
         </button>
 
         {/* Nav Links */}
-        <nav aria-label={t.nav.sectionNavLabel} className="hidden xl:flex items-center gap-5 text-sm font-medium text-fg/80">
+        <nav aria-label={t.nav.sectionNavLabel} className="hidden xl:flex items-center gap-4 text-sm font-medium text-fg/80">
           <button
             type="button"
             onClick={scrollToSection('simulator')}

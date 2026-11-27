@@ -1,4 +1,4 @@
-export type DocGroup = 'start' | 'wallpaperlive' | 'transparentbar' | 'help';
+export type DocGroup = 'start' | 'wallpaperlive' | 'transparentbar' | 'ferric' | 'help';
 
 export type DocBlock =
   | { kind: 'p'; text: string }
@@ -25,11 +25,12 @@ export interface DocContent {
 export const docs: Record<'en' | 'id', DocContent> = {
   "en": {
     "title": "LivelyDesk user guide",
-    "summary": "Install WallpaperLive and TransparentBar, use your own media, and manage playback, taskbar appearance, updates, and troubleshooting.",
+    "summary": "Install WallpaperLive, TransparentBar, and Ferric, manage local media, taskbar transparency, Hi-Fi audio playback, updates, and troubleshooting.",
     "groups": {
       "start": "Before you start",
       "wallpaperlive": "WallpaperLive",
       "transparentbar": "TransparentBar",
+      "ferric": "Ferric",
       "help": "Help and source"
     },
     "sections": [
@@ -40,11 +41,11 @@ export const docs: Record<'en' | 'id', DocContent> = {
         "blocks": [
           {
             "kind": "p",
-            "text": "WallpaperLive plays local videos, GIFs, and images as Windows desktop wallpapers. TransparentBar removes the taskbar background while leaving Windows icons and controls in place. This LivelyDesk guide covers their separate installers and controls."
+            "text": "WallpaperLive plays local videos, GIFs, and images as Windows desktop wallpapers. TransparentBar removes the taskbar background while leaving Windows icons and controls in place. Ferric is a native Rust desktop music player combining local lossless audio folders with YouTube Music discovery, optional Spotify or OpenSubsonic sync, and synchronized lyrics. This LivelyDesk guide covers their separate installers and controls."
           },
           {
             "kind": "p",
-            "text": "WallpaperLive is a player, not a wallpaper download gallery. Its Library contains files you import, not supplied artwork. Create your own media or obtain files you have permission to use, save them locally, and import only trusted files. Download links below provide applications, not wallpapers."
+            "text": "WallpaperLive is a player, not a wallpaper download gallery, and Ferric bundles no copyrighted music files. Both libraries hold local files you import or accounts you choose to connect. Obtain media you have permission to use, save it locally, and import only trusted files. Download links below provide applications only."
           },
           {
             "kind": "links",
@@ -56,6 +57,10 @@ export const docs: Record<'en' | 'id', DocContent> = {
               {
                 "label": "Download TransparentBar from GitHub Releases",
                 "url": "https://github.com/Raflyf/TransparentBar/releases/latest"
+              },
+              {
+                "label": "Download Ferric from GitHub Releases",
+                "url": "https://github.com/Raflyf/Ferric/releases/latest"
               }
             ]
           }
@@ -71,23 +76,27 @@ export const docs: Record<'en' | 'id', DocContent> = {
             "headings": [
               "Requirement",
               "WallpaperLive",
-              "TransparentBar"
+              "TransparentBar",
+              "Ferric"
             ],
             "rows": [
               [
                 "Windows",
                 "Windows 10 or 11, x64",
-                "Windows 10 or 11, x64; ARM64 is not supported"
+                "Windows 10 or 11, x64; ARM64 is not supported",
+                "Windows 10 or 11, x64 (Native Acrylic best on Windows 11)"
               ],
               [
                 "Permissions",
                 "Per-user installation without administrator rights",
-                "Normal use does not require administrator access"
+                "Normal use does not require administrator access",
+                "Per-user MSI or portable ZIP without administrator rights"
               ],
               [
                 "Playback components",
                 "Separate libmpv decoder; wallpapers are not bundled",
-                "Native app with a versioned bridge DLL"
+                "Native app with a versioned bridge DLL",
+                "Self-contained DirectX 11 UI and pure-Rust dual-deck audio engine; no Electron"
               ]
             ]
           },
@@ -482,7 +491,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
             "kind": "ol",
             "items": [
               "Choose Exit to restore the saved taskbar appearance before closing or removing the app.",
-              "For an MSI installer update, run the new MSI (TransparentBar-setup-v0.2.5.msi). It closes the running instance, restores its saved appearance, preserves the loaded versioned bridge DLL so Explorer never restarts, and sweeps older unlocked bridge DLLs on next launch.",
+              "For an MSI installer update, run the new MSI (TransparentBar-setup-v0.2.6.msi). It closes the running instance, restores its saved appearance, preserves the loaded versioned bridge DLL so Explorer never restarts, and sweeps older unlocked bridge DLLs on next launch.",
               "For an installed package, use its standard uninstall entry when removing it. Keep portable package files together while still in use."
             ]
           },
@@ -490,6 +499,152 @@ export const docs: Record<'en' | 'id', DocContent> = {
             "kind": "note",
             "title": "Restoration errors",
             "text": "If Windows rejects restoration, the app reports an error and retains the saved state. The XAML bridge stays loaded for that Explorer session; versioned DLLs permit updates without overwriting the loaded image. TransparentBar does not replace Windows system files."
+          }
+        ]
+      },
+      {
+        "id": "ferric-install",
+        "group": "ferric",
+        "title": "Install or run Ferric portable",
+        "blocks": [
+          {
+            "kind": "table",
+            "headings": [
+              "Package",
+              "Use it for"
+            ],
+            "rows": [
+              [
+                "Windows installer (ferricsetup-v0.1.1.msi)",
+                "Per-user installation, Start Menu shortcut (AppUserModelID), and clean root-level uninstall."
+              ],
+              [
+                "Portable ZIP (Ferric-v0.1.1-windows-x86_64.zip)",
+                "Running without installation. Extract the archive into a permanent folder."
+              ],
+              [
+                "SHA-256 manifest (SHA256SUMS.txt)",
+                "Verifying installer and portable archive integrity before running."
+              ]
+            ]
+          },
+          {
+            "kind": "ol",
+            "items": [
+              "Open Ferric Releases, download the Windows x64 MSI installer or portable ZIP, and verify its SHA-256 digest against SHA256SUMS.txt.",
+              "Run Setup as your normal Windows user without administrator privileges, or extract the portable ZIP to a permanent folder.",
+              "Launch Ferric. Add local music folders under Settings > Storage, or optionally connect YouTube Music, Spotify (Free & Premium), or OpenSubsonic/Navidrome under Settings > Accounts."
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "Local-first and optional accounts",
+            "text": "You do not need a Google or Spotify account to play local audio folders or browse public YouTube Music discovery. Saved account tokens, cookies, and server passwords are encrypted at rest with Windows DPAPI (CryptProtectData)."
+          }
+        ]
+      },
+      {
+        "id": "ferric-playback",
+        "group": "ferric",
+        "title": "Control playback, dual-deck EQ, and lyrics",
+        "blocks": [
+          {
+            "kind": "table",
+            "headings": [
+              "Feature",
+              "Behavior"
+            ],
+            "rows": [
+              [
+                "Unified libraries",
+                "Scans local FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, and AIFF folders alongside YouTube Music Home, Search, and Recommended Stations, unified Spotify (Free & Premium) sync, OpenSubsonic/Navidrome, and public playlist URL or .m3u/.csv import."
+              ],
+              [
+                "Dual-deck audio engine",
+                "Pure-Rust gapless album playback, configurable 0-12 s auto-crossfade (140 Hz Bass-Swap Automix, S-Curve Velvet, Equal-Power), ReplayGain, Mono downmix, Sleep Timer, and one-click bottom-bar Playback Speed (0.75x, 1.0x, 1.25x, 1.5x)."
+              ],
+              [
+                "10-band parametric EQ",
+                "Biquad equalizer with 24 built-in AutoEq headphone profiles and Equalizer APO .txt import/export."
+              ],
+              [
+                "Synced & Fullscreen Lyrics",
+                "4-stage waterfall (local .lrc sidecar, embedded tags, LRCLIB, Lyrics.ovh), timing offset controls (-0.5s / +0.5s), ambient aurora Fullscreen Lyrics, and optional docked HD music video clips."
+              ],
+              [
+                "Keyboard shortcuts",
+                "Space (play/pause), Shift+Left / Shift+Right (previous/next), M (mute), S (shuffle), R (repeat), L (lyrics panel), F (fullscreen lyrics), Ctrl+K (command palette), Ctrl - / Ctrl + / Ctrl 0 (UI zoom), Esc (close overlay)."
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Online discovery loads shelves from music.youtube.com (plus Spotify Pathfinder when signed in to Spotify) and resolves streams on play via www.youtube.com and *.googlevideo.com."
+          }
+        ]
+      },
+      {
+        "id": "ferric-appearance",
+        "group": "ferric",
+        "title": "Customize themes, Windows 11 Acrylic, and integrations",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Open Settings > Appearance to switch between AMOLED Black (default), Native Acrylic, Obsidian Studio, and Warm Cream Light. Tune glass opacity and tint with the GPU HSV picker, enable Adaptive Artwork Accent or Adaptive Acrylic Tint calibrated for WCAG AA contrast, or import/export .ferric-theme.json presets."
+          },
+          {
+            "kind": "table",
+            "headings": [
+              "Integration",
+              "What to know"
+            ],
+            "rows": [
+              [
+                "Windows SMTC",
+                "Publishes album cover artwork, live timeline position, and seek support for Windows Quick Settings, Nusa Pro, NotchPixel, and ModernFlyouts."
+              ],
+              [
+                "Taskbar & system tray",
+                "Provides taskbar thumbnail media buttons (Prev / Play-Pause / Next) and a Windows-theme-aware dark/light tray menu. Minimizing to tray trims working set (6.5-17.1 MB observed in v0.1.1)."
+              ],
+              [
+                "Hybrid GPU policy",
+                "DirectX 11 adapter selection prefers the integrated GPU so discrete NVIDIA/AMD laptop GPUs stay asleep (0 NVIDIA DLLs loaded in idle tests)."
+              ],
+              [
+                "Discord RPC & Ferric Connect",
+                "Optional local Discord IPC (\\\\.\\pipe\\discord-ipc-0..9) and LAN QR discovery (UDP port 43821, active only while Settings > Connect is open)."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ferric-updates-data",
+        "group": "ferric",
+        "title": "Manage updates, data storage, and clean uninstall",
+        "blocks": [
+          {
+            "kind": "ol",
+            "items": [
+              "Open Settings > About to inspect the installed version, copy diagnostics with Copy System Info, toggle startup auto-update checks, or click Check for Updates manually.",
+              "When a newer release is available, updates download only after you click Update Now from GitHub release hosts and verify against SHA256SUMS.txt.",
+              "MSI upgrades close running or tray-minimized instances cleanly while preserving your SQLite library database, equalizer presets, and themes."
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Ferric stores its local SQLite database, settings, cached artwork, and stream cache here:"
+          },
+          {
+            "kind": "code",
+            "language": "text",
+            "text": "%LOCALAPPDATA%\\LivelyDesk\\Ferric"
+          },
+          {
+            "kind": "note",
+            "title": "Clean uninstall",
+            "text": "Performing a full uninstall through Windows Apps closes running Ferric instances and removes app binaries, %LOCALAPPDATA%\\LivelyDesk\\Ferric, and temporary Spotify login profiles (%TEMP%\\ferric-spotify-browser-*) without affecting WallpaperLive, TransparentBar, or your original local music folders."
           }
         ]
       },
@@ -532,12 +687,24 @@ export const docs: Record<'en' | 'id', DocContent> = {
               [
                 "Connector is missing",
                 "Check Taskbar connector, bottom docking, auto-hide off, and whether the window is maximized rather than fullscreen."
+              ],
+              [
+                "Ferric lyrics missing or out of sync",
+                "Check local .lrc sidecars and embedded tags first, confirm access to lrclib.net / api.lyrics.ovh, or adjust timing offset (-0.5s / +0.5s) in the Lyrics panel."
+              ],
+              [
+                "Ferric Spotify sign-in stalls",
+                "Close any leftover sign-in window and retry from Settings > Accounts (unified Spotify Free & Premium card). Ensure Microsoft Edge WebView2 Runtime is installed."
+              ],
+              [
+                "Ferric Native Acrylic looks flat",
+                "DirectComposition Acrylic works best on Windows 11 with Windows Transparency Effects enabled; switch themes under Settings > Appearance on Windows 10."
               ]
             ]
           },
           {
             "kind": "p",
-            "text": "TransparentBar saves startup diagnostics here:"
+            "text": "TransparentBar saves startup diagnostics here (for Ferric, use Copy System Info under Settings > About):"
           },
           {
             "kind": "code",
@@ -569,14 +736,14 @@ export const docs: Record<'en' | 'id', DocContent> = {
             "kind": "ol",
             "items": [
               "Check existing issues in the affected project before opening another report.",
-              "Include the app version and Windows build from winver. For TransparentBar, specify installer or portable; portable BUILD.txt records version and source commit.",
-              "Describe expected behavior, actual behavior, exact errors, and steps to reproduce. Include monitor count and other taskbar tools. For WallpaperLive, add GPU and media format.",
+              "Include the app version and Windows build from winver. For TransparentBar, specify installer or portable (portable BUILD.txt records version and commit); for Ferric, paste Copy System Info from Settings > About.",
+              "Describe expected behavior, actual behavior, exact errors, and steps to reproduce. Include monitor count and other taskbar tools. For WallpaperLive, add GPU and media format; for Ferric, note audio source (local codec, YouTube Music, Spotify, or Subsonic) and active theme.",
               "Attach only relevant, reviewed screenshots or diagnostics. Describe private media rather than uploading files you cannot share."
             ]
           },
           {
             "kind": "p",
-            "text": "Mention whether behavior changed after a Windows update, display reconnection, or wallpaper change. These details help distinguish compatibility, media, and setup problems without discarding your data."
+            "text": "Mention whether behavior changed after a Windows update, display reconnection, audio device change, or wallpaper change. These details help distinguish compatibility, media, and setup problems without discarding your data."
           },
           {
             "kind": "links",
@@ -588,6 +755,10 @@ export const docs: Record<'en' | 'id', DocContent> = {
               {
                 "label": "TransparentBar issues",
                 "url": "https://github.com/Raflyf/TransparentBar/issues"
+              },
+              {
+                "label": "Ferric issues",
+                "url": "https://github.com/Raflyf/Ferric/issues"
               }
             ]
           }
@@ -600,7 +771,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
         "blocks": [
           {
             "kind": "p",
-            "text": "WallpaperLive uses GPL-3.0-or-later; TransparentBar uses MIT. WallpaperLive's license covers the application, not third-party wallpaper artwork. Review dependency notices and each creator's terms separately. libmpv remains a separate decoder download."
+            "text": "WallpaperLive uses GPL-3.0-or-later; TransparentBar and Ferric use MIT. Application licenses cover the software itself, not third-party wallpaper artwork or music tracks. Review dependency notices and each creator's terms separately. libmpv remains a separate decoder download for WallpaperLive."
           },
           {
             "kind": "table",
@@ -616,6 +787,10 @@ export const docs: Record<'en' | 'id', DocContent> = {
               [
                 "TransparentBar",
                 "Rust stable, x86_64-pc-windows-msvc, Visual Studio C++ build tools, and Windows SDK. Installer packaging uses WiX Toolset v5 (.NET 8 SDK)."
+              ],
+              [
+                "Ferric",
+                "Rust stable (x86_64-pc-windows-msvc), Visual Studio C++ build tools, Windows SDK, Python 3 (for PE hardening verification), and WiX Toolset via scripts\\Installer.ps1."
               ]
             ]
           },
@@ -647,6 +822,14 @@ export const docs: Record<'en' | 'id', DocContent> = {
                 "url": "https://github.com/Raflyf/TransparentBar/blob/7ac092906efd334b781d487d198cf2ccef35928a/README.md"
               },
               {
+                "label": "Ferric license",
+                "url": "https://github.com/Raflyf/Ferric/blob/main/LICENSE"
+              },
+              {
+                "label": "Ferric source build instructions",
+                "url": "https://github.com/Raflyf/Ferric/blob/main/README.md"
+              },
+              {
                 "label": "WallpaperLive Code signing policy",
                 "url": "https://github.com/Raflyf/WallpaperLive#code-signing-policy"
               },
@@ -661,6 +844,14 @@ export const docs: Record<'en' | 'id', DocContent> = {
               {
                 "label": "TransparentBar Privacy policy",
                 "url": "https://github.com/Raflyf/TransparentBar#privacy-policy"
+              },
+              {
+                "label": "Ferric Code signing policy",
+                "url": "https://github.com/Raflyf/Ferric#code-signing-policy"
+              },
+              {
+                "label": "Ferric Privacy policy",
+                "url": "https://github.com/Raflyf/Ferric#privacy-policy"
               }
             ]
           }
@@ -670,11 +861,12 @@ export const docs: Record<'en' | 'id', DocContent> = {
   },
   "id": {
     "title": "Panduan pengguna LivelyDesk",
-    "summary": "Pasang WallpaperLive dan TransparentBar, gunakan media milik Anda, lalu kelola pemutaran, tampilan taskbar, pembaruan, dan penanganan masalah.",
+    "summary": "Pasang WallpaperLive, TransparentBar, dan Ferric, kelola media lokal, tampilan taskbar, pemutaran musik Hi-Fi, pembaruan, dan penanganan masalah.",
     "groups": {
       "start": "Sebelum memulai",
       "wallpaperlive": "WallpaperLive",
       "transparentbar": "TransparentBar",
+      "ferric": "Ferric",
       "help": "Bantuan dan sumber"
     },
     "sections": [
@@ -685,11 +877,11 @@ export const docs: Record<'en' | 'id', DocContent> = {
         "blocks": [
           {
             "kind": "p",
-            "text": "WallpaperLive memutar video, GIF, dan gambar lokal sebagai wallpaper desktop Windows. TransparentBar menghilangkan latar taskbar tanpa memindahkan ikon dan kontrol Windows. Panduan LivelyDesk ini membahas pemasang serta kontrol masing-masing aplikasi."
+            "text": "WallpaperLive memutar video, GIF, dan gambar lokal sebagai wallpaper desktop Windows. TransparentBar menghilangkan latar taskbar tanpa memindahkan ikon dan kontrol Windows. Ferric adalah pemutar musik desktop native Rust yang menggabungkan folder audio lossless lokal dengan eksplorasi YouTube Music, sinkronisasi Spotify atau OpenSubsonic opsional, serta lirik tersinkron. Panduan LivelyDesk ini membahas pemasang serta kontrol masing-masing aplikasi."
           },
           {
             "kind": "p",
-            "text": "WallpaperLive adalah pemutar, bukan galeri unduhan wallpaper. Library berisi file yang Anda impor, bukan karya yang disediakan aplikasi. Buat media sendiri atau peroleh file yang boleh Anda gunakan, simpan secara lokal, lalu impor hanya file tepercaya. Tautan unduhan berikut menyediakan aplikasi, bukan wallpaper."
+            "text": "WallpaperLive adalah pemutar, bukan galeri unduhan wallpaper, dan Ferric tidak menyertakan berkas musik berhak cipta. Kedua pustaka berisi file lokal yang Anda impor atau akun yang Anda pilih untuk ditautkan. Gunakan media yang boleh Anda pakai, simpan secara lokal, lalu impor hanya file tepercaya. Tautan unduhan berikut hanya menyediakan aplikasi."
           },
           {
             "kind": "links",
@@ -701,6 +893,10 @@ export const docs: Record<'en' | 'id', DocContent> = {
               {
                 "label": "Unduh TransparentBar dari GitHub Releases",
                 "url": "https://github.com/Raflyf/TransparentBar/releases/latest"
+              },
+              {
+                "label": "Unduh Ferric dari GitHub Releases",
+                "url": "https://github.com/Raflyf/Ferric/releases/latest"
               }
             ]
           }
@@ -716,23 +912,27 @@ export const docs: Record<'en' | 'id', DocContent> = {
             "headings": [
               "Persyaratan",
               "WallpaperLive",
-              "TransparentBar"
+              "TransparentBar",
+              "Ferric"
             ],
             "rows": [
               [
                 "Windows",
                 "Windows 10 atau 11, x64",
-                "Windows 10 atau 11, x64; ARM64 tidak didukung"
+                "Windows 10 atau 11, x64; ARM64 tidak didukung",
+                "Windows 10 atau 11, x64 (Native Acrylic optimal di Windows 11)"
               ],
               [
                 "Hak akses",
                 "Pemasangan per pengguna tanpa hak administrator",
-                "Penggunaan biasa tidak memerlukan akses administrator"
+                "Penggunaan biasa tidak memerlukan akses administrator",
+                "MSI per pengguna atau ZIP portable tanpa hak administrator"
               ],
               [
                 "Komponen pemutaran",
                 "Decoder libmpv terpisah; wallpaper tidak disertakan",
-                "Aplikasi native dengan bridge DLL berversi"
+                "Aplikasi native dengan bridge DLL berversi",
+                "UI DirectX 11 dan engine audio dual-deck murni Rust; tanpa Electron"
               ]
             ]
           },
@@ -1127,7 +1327,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
             "kind": "ol",
             "items": [
               "Pilih Exit untuk memulihkan tampilan taskbar yang tersimpan sebelum menutup atau menghapus aplikasi.",
-              "Untuk pembaruan melalui pemasang MSI, jalankan MSI baru (TransparentBar-setup-v0.2.5.msi). Pemasang menutup instance aktif, memulihkan tampilan tersimpan, mempertahankan DLL bridge berversi yang sedang dimuat agar Explorer tidak perlu restart, dan membersihkan DLL lama yang tidak terkunci saat aplikasi dimulai.",
+              "Untuk pembaruan melalui pemasang MSI, jalankan MSI baru (TransparentBar-setup-v0.2.6.msi). Pemasang menutup instance aktif, memulihkan tampilan tersimpan, mempertahankan DLL bridge berversi yang sedang dimuat agar Explorer tidak perlu restart, dan membersihkan DLL lama yang tidak terkunci saat aplikasi dimulai.",
               "Untuk paket terpasang, gunakan entri uninstall standar saat menghapusnya. Tetap simpan file paket portable bersama selama masih digunakan."
             ]
           },
@@ -1135,6 +1335,152 @@ export const docs: Record<'en' | 'id', DocContent> = {
             "kind": "note",
             "title": "Kesalahan pemulihan",
             "text": "Jika Windows menolak pemulihan, aplikasi melaporkan kesalahan dan mempertahankan keadaan tersimpan. Bridge XAML tetap dimuat selama sesi Explorer tersebut; DLL berversi memungkinkan pembaruan tanpa menimpa biner yang sedang dimuat. TransparentBar tidak mengganti file sistem Windows."
+          }
+        ]
+      },
+      {
+        "id": "ferric-install",
+        "group": "ferric",
+        "title": "Pasang atau jalankan Ferric portable",
+        "blocks": [
+          {
+            "kind": "table",
+            "headings": [
+              "Paket",
+              "Kegunaan"
+            ],
+            "rows": [
+              [
+                "Pemasang Windows (ferricsetup-v0.1.1.msi)",
+                "Pemasangan per pengguna, pintasan Start Menu (AppUserModelID), dan uninstall bersih hingga ke akar."
+              ],
+              [
+                "ZIP portable (Ferric-v0.1.1-windows-x86_64.zip)",
+                "Berjalan tanpa pemasangan. Ekstrak seluruh arsip ke folder permanen."
+              ],
+              [
+                "Manifes SHA-256 (SHA256SUMS.txt)",
+                "Memverifikasi integritas pemasang maupun arsip portable sebelum dijalankan."
+              ]
+            ]
+          },
+          {
+            "kind": "ol",
+            "items": [
+              "Buka Ferric Releases, unduh pemasang MSI Windows x64 atau ZIP portable, lalu cocokkan digest SHA-256 dengan SHA256SUMS.txt.",
+              "Jalankan Setup sebagai pengguna Windows biasa tanpa hak administrator, atau ekstrak ZIP portable ke folder permanen.",
+              "Buka Ferric. Tambahkan folder musik lokal melalui Settings > Storage, atau tautkan YouTube Music, Spotify (Free & Premium), atau OpenSubsonic/Navidrome secara opsional di Settings > Accounts."
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "Berbasis lokal dan akun opsional",
+            "text": "Anda tidak memerlukan akun Google atau Spotify untuk memutar folder audio lokal maupun menjelajahi feed publik YouTube Music. Token, cookie, dan kata sandi server yang disimpan dienkripsi lokal memakai Windows DPAPI (CryptProtectData)."
+          }
+        ]
+      },
+      {
+        "id": "ferric-playback",
+        "group": "ferric",
+        "title": "Atur pemutaran, EQ dual-deck, dan lirik",
+        "blocks": [
+          {
+            "kind": "table",
+            "headings": [
+              "Fitur",
+              "Perilaku"
+            ],
+            "rows": [
+              [
+                "Pustaka terpadu",
+                "Memindai folder lokal FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, dan AIFF bersama YouTube Music Home, Search, dan Recommended Stations, sinkronisasi Spotify (Free & Premium), OpenSubsonic/Navidrome, serta impor URL playlist publik atau .m3u/.csv."
+              ],
+              [
+                "Engine audio dual-deck",
+                "Pemutaran album gapless murni Rust, auto-crossfade 0-12 detik (Bass-Swap Automix 140 Hz, S-Curve Velvet, Equal-Power), ReplayGain, Mono downmix, Sleep Timer, dan tombol cepat Playback Speed (0.75x, 1.0x, 1.25x, 1.5x) di bar bawah."
+              ],
+              [
+                "EQ parametrik 10-band",
+                "Equalizer Biquad lengkap dengan 24 profil headphone AutoEq bawaan serta impor/ekspor Equalizer APO .txt."
+              ],
+              [
+                "Lirik tersinkron & Fullscreen",
+                "Pencarian 4 tahap (.lrc lokal, tag tertanam, LRCLIB, Lyrics.ovh), geser waktu (-0.5s / +0.5s), tampilan Fullscreen Lyrics berlatar aurora, dan klip video musik HD opsional."
+              ],
+              [
+                "Pintasan keyboard",
+                "Space (play/pause), Shift+Left / Shift+Right (sebelumnya/berikutnya), M (bisu), S (acak), R (ulang), L (panel lirik), F (fullscreen lyrics), Ctrl+K (command palette), Ctrl - / Ctrl + / Ctrl 0 (zoom UI), Esc (tutup overlay)."
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Eksplorasi online memuat rak dari music.youtube.com (ditambah Spotify Pathfinder bila masuk akun Spotify) dan memutar stream melalui www.youtube.com serta *.googlevideo.com saat lagu diputar."
+          }
+        ]
+      },
+      {
+        "id": "ferric-appearance",
+        "group": "ferric",
+        "title": "Sesuaikan tema, Windows 11 Acrylic, dan integrasi",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Buka Settings > Appearance untuk beralih antara AMOLED Black (bawaan), Native Acrylic, Obsidian Studio, dan Warm Cream Light. Atur opasitas dan tint kaca melalui pemilih warna HSV GPU, aktifkan Adaptive Artwork Accent atau Adaptive Acrylic Tint yang menjaga kontras WCAG AA, atau impor/ekspor preset .ferric-theme.json."
+          },
+          {
+            "kind": "table",
+            "headings": [
+              "Integrasi",
+              "Yang perlu diketahui"
+            ],
+            "rows": [
+              [
+                "Windows SMTC",
+                "Menampilkan sampul album, posisi timeline real-time, dan dukungan seek pada Quick Settings Windows, Nusa Pro, NotchPixel, dan ModernFlyouts."
+              ],
+              [
+                "Taskbar & system tray",
+                "Menyediakan tombol media pada thumbnail taskbar (Prev / Play-Pause / Next) dan menu tray gelap/terang mengikuti tema Windows. Meminimalkan ke tray memangkas working set (terukur 6.5-17.1 MB pada v0.1.1)."
+              ],
+              [
+                "Kebijakan GPU hybrid",
+                "Pemilihan adaptor DirectX 11 mengutamakan iGPU agar GPU diskrit NVIDIA/AMD pada laptop tetap tidur (0 DLL NVIDIA termuat saat uji idle)."
+              ],
+              [
+                "Discord RPC & Ferric Connect",
+                "Opsi lokal Discord IPC (\\\\.\\pipe\\discord-ipc-0..9) dan discovery QR LAN (port UDP 43821, aktif hanya saat tab Settings > Connect dibuka)."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ferric-updates-data",
+        "group": "ferric",
+        "title": "Kelola pembaruan, penyimpanan data, dan uninstall bersih",
+        "blocks": [
+          {
+            "kind": "ol",
+            "items": [
+              "Buka Settings > About untuk melihat versi terpasang, menyalin informasi sistem lewat Copy System Info, mengatur cek pembaruan otomatis saat startup, atau menekan Check for Updates secara manual.",
+              "Jika rilis baru tersedia, pembaruan baru diunduh setelah Anda menekan Update Now dari host rilis GitHub dan diverifikasi dengan SHA256SUMS.txt.",
+              "Upgrade MSI menutup instance aktif atau yang berjalan di tray dengan aman sembari mempertahankan database SQLite, preset EQ, dan tema Anda."
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Ferric menyimpan database SQLite lokal, pengaturan, cache sampul, dan cache stream di lokasi berikut:"
+          },
+          {
+            "kind": "code",
+            "language": "text",
+            "text": "%LOCALAPPDATA%\\LivelyDesk\\Ferric"
+          },
+          {
+            "kind": "note",
+            "title": "Uninstall bersih",
+            "text": "Uninstall penuh melalui Windows Apps menutup proses Ferric yang berjalan dan menghapus biner aplikasi, %LOCALAPPDATA%\\LivelyDesk\\Ferric, serta profil sementara login Spotify (%TEMP%\\ferric-spotify-browser-*) tanpa menyentuh WallpaperLive, TransparentBar, maupun folder musik lokal asli Anda."
           }
         ]
       },
@@ -1177,12 +1523,24 @@ export const docs: Record<'en' | 'id', DocContent> = {
               [
                 "Konektor tidak terlihat",
                 "Periksa Taskbar connector, posisi taskbar bawah, auto-hide nonaktif, dan jendela maximized, bukan fullscreen."
+              ],
+              [
+                "Lirik Ferric tidak muncul atau bergeser",
+                "Periksa berkas .lrc lokal dan tag tertanam terlebih dahulu, pastikan akses ke lrclib.net / api.lyrics.ovh, atau sesuaikan offset waktu (-0.5s / +0.5s) di panel Lirik."
+              ],
+              [
+                "Login Spotify Ferric macet",
+                "Tutup jendela login yang tersisa lalu coba lagi melalui Settings > Accounts (kartu terpadu Spotify Free & Premium). Pastikan Microsoft Edge WebView2 Runtime terpasang."
+              ],
+              [
+                "Native Acrylic Ferric tampak solid",
+                "DirectComposition Acrylic bekerja optimal di Windows 11 dengan Transparency Effects aktif; gunakan preset tema lain di Settings > Appearance pada Windows 10."
               ]
             ]
           },
           {
             "kind": "p",
-            "text": "TransparentBar menyimpan diagnostik startup di lokasi berikut:"
+            "text": "TransparentBar menyimpan diagnostik startup di lokasi berikut (untuk Ferric, gunakan Copy System Info di Settings > About):"
           },
           {
             "kind": "code",
@@ -1214,14 +1572,14 @@ export const docs: Record<'en' | 'id', DocContent> = {
             "kind": "ol",
             "items": [
               "Periksa issue yang sudah ada pada proyek terkait sebelum membuka laporan baru.",
-              "Sertakan versi aplikasi dan build Windows dari winver. Untuk TransparentBar, sebutkan installer atau portable; BUILD.txt pada paket portable mencatat versi serta commit sumber.",
-              "Jelaskan perilaku yang diharapkan, hasil yang terjadi, pesan kesalahan lengkap, dan langkah reproduksi. Sertakan jumlah monitor serta alat taskbar lain. Untuk WallpaperLive, tambahkan GPU dan format media.",
+              "Sertakan versi aplikasi dan build Windows dari winver. Untuk TransparentBar, sebutkan installer atau portable (BUILD.txt mencatat versi dan commit); untuk Ferric, tempelkan hasil Copy System Info dari Settings > About.",
+              "Jelaskan perilaku yang diharapkan, hasil yang terjadi, pesan kesalahan lengkap, dan langkah reproduksi. Sertakan jumlah monitor serta alat taskbar lain. Untuk WallpaperLive, tambahkan GPU dan format media; untuk Ferric, sebutkan sumber audio (codec lokal, YouTube Music, Spotify, atau Subsonic) dan tema aktif.",
               "Lampirkan hanya tangkapan layar atau diagnostik relevan yang sudah diperiksa. Jelaskan media pribadi tanpa mengunggah file yang tidak boleh dibagikan."
             ]
           },
           {
             "kind": "p",
-            "text": "Sebutkan apakah perilaku berubah setelah pembaruan Windows, penyambungan ulang layar, atau pergantian wallpaper. Rincian ini membantu membedakan masalah kompatibilitas, media, dan pemasangan tanpa membuang data Anda."
+            "text": "Sebutkan apakah perilaku berubah setelah pembaruan Windows, penyambungan ulang layar, pergantian perangkat audio, atau pergantian wallpaper. Rincian ini membantu membedakan masalah kompatibilitas, media, dan pemasangan tanpa membuang data Anda."
           },
           {
             "kind": "links",
@@ -1233,6 +1591,10 @@ export const docs: Record<'en' | 'id', DocContent> = {
               {
                 "label": "Issue TransparentBar",
                 "url": "https://github.com/Raflyf/TransparentBar/issues"
+              },
+              {
+                "label": "Issue Ferric",
+                "url": "https://github.com/Raflyf/Ferric/issues"
               }
             ]
           }
@@ -1245,7 +1607,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
         "blocks": [
           {
             "kind": "p",
-            "text": "WallpaperLive memakai GPL-3.0-or-later; TransparentBar memakai MIT. Lisensi WallpaperLive mencakup aplikasi, bukan karya wallpaper pihak ketiga. Baca pemberitahuan dependensi dan ketentuan tiap pembuat secara terpisah. libmpv tetap merupakan unduhan decoder terpisah."
+            "text": "WallpaperLive memakai GPL-3.0-or-later; TransparentBar dan Ferric memakai MIT. Lisensi aplikasi mencakup perangkat lunak, bukan karya wallpaper atau rekaman musik pihak ketiga. Baca pemberitahuan dependensi dan ketentuan tiap pembuat secara terpisah. libmpv tetap merupakan unduhan decoder terpisah untuk WallpaperLive."
           },
           {
             "kind": "table",
@@ -1261,6 +1623,10 @@ export const docs: Record<'en' | 'id', DocContent> = {
               [
                 "TransparentBar",
                 "Rust stable, x86_64-pc-windows-msvc, Visual Studio C++ build tools, dan Windows SDK. Pembuatan pemasang menggunakan WiX Toolset v5 (.NET 8 SDK)."
+              ],
+              [
+                "Ferric",
+                "Rust stable (x86_64-pc-windows-msvc), Visual Studio C++ build tools, Windows SDK, Python 3 (untuk verifikasi PE hardening), serta WiX Toolset melalui scripts\\Installer.ps1."
               ]
             ]
           },
@@ -1292,6 +1658,14 @@ export const docs: Record<'en' | 'id', DocContent> = {
                 "url": "https://github.com/Raflyf/TransparentBar/blob/7ac092906efd334b781d487d198cf2ccef35928a/README.md"
               },
               {
+                "label": "Lisensi Ferric",
+                "url": "https://github.com/Raflyf/Ferric/blob/main/LICENSE"
+              },
+              {
+                "label": "Petunjuk build Ferric",
+                "url": "https://github.com/Raflyf/Ferric/blob/main/README.md"
+              },
+              {
                 "label": "WallpaperLive Code signing policy",
                 "url": "https://github.com/Raflyf/WallpaperLive#code-signing-policy"
               },
@@ -1306,6 +1680,14 @@ export const docs: Record<'en' | 'id', DocContent> = {
               {
                 "label": "TransparentBar Privacy policy",
                 "url": "https://github.com/Raflyf/TransparentBar#privacy-policy"
+              },
+              {
+                "label": "Ferric Code signing policy",
+                "url": "https://github.com/Raflyf/Ferric#code-signing-policy"
+              },
+              {
+                "label": "Ferric Privacy policy",
+                "url": "https://github.com/Raflyf/Ferric#privacy-policy"
               }
             ]
           }
@@ -1325,5 +1707,10 @@ export const docSources = [
     "name": "TransparentBar",
     "revision": "7ac092906efd334b781d487d198cf2ccef35928a",
     "url": "https://github.com/Raflyf/TransparentBar/blob/7ac092906efd334b781d487d198cf2ccef35928a/README.md"
+  },
+  {
+    "name": "Ferric",
+    "revision": "main",
+    "url": "https://github.com/Raflyf/Ferric/blob/main/README.md"
   }
 ];

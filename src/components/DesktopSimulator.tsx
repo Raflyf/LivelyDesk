@@ -3,13 +3,13 @@ import { setupVideoVisibility } from '../motion';
 import { pauseSmoothScroll, resumeSmoothScroll } from '../utils/scroll';
 import { Translation } from '../types/content';
 import type { SimulatorTabKey, TelemetryStateKey } from '../types/schema';
-import { Monitor, LayoutGrid, Clock, Settings, Layers, Activity, ExternalLink, Maximize2, X, Volume2, VolumeX } from 'lucide-react';
+import { Monitor, LayoutGrid, Clock, Settings, Layers, Music, Activity, ExternalLink, Maximize2, X, Volume2, VolumeX } from 'lucide-react';
 
 interface SimulatorProps {
   t: Translation;
 }
 
-const TAB_KEYS: SimulatorTabKey[] = ['desktop', 'library', 'clock', 'settings', 'telemetry', 'taskbar'];
+const TAB_KEYS: SimulatorTabKey[] = ['desktop', 'library', 'clock', 'settings', 'taskbar', 'ferric', 'telemetry'];
 const TELEMETRY_KEYS: TelemetryStateKey[] = ['tray', 'openPanel', 'cached', 'paused'];
 
 const IMAGE_MEDIA_MAP: Record<Exclude<SimulatorTabKey, 'desktop' | 'telemetry'>, { base: string; width: number; height: number; repoLink: string }> = {
@@ -36,6 +36,12 @@ const IMAGE_MEDIA_MAP: Record<Exclude<SimulatorTabKey, 'desktop' | 'telemetry'>,
     width: 1200,
     height: 925,
     repoLink: 'https://github.com/Raflyf/TransparentBar',
+  },
+  ferric: {
+    base: 'ferric-home',
+    width: 1280,
+    height: 780,
+    repoLink: 'https://github.com/Raflyf/Ferric',
   },
 };
 
@@ -85,6 +91,7 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
     clock: null,
     settings: null,
     taskbar: null,
+    ferric: null,
     telemetry: null,
   });
 
@@ -197,6 +204,7 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
       case 'clock': return <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />;
       case 'settings': return <Settings className="w-4 h-4 shrink-0" aria-hidden="true" />;
       case 'taskbar': return <Layers className="w-4 h-4 shrink-0" aria-hidden="true" />;
+      case 'ferric': return <Music className="w-4 h-4 shrink-0" aria-hidden="true" />;
       case 'telemetry': return <Activity className="w-4 h-4 shrink-0" aria-hidden="true" />;
     }
   };

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Translation } from '../types/content';
-import { Cpu, Clock, BatteryMedium, Layers, SlidersHorizontal, ShieldCheck } from 'lucide-react';
+import { Cpu, Music, Clock, Layers, SlidersHorizontal, ShieldCheck } from 'lucide-react';
 
 interface FeaturesProps {
   t: Translation;
@@ -10,7 +10,7 @@ export const Features: React.FC<FeaturesProps> = ({ t }) => {
   const { items } = t.features;
 
   const secondaryCards = [
-    { icon: <BatteryMedium className="w-5 h-5 text-accent-text" aria-hidden="true" />, title: items.f3Title, desc: items.f3Desc, spec: 'WallpaperLive' },
+    { icon: <Clock className="w-5 h-5 text-accent-text" aria-hidden="true" />, title: items.f3Title, desc: items.f3Desc, spec: 'WallpaperLive' },
     { icon: <Layers className="w-5 h-5 text-accent-text" aria-hidden="true" />, title: items.f4Title, desc: items.f4Desc, spec: 'TransparentBar' },
     { icon: <SlidersHorizontal className="w-5 h-5 text-accent-text" aria-hidden="true" />, title: items.f5Title, desc: items.f5Desc, spec: items.f5Spec },
     { icon: <ShieldCheck className="w-5 h-5 text-accent-text" aria-hidden="true" />, title: items.f6Title, desc: items.f6Desc, spec: items.f6Spec },
@@ -65,14 +65,19 @@ export const Features: React.FC<FeaturesProps> = ({ t }) => {
             </div>
           </article>
 
-          {/* Featured 2 (5 columns on desktop): Day Clock & Acrylic */}
+          {/* Featured 2 (5 columns on desktop): Ferric Dual-Deck Hi-Fi Audio */}
           <article
             data-reveal
             className="motion-card lg:col-span-5 bg-surface p-7 sm:p-8 rounded-3xl border border-fg/10 hover:border-burnt/40 shadow-xs flex flex-col justify-between gap-6"
           >
             <div>
-              <div className="w-11 h-11 rounded-2xl bg-fg/5 flex items-center justify-center mb-5">
-                <Clock className="w-5 h-5 text-accent-text" aria-hidden="true" />
+              <div className="flex items-center justify-between gap-3 mb-5">
+                <div className="w-11 h-11 rounded-2xl bg-fg/5 flex items-center justify-center">
+                  <Music className="w-5 h-5 text-accent-text" aria-hidden="true" />
+                </div>
+                <span className="px-3 py-1 rounded-full bg-fg/5 border border-fg/10 text-[11px] font-mono text-fg/80 font-semibold">
+                  {t.features.featuredBadge2}
+                </span>
               </div>
               <h3 className="font-display text-xl sm:text-2xl font-bold text-fg mb-3">
                 {items.f2Title}

@@ -4,8 +4,8 @@
 
 <h1 align="center">LivelyDesk</h1>
 <p align="center">
-  <strong>Your desktop, alive and transparent.</strong><br>
-  Official interactive showcase for <a href="https://github.com/Raflyf/WallpaperLive">WallpaperLive</a>, <a href="https://github.com/Raflyf/TransparentBar">TransparentBar</a>, and <a href="https://github.com/Raflyf/Ferric">Ferric</a>.
+  <strong>Native Windows desktop apps: live wallpapers, transparent taskbars, and Hi-Fi Rust audio.</strong><br>
+  Official interactive showcase and documentation for <a href="https://github.com/Raflyf/WallpaperLive">WallpaperLive</a>, <a href="https://github.com/Raflyf/TransparentBar">TransparentBar</a>, and <a href="https://github.com/Raflyf/Ferric">Ferric</a>.
 </p>
 
 <p align="center">
@@ -37,67 +37,82 @@
 
 **LivelyDesk** is the official unified web portal for three native Windows desktop applications created by [@Raflyf](https://github.com/Raflyf):
 
-1. **[WallpaperLive](https://github.com/Raflyf/WallpaperLive):** Native Windows live wallpaper engine. Plays local videos (MP4, WebM, GIF, MKV) with hardware-accelerated D3D11 decoding via native libmpv, an in-app 3x3 thumbnail library, 5-tier cache quality presets (`Native`, `High`, `Optimize`, `Medium`, `Low`), an optional Desktop Day Clock widget, and TransparentBar integration in Settings. Playback auto-pauses for maximized or fullscreen apps; resource-use snapshots are documented below.
+1. **[WallpaperLive](https://github.com/Raflyf/WallpaperLive):** Native Windows live wallpaper engine. Plays local videos, GIFs, and images with hardware-accelerated D3D11 decoding via native `libmpv`, GPU-accelerated 4K SDR caching (`NVENC` / `AMF` / `QSV` + `libx264` CPU fallback), an in-app 3x3 thumbnail library, 5-tier cache quality presets (`Native`, `High`, `Optimize`, `Medium`, `Low`), Smoked Ink Black Acrylic UI, an optional Desktop Day Clock widget, and `Open TransparentBar` integration in Settings. Playback auto-pauses per display for maximized or fullscreen apps.
 2. **[TransparentBar](https://github.com/Raflyf/TransparentBar):** Native Rust taskbar transparency with legacy and XAML taskbar support. Distributed as a per-user WiX `.msi` installer and portable `.zip` with conflict-free versioned bridge DLL upgrades. The tray controls an optional maximized-window connector, its grid pattern and color transitions, startup at sign-in (off by default), optional Saweria/Yapp support links, and GitHub release checks.
-3. **[Ferric](https://github.com/Raflyf/Ferric):** Native Rust desktop Hi-Fi music player with a DirectX 11 UI (`makepad-widgets`), pure-Rust dual-deck gapless/crossfade engine, 10-band parametric Biquad EQ + 24 AutoEq profiles, local lossless library scanning alongside YouTube Music and optional Spotify sync, synchronized and Fullscreen Lyrics, Windows 11 Native Acrylic with adaptive cover accent, full Windows SMTC integration, and per-user MSI/portable releases. Dedicated product pages live at `/ferric` and `/ferric/id`.
+3. **[Ferric](https://github.com/Raflyf/Ferric):** Native Rust desktop Hi-Fi music player with a DirectX 11 UI (`makepad-widgets`), pure-Rust dual-deck gapless/crossfade engine, 10-band parametric Biquad EQ + 24 AutoEq profiles, local lossless library scanning alongside YouTube Music and optional Spotify (Free & Premium) or OpenSubsonic/Navidrome sync, 4-stage synchronized and Fullscreen Lyrics, Windows 11 Native Acrylic with adaptive cover accent, full Windows SMTC integration, DPAPI-encrypted local credentials, and per-user MSI/portable releases.
 
-The website presents a desktop demo video, native-app screenshots, and resource-use captures before download.
+The website presents a live 1080p desktop demo video, native-app screenshots across all three apps, an interactive 4K GPU cache before/after scrubber, and observed resource-use measurements before download.
 
 ---
 
 ## Real-World Task Manager Data
 
-Latest WallpaperLive captures were supplied on 9 November 2026. Values below reproduce the author's [resource-use documentation](https://github.com/Raflyf/WallpaperLive/blob/2307daf3033084f3d4a4f3aa2d2abe85610d802a/README.md#resource-use) and [screenshot source record](https://github.com/Raflyf/WallpaperLive/blob/2307daf3033084f3d4a4f3aa2d2abe85610d802a/assets/screenshots/SOURCES.md). They show separate moments on one Windows setup, not a controlled benchmark.
+Values below reproduce the upstream resource-use measurements recorded on the author's Windows 11 machine. They show observed snapshots on one Windows setup, not controlled benchmarks or fixed ceilings. Full asset provenance lives in [docs/assets-sources/images-SOURCES.md](<docs/assets-sources/images-SOURCES.md>).
 
-### WallpaperLive
+### WallpaperLive (21 November 2026)
 
 | State captured in Task Manager | Memory shown | CPU shown | Scope |
 | :--- | ---: | ---: | :--- |
-| 4K cache preparation (v0.1.6) | 437.5 MB | 42.4% | App plus background cache worker during temporary conversion |
-| Cache ready, 3x3 panel open (v0.1.6) | 41.4 MB – 47.4 MB | 1.3% – 2.5% | Two captures: 41.4 MB / 2.5% CPU and 47.4 MB / 1.3% CPU |
-| Desktop live playback (v0.1.6) | 37.8 MB | 1.5% | Active wallpaper with Task Manager visible; disk 0 MB/s, network 0 Mbps |
-| Fullscreen/maximized auto-pause (v0.1.5 capture) | 4.5 MB | 0% | Earlier paused snapshot reused in the latest documentation |
+| 4K GPU cache preparation (`v0.2.5`, 14:44:35) | 449.8 MB | 12.8% | App plus background hardware cache worker during ~16 s 4K encode (`0.8 MB/s` disk) |
+| Original 1080p playback, panel open (`v0.2.4`, 14:14) | 46.0 MB | 1.8% | Library 3x3 panel visible (`0 MB/s` disk, `0 Mbps` network) |
+| Screen-sized cache ready, panel open (`v0.2.5`, 14:44:51) | 35.4 MB | 1.8% | Cached playback ~16 s after conversion with Library visible (`0 MB/s` disk) |
+| Desktop live playback + Day Clock in tray (`v0.2.4`, 14:13) | 24.3 MB | 1.5% | Panel closed to tray (`0.2 MB/s` disk, `0 Mbps` network) |
+| Paused / auto-paused (`v0.2.5`, 14:45) | 2.1 MB | 0% | Playback paused while occluded (`0 MB/s` disk, `0 Mbps` network) |
 
-The earlier v0.1.5 tray-playback capture from 8 November 2026 shows **20.3 MB / 0.5% CPU**. It is not a new v0.1.6 measurement. The [retained source figure](https://github.com/Raflyf/WallpaperLive/blob/main/assets/screenshots/resource-use-v0.1.5.png) shows the original v0.1.5 tray and auto-pause captures unchanged.
+Continuous live playback video (`14:50-14:52`, `v0.2.5`) showed roughly `26-39 MB` RAM and `1.3-2.3%` CPU. See the upstream [WallpaperLive resource-use section](https://github.com/Raflyf/WallpaperLive#resource-use) and [screenshot source record](https://github.com/Raflyf/WallpaperLive/blob/main/assets/screenshots/SOURCES.md).
 
-Cache preparation is temporary; its app-and-worker row is not steady playback usage. Task Manager rounds CPU values, so displayed 0% does not prove zero work. Its Memory column does not establish total private allocation, all process-tree memory, or dedicated VRAM. Media, codec, display resolution, driver, and cache state affect usage. These captures do not measure GPU utilization or guarantee a RAM ceiling or GPU/VRAM savings.
-
-### TransparentBar
-
-The website displays these values in the table only; the source crop is retained for attribution.
+### TransparentBar (`v0.2.4` Host)
 
 | Host process memory | CPU | Disk | Network |
 | ---: | ---: | ---: | ---: |
 | 3.9 MB | 0% | 0 MB/s | 0 Mbps |
 
-Values follow the [updated TransparentBar README](https://github.com/Raflyf/TransparentBar/blob/e6c17bf9f730921666fb74a82517669e2fdcd056/README.md#resource-use) and its [v0.2.4 Task Manager crop](<public/images/transparentbar-resource-use-v0.2.4.png>). The row covers the host process only, **excluding the bridge loaded inside Explorer**. CPU is rounded; these are capture-time values, not a benchmark or upper limit. The two projects were captured separately.
+Values follow the upstream [TransparentBar resource-use section](https://github.com/Raflyf/TransparentBar#resource-use). The row covers the host process only, **excluding the bridge loaded inside Explorer**. CPU is rounded; these are capture-time values, not a benchmark or upper limit.
 
-TransparentBar requires Windows 10 or 11 on x64; ARM64 is not supported. Its connector supports primary and secondary bottom-docked taskbars with auto-hide off. Fullscreen windows hide the connector; display sleep and session lock pause sampling. Keep the portable executable and its versioned bridge DLL together. Select **Exit** to restore the saved taskbar appearance.
+### Ferric (`v0.1.1`, 27 November 2026)
+
+| State | Private Working Set | CPU | GPU | Capture notes |
+| :--- | ---: | ---: | ---: | :--- |
+| UI open, idle (10 s after launch) | 6.0 MB | 0.00% | 0.0% | `8.3 MB` Working Set, `168.3 MB` Commit, iGPU only (`0` dGPU DLLs loaded) |
+| Active streaming playback, UI open | 35.5 – 49.5 MB | 0.59 – 0.82% | 2.0 – 2.7% | Across 5 track switches + reopen, cover art & synced lyrics active |
+| Fullscreen Lyrics active (6 s) | 47.1 MB | 0.90% | 39.6% | Live ambient aurora shader on Intel iGPU (`67.0 MB` shared GPU memory) |
+| Minimized to system tray, playing | 6.5 – 17.1 MB | 0.14% | 0.0% | Across 4 real track switches in tray (`53.5 MB` flat shared GPU memory) |
+
+Values follow the upstream [Ferric resource-use section](https://github.com/Raflyf/Ferric#resource-use). Memory, CPU, and GPU depend on library size, display scaling, graphics driver, streaming codec, and whether Fullscreen Lyrics or video clips are active.
 
 ---
 
 ## Product Showcase
 
-The first tab keeps the existing desktop demo video. Other tabs show the v0.1.6 native library, TransparentBar detail, and the retained v0.1.5 Task Manager tray/auto-pause figure. The [updated figure](<public/images/resource-use-orange.png>) uses the author’s Burnt Orange metric annotations; Task Manager photo bands and measurements are unchanged. It is bundled locally and displayed at its native aspect ratio. [Photo provenance](<public/images/SOURCES.md>). Capture versions remain historical, not the current download version.
+The homepage workbench exposes seven interactive tabs covering all three native apps:
+
+1. **Live Video:** Continuous 1080p WallpaperLive `v0.2.5` playback with Day Clock and Task Manager (`WebM` + faststart `MP4`).
+2. **Library & Acrylic:** Smoked Ink Black Acrylic 3x3 Library UI.
+3. **Day Clock:** Desktop Day Clock studio with Anurati typography and HSV/hex controls.
+4. **Settings & Cache:** Playback safeguards, 2 GiB SDR cache controls, Acrylic blur toggle, and `Open TransparentBar`.
+5. **TransparentBar:** Clear Windows 11 taskbar preview with enlarged detail.
+6. **Ferric:** DirectX 11 native Rust workspace (`ferric-home-1280-v2.webp`) showing Library sidebar, Quick Picks, Recommended Stations, Queue/Lyrics, and bottom playback bar.
+7. **Task Manager:** Switcher across four unmodified Windows 11 Task Manager states (`Tray + Day Clock`, `Panel Open`, `Cached Post-4K`, `Paused`).
+
+The Performance section pairs an interactive before/after 4K GPU cache comparison scrubber (`449.8 MB` vs `35.4 MB`) with a unified resource-use table spanning WallpaperLive, TransparentBar, and Ferric. See [image provenance](<docs/assets-sources/images-SOURCES.md>).
 
 ---
 
 ## Features
 
-- **Interaction motion:** Repeat-on-entry scroll reveals for all content groups, including headings, cards, bars, controls, and footer, desktop hover lifts, button press feedback, animated showcase captions, and smooth FAQ expansion. Reveal uses CSS and two IntersectionObserver boundaries: enter 32px inside the viewport, reset only 160px outside. This prevents moving elements from repeatedly restarting at the edge. Elements fade from zero opacity and move 44px (56px for the headline), without nested reveal transforms; under `prefers-reduced-motion: reduce`, reveal falls back to opacity-only without vertical translation or hover lift. CSS animations pause while the page is hidden. Only the outer reveal group animates, preventing nested transform conflicts. The demo video pauses when offscreen, hidden by another tab, or the window loses focus; visibility resumes playback from the current position. Manual pause remains respected while scrolling.
-- **Smooth scrolling:** Lenis smooths wheel input and section navigation with one shared scroll engine regardless of device reduced-motion preference by product choice. Touch scrolling stays native. Its frame loop runs only during input/inertia, stops when idle, and is canceled while the page is hidden. Keyboard scrolling can interrupt inertia. No canvas, blur, or scroll-linked React state.
+- **Interaction motion:** Repeat-on-entry scroll reveals for all content groups, desktop hover lifts, button press feedback, animated showcase captions, and smooth FAQ expansion. Under `prefers-reduced-motion: reduce`, reveal falls back to opacity-only without vertical translation or hover lift. The demo video pauses automatically when offscreen, hidden by another tab, or unfocused.
+- **Smooth scrolling:** Lenis smooths wheel input and section navigation while keeping touch scrolling native. Its frame loop runs only during input/inertia and suspends when idle or hidden.
 - **Light and dark themes:** Navbar switch keeps Cream `#F3EEE3`, Ink Black `#111111`, and Burnt Orange `#D9541E`. Dark is the default; an explicitly saved light theme is preserved when browser storage is available.
-- **Official product icons:** Current WallpaperLive and TransparentBar logos are bundled unchanged, including their original colors. [Icon sources](<public/icons/SOURCES.md>).
-- **Resource usage:** Task Manager captures cover cache preparation, desktop playback, and auto-pause.
-- **Bilingual Support (ID / EN):** Indonesian and English have separate URLs. The language switch follows the selected page language.
-- **Shared release metadata:** Hero versions and download cards use the same GitHub `/releases/latest` response on page load. Drafts and prereleases are excluded from the current version. Installer links and decimal MB sizes follow that release; cumulative counts include `.exe`, `.msi`, and `.zip` assets across paginated public releases. API errors show unavailable status and link to GitHub’s latest release, never an invented or hardcoded fallback version. No continuous polling.
-- **Support options:** Separate [Yapp](https://yapp.ink/raflyf) and [Saweria](https://saweria.co/BuyMatcha) cards with cream and ink surfaces inside a shared frame, side by side on wider screens and stacked on phones. The navbar and hero Support buttons scroll to these cards rather than opening a payment platform. Each card opens its own platform, where the contribution amount is chosen.
+- **Official product icons:** Official WallpaperLive, TransparentBar, and Ferric icons are bundled unchanged in WebP (`128`/`256`) and PNG, keeping their original colors and proportions. See [icon sources](<docs/assets-sources/icons-SOURCES.md>).
+- **Bilingual Support (ID / EN):** Indonesian and English have separate static URLs for Home, all three product pages, and the User Guide.
+- **Shared release metadata:** Hero versions and all three Download Hub cards use the `/api/releases` proxy (with direct `api.github.com` fallback) on page load, excluding drafts and prereleases and linking directly to `.msi`, `.zip`, and `SHA256SUMS.txt` assets.
+- **Support options:** Separate [Yapp](https://yapp.ink/raflyf) and [Saweria](https://saweria.co/BuyMatcha) cards inside a shared frame supporting all three apps equally.
 
 ---
 
 ## Design Identity
 
-The [LivelyDesk mark](<public/favicon.svg>) uses layered desktop panels, copper-colored edges, a wallpaper wave, and a translucent taskbar. Browser icons, header, and footer share the design. WallpaperLive and TransparentBar retain their own product icons.
+The [LivelyDesk mark](<public/favicon.svg>) uses layered desktop panels, copper-colored edges, a wallpaper wave, and a translucent taskbar. Browser icons, header, and footer share the design. WallpaperLive, TransparentBar, and Ferric retain their own official product icons.
 
 | Role | Color | Hex Code | Purpose |
 | :--- | :--- | :--- | :--- |
@@ -114,29 +129,29 @@ The [LivelyDesk mark](<public/favicon.svg>) uses layered desktop panels, copper-
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
 - **Icons:** [Lucide React](https://lucide.dev/)
 - **Typography:** Bricolage Grotesque, Plus Jakarta Sans, JetBrains Mono
-- **Deployment:** [Vercel](https://vercel.com/) (Zero-config static deployment via `vercel.json`)
+- **Deployment:** [Vercel](https://vercel.com/) (Zero-config static deployment + `/api/releases` serverless proxy via `vercel.json`)
 
 ---
 
 ## Documentation
 
-The [English guide](https://livelydesk.vercel.app/doc) and [Indonesian guide](https://livelydesk.vercel.app/doc/id) cover installation, local media, playback, taskbar controls, updates, data handling, and troubleshooting. The Docs link in the navbar and footer follows the selected language.
+The [English guide](https://livelydesk.vercel.app/doc) and [Indonesian guide](https://livelydesk.vercel.app/doc/id) cover installation, local media, playback, taskbar controls, Ferric dual-deck audio/EQ/lyrics/themes, updates, data handling, and troubleshooting across all three applications.
 
-[Guide content](<src/docs/content.ts>) records the upstream README revisions in `docSources`. Update both languages together when those instructions change. Vite renders the content into HTML at build time using [the documentation renderer](<src/docs/render.ts>); it does not fetch remote documentation during a build. Both guides remain readable without JavaScript. The shared static-page script handles saved theme, language preference, and the mobile table of contents. Product pages and Docs use the homepage's reveal and Lenis smooth-scroll modules, including repeated reveals, hover/press feedback, idle/hidden-page suspension, and native touch scrolling. In-page links retain their hash and keyboard focus, the sidebar scrolls independently, and print output stays visible. Back/forward cache restores motion without duplicate listeners. Video and release-fetch code stays on the homepage.
+[Guide content](<src/docs/content.ts>) records the upstream README references in `docSources` (`WallpaperLive`, `TransparentBar`, and `Ferric`). Update both languages together when upstream instructions change. Vite renders static HTML at build time using [the documentation renderer](<src/docs/render.ts>) and [the product page renderer](<src/products/render.ts>); content stays readable without JavaScript.
 
-The guide routes `/doc` and `/doc/id` use explicit rewrites in [vercel.json](<vercel.json>), alongside the home and product language routes. Unknown paths retain normal 404 behavior; the Google verification file is unchanged. Local Vite serves directory pages with a trailing slash, including `/doc/` and `/doc/id/`.
+---
 
 ## Search visibility
 
 - Home: [English](https://livelydesk.vercel.app/) and [Indonesia](https://livelydesk.vercel.app/id).
-- WallpaperLive: [English](https://livelydesk.vercel.app/wallpaperlive) and [Indonesia](https://livelydesk.vercel.app/wallpaperlive/id), covering live wallpaper apps for Windows 10/11 and local video/GIF playback.
-- TransparentBar: [English](https://livelydesk.vercel.app/transparentbar) and [Indonesia](https://livelydesk.vercel.app/transparentbar/id), covering transparent taskbar setup and compatibility.
+- WallpaperLive: [English](https://livelydesk.vercel.app/wallpaperlive) and [Indonesia](https://livelydesk.vercel.app/wallpaperlive/id).
+- TransparentBar: [English](https://livelydesk.vercel.app/transparentbar) and [Indonesia](https://livelydesk.vercel.app/transparentbar/id).
+- Ferric: [English](https://livelydesk.vercel.app/ferric) and [Indonesia](https://livelydesk.vercel.app/ferric/id).
+- Documentation: [English](https://livelydesk.vercel.app/doc) and [Indonesia](https://livelydesk.vercel.app/doc/id).
 
-Vite renders the homepage from the same React components it hydrates in the browser. The route selects the language; saved theme and live release data load after hydration. Returning to `/` with a saved Indonesian preference opens `/id`; choosing EN explicitly clears that preference before navigation. Fresh visitors receive the same English HTML regardless of user agent. Product and guide pages keep static HTML and enhance it with the shared theme and motion script. Content remains visible when JavaScript is unavailable. Crawlers and visitors receive the same content; no user-agent routing, invented reviews, or hidden keyword lists. Canonicals, reciprocal language alternatives, product schema, internal links, and [sitemap.xml](<public/sitemap.xml>) use the published URLs.
+Canonicals, reciprocal `hreflang` alternatives, Open Graph banners (`og-livelydesk-v2.jpg`, `og-wallpaperlive-v1.jpg`, `og-transparentbar-v1.jpg`, `og-ferric-v4.jpg`), JSON-LD schema, internal links, and [sitemap.xml](<public/sitemap.xml>) cover every published URL.
 
-Query wording was checked against public Google autocomplete on 10 November 2026: [live wallpaper Windows](https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q=live%20wallpaper%20windows), [transparent taskbar](https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q=transparent%20taskbar), [wallpaper bergerak](https://suggestqueries.google.com/complete/search?client=firefox&hl=id&gl=id&q=wallpaper%20bergerak), and [taskbar transparan](https://suggestqueries.google.com/complete/search?client=firefox&hl=id&gl=id&q=taskbar%20transparan). These suggestions establish phrasing, not search volume, difficulty, or current rankings. The app pages do not promise downloadable wallpaper collections or a taskbar solution without running an app.
-
-After publishing, review Search Console indexing and queries for the new URLs. Compare impressions, clicks, and position over time; neither a sitemap nor these changes guarantees indexing or a top result. See [Google's SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=en).
+---
 
 ## Quick Start
 
@@ -157,6 +172,7 @@ npm run dev
 ```
 
 ### Build for Production
+
 ```bash
 bun run build
 # or
@@ -169,16 +185,14 @@ npm run build
 
 1. Connect `Raflyf/LivelyDesk` to the existing Vercel project `desktop-suite-web` with Production Branch `main`.
 2. Use the **Vite** preset and output directory `dist`.
-3. Enable GitHub deployment records in Project Settings > Git (`gitProviderOptions.createDeployments: "enabled"`). Vercel records deployment state and the production URL in GitHub.
+3. Enable GitHub deployment records in Project Settings > Git (`gitProviderOptions.createDeployments: "enabled"`).
 4. Push to `main` and verify the resulting deployment SHA and [production website](https://livelydesk.vercel.app/).
-
-The native Git integration handles deployment; no parallel Actions deployment or CLI upload is needed. Creating a GitHub environment alone does not deploy the website.
 
 ---
 
 ## Support
 
-WallpaperLive and TransparentBar are free, open-source Windows apps.
+WallpaperLive, TransparentBar, and Ferric are free, open-source Windows apps.
 
 If you find these projects helpful, consider supporting their ongoing development:
 
@@ -199,32 +213,36 @@ If you find these projects helpful, consider supporting their ongoing developmen
 
 ## Code signing policy
 
-Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+Published releases across **WallpaperLive**, **TransparentBar**, and **Ferric** are currently **unsigned** (no active Authenticode code-signing certificate; SignPath CI integration for TransparentBar remains pending until enabled in upstream CI). All official installers, portable archives, and `SHA256SUMS.txt` manifests are built automatically from public repository source on GitHub Actions:
 
-Releases published prior to SignPath CI integration (including WallpaperLive `v0.2.1` and `v0.2.2`, and TransparentBar `v0.2.4` and `v0.2.5`) remain unsigned until release signing is enabled in their upstream GitHub Actions workflows ([WallpaperLive Windows checks](https://github.com/Raflyf/WallpaperLive/blob/main/.github/workflows/ci.yml) and [TransparentBar Build Windows EXE](https://github.com/Raflyf/TransparentBar/blob/main/.github/workflows/build.yml)). Signed releases are built automatically from public repository source on GitHub Actions.
+- [WallpaperLive Windows checks](https://github.com/Raflyf/WallpaperLive/blob/main/.github/workflows/ci.yml)
+- [TransparentBar Build Windows EXE](https://github.com/Raflyf/TransparentBar/blob/main/.github/workflows/build.yml)
+- [Ferric Release Workflow](https://github.com/Raflyf/Ferric/blob/main/.github/workflows/release.yml)
 
-- **Authors / Committers:** [Rafly Firmansyah (`@Raflyf`)](https://github.com/Raflyf)
-- **Reviewers:** [Rafly Firmansyah (`@Raflyf`)](https://github.com/Raflyf) (all pull requests require maintainer review before merge)
-- **Approvers:** [Rafly Firmansyah (`@Raflyf`)](https://github.com/Raflyf) (reviews release tags and approves signing requests)
-- **Application policies:** [WallpaperLive Code signing policy](https://github.com/Raflyf/WallpaperLive#code-signing-policy) · [TransparentBar Code signing policy](https://github.com/Raflyf/TransparentBar#code-signing-policy) · [LivelyDesk Download Hub](https://livelydesk.vercel.app/#code-signing-policy)
+- **Maintainer / Approver:** [Rafly Firmansyah (`@Raflyf`)](https://github.com/Raflyf)
+- **Verification:** Always download from official GitHub Releases, verify local digests against `SHA256SUMS.txt`, keep Windows Defender protections enabled, and do not run Setup as Administrator.
+- **Application policies:** [WallpaperLive Code signing policy](https://github.com/Raflyf/WallpaperLive#code-signing-policy) · [TransparentBar Code signing policy](https://github.com/Raflyf/TransparentBar#code-signing-policy) · [Ferric Code signing policy](https://github.com/Raflyf/Ferric#code-signing-policy) · [LivelyDesk Download Hub](https://livelydesk.vercel.app/#code-signing-policy)
 - **Privacy policy:** See [Privacy policy](#privacy-policy).
 
 ## Privacy policy
 
-WallpaperLive, TransparentBar, and the LivelyDesk website do not collect, store, or transmit personal information, telemetry, analytics, local media file paths, screen captures, or user preferences to developer servers or third parties.
+WallpaperLive, TransparentBar, Ferric, and the LivelyDesk website do not collect, store, or transmit personal analytics, crash telemetry, or local library paths to developer servers.
 
-- **WallpaperLive:** Settings, library entries, thumbnails, and cached SDR media copies are stored locally under `%LOCALAPPDATA%\WallpaperLive`. When automatic update checks are enabled on launch (configurable via the update prompt or **Settings**) and when triggered manually from **Settings** or the tray menu, WallpaperLive sends a single read-only HTTPS `GET` request to `https://api.github.com/repos/Raflyf/WallpaperLive/releases/latest` with `User-Agent: WallpaperLive/<version>` and cookies, redirects, and authentication disabled. No media paths, settings, or personal identifiers are sent. Choosing **What's new** opens the GitHub release page; clicking **Update** downloads the official installer and `SHA256SUMS.txt` only from verified GitHub release hosts (`github.com` / `githubusercontent.com`) and verifies the SHA-256 digest before launching Setup. When applying a video without a verified `libmpv-2.dll` present (or supplied locally as `mpv-dev.7z` / installed via `scripts\Get-Decoder.ps1`), WallpaperLive requests explicit user consent before downloading the pinned archive from GitHub (`shinchiro/mpv-winbuild-cmake`) and checks SHA-256 before extraction. Selecting links under *Where to find wallpapers*, *Settings*, or update notifications opens third-party sites in your default browser under their own privacy policies. See [WallpaperLive Privacy policy](https://github.com/Raflyf/WallpaperLive#privacy-policy).
-- **TransparentBar:** Tray preferences (`TaskbarConnector`, `TaskbarPattern`, `ReduceMotion`) are stored locally under `HKCU\Software\TransparentBar`, optional startup at sign-in writes only to `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, and startup diagnostics are saved locally to `%LOCALAPPDATA%\TransparentBar\startup.log`. Screen edge samples for the maximized-window connector are processed solely in memory and are never saved to disk or transmitted over the network. On startup and when triggered manually from *Check for updates*, TransparentBar sends read-only HTTPS requests (`HEAD https://github.com/Raflyf/TransparentBar/releases/latest` with redirects disabled, falling back to `GET https://api.github.com/repos/Raflyf/TransparentBar/releases/latest`) with `User-Agent: TransparentBar` to compare release tags. No personal identifiers, local paths, or screen data are sent, and release pages open in your browser only when you choose to open them. Selecting *Buy me a coffee*, *Support via Saweria*, or repository links opens external websites in your default browser under their own privacy policies. See [TransparentBar Privacy policy](https://github.com/Raflyf/TransparentBar#privacy-policy).
+- **WallpaperLive:** Settings, library entries, thumbnails, and cached SDR media copies stay locally under `%LOCALAPPDATA%\WallpaperLive`. Update checks send a single read-only HTTPS `GET` to `https://api.github.com/repos/Raflyf/WallpaperLive/releases/latest` (`User-Agent: WallpaperLive/<version>`, no cookies or auth). Confirmed updates and the pinned `libmpv` decoder download only from GitHub hosts with SHA-256 verification. See [WallpaperLive Privacy policy](https://github.com/Raflyf/WallpaperLive#privacy-policy).
+- **TransparentBar:** Preferences stay locally under `HKCU\Software\TransparentBar`, optional sign-in startup under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, and diagnostics under `%LOCALAPPDATA%\TransparentBar\startup.log`. Connector screen samples remain strictly in memory. Update checks send read-only HTTPS requests to `github.com` / `api.github.com`. See [TransparentBar Privacy policy](https://github.com/Raflyf/TransparentBar#privacy-policy).
+- **Ferric:** Your SQLite library, settings, cached artwork, and stream cache stay locally under `%LOCALAPPDATA%\LivelyDesk\Ferric`, with saved account tokens, cookies, and server passwords encrypted at rest via Windows DPAPI (`CryptProtectData`). Startup update checks (`api.github.com/repos/Raflyf/Ferric/releases/latest`) can be toggled off in **Settings > About**; updates download only after clicking **Update Now** and verify against `SHA256SUMS.txt`. Home discovery queries `music.youtube.com` and cover CDNs (plus Spotify Pathfinder when signed in to Spotify). On-demand playback resolves via `www.youtube.com` / `*.googlevideo.com`, lyrics fall back to `lrclib.net` / `api.lyrics.ovh` when no local lyrics exist, while Google/Spotify/OpenSubsonic login, local Discord IPC (`\\.\pipe\discord-ipc-0..9`), and Connect LAN UDP `43821` run strictly on user action. See [Ferric Privacy policy](https://github.com/Raflyf/Ferric#privacy-policy).
 - **LivelyDesk website:** Static web portal deployed on Vercel without user accounts, analytics scripts, or tracking cookies. Browser `localStorage` stores only theme, language, and short-lived public release metadata cache, while `/api/releases` fetches public GitHub release metadata from `api.github.com`.
 
 ---
 
 ## License
 
-LivelyDesk’s original website code and documentation are licensed under [MIT](<LICENSE>). Copyright (c) 2026 Raflyf.
+LivelyDesk's original website code and documentation are licensed under [MIT](<LICENSE>). Copyright (c) 2026 Raflyf.
 
 The showcased applications remain separately licensed:
+
 - [WallpaperLive](https://github.com/Raflyf/WallpaperLive): [GPL-3.0-or-later](https://github.com/Raflyf/WallpaperLive/blob/main/LICENSE).
 - [TransparentBar](https://github.com/Raflyf/TransparentBar): [MIT](https://github.com/Raflyf/TransparentBar/blob/main/LICENSE.md).
+- [Ferric](https://github.com/Raflyf/Ferric): [MIT](https://github.com/Raflyf/Ferric/blob/main/LICENSE).
 
-Third-party dependencies retain their own licenses. Product logos, screenshots, demo videos, and wallpaper artwork are not automatically covered by LivelyDesk’s MIT license; their original rights and permissions remain in force. See [icon sources](<public/icons/SOURCES.md>) and [figure sources](<public/images/SOURCES.md>).
+Third-party dependencies retain their own licenses. Product logos, screenshots, demo videos, and media artwork are not automatically covered by LivelyDesk's MIT license; their original rights and permissions remain in force. See [icon sources](<docs/assets-sources/icons-SOURCES.md>) and [figure sources](<docs/assets-sources/images-SOURCES.md>).
