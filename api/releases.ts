@@ -23,11 +23,6 @@ interface CacheEntry {
 }
 
 const ALLOWED_REPOS = new Set<ProductRepo>(['WallpaperLive', 'TransparentBar', 'Ferric']);
-const ALLOWED_ASSET_HOSTS = new Set<string>([
-  'github.com',
-  'objects.githubusercontent.com',
-  'release-assets.githubusercontent.com',
-]);
 const TAG_NAME_RE = /^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 const ASSET_EXT_RE = /\.(?:msi|exe|txt|zip)$/i;
 const MAX_RELEASE_PAGES = 10;
@@ -35,7 +30,6 @@ const TOTAL_BUDGET_MS = 8000;
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
 const MEMORY_TTL_MS = 60_000;
 const FALLBACK_MEMORY_TTL_MS = 15_000;
-const MAX_ASSET_REDIRECTS = 3;
 
 const responseCache = new Map<ProductRepo, CacheEntry>();
 const inflight = new Map<ProductRepo, Promise<FetchResult>>();
@@ -257,36 +251,66 @@ async function sumDownloads(repo: ProductRepo, signal: AbortSignal): Promise<num
   return total;
 }
 
-async function resolveAssetSizeMb(initialUrl: string, signal: AbortSignal): Promise<string | null> {
-  try {
-    let currentUrl = initialUrl;
-    for (let hop = 0; hop <= MAX_ASSET_REDIRECTS; hop++) {
-      const parsed = new URL(currentUrl);
-      if (parsed.protocol !== 'https:' || parsed.port !== '' || !ALLOWED_ASSET_HOSTS.has(parsed.host)) {
-        return null;
-      }
-      const res = await fetch(parsed.href, {
-        method: 'HEAD',
-        redirect: 'manual',
-        signal,
-        headers: { 'User-Agent': 'LivelyDesk-Release-Proxy' },
-      });
-      if (res.status >= 300 && res.status < 400) {
-        const nextLocation = res.headers.get('location');
-        await res.body?.cancel();
-        if (!nextLocation) return null;
-        currentUrl = new URL(nextLocation, parsed).href;
-        continue;
-      }
-      await res.body?.cancel();
-      if (!res.ok) return null;
-      const len = Number(res.headers.get('content-length'));
-      return Number.isSafeInteger(len) && len > 0 ? formatSizeMb(len) : null;
-    }
-    return null;
-  } catch {
-    return null;
+function parseHtmlAssetSizeMb(itemHtml: string): string | null {
+  const sizeMatch = />\s*(\d+(?:\.\d+)?)\s*(Bytes|KB|MB|GB)\s*</i.exec(itemHtml);
+  if (!sizeMatch) return null;
+  const numeric = Number(sizeMatch[1]);
+  if (!Number.isFinite(numeric) || numeric <= 0) return null;
+  const unit = sizeMatch[2].toUpperCase();
+  let mb: number;
+  if (unit === 'GB') mb = numeric * 1024;
+  else if (unit === 'MB') mb = numeric;
+  else if (unit === 'KB') mb = numeric / 1024;
+  else mb = numeric / (1024 * 1024);
+  return Math.max(0.1, mb).toFixed(1) + ' MB';
+}
+
+function parseExpandedAssetsHtml(
+  repo: ProductRepo,
+  version: string,
+  html: string,
+): {
+  downloadUrl: string | null;
+  sizeMb: string | null;
+  portableUrl: string | null;
+  portableSizeMb: string | null;
+} {
+  const prefix = `/Raflyf/${repo}/releases/download/${encodeURIComponent(version)}/`;
+  const entries: { href: string; sizeMb: string | null }[] = [];
+  const itemRegex = /<li\b[\s\S]*?<\/li>/gi;
+
+  for (let match = itemRegex.exec(html); match; match = itemRegex.exec(html)) {
+    const itemHtml = match[0];
+    const hrefMatch = /href="([^"]+)"/.exec(itemHtml);
+    if (!hrefMatch || !hrefMatch[1].startsWith(prefix)) continue;
+    entries.push({
+      href: 'https://github.com' + hrefMatch[1],
+      sizeMb: parseHtmlAssetSizeMb(itemHtml),
+    });
   }
+
+  // Fallback href scan if GitHub changes list container tags (never fetches download URLs).
+  if (entries.length === 0) {
+    const hrefRegex = /href="([^"]+)"/g;
+    for (let match = hrefRegex.exec(html); match; match = hrefRegex.exec(html)) {
+      if (match[1].startsWith(prefix)) {
+        entries.push({ href: 'https://github.com' + match[1], sizeMb: null });
+      }
+    }
+  }
+
+  const installer = entries.find(entry => /(?:setup|installer).*\.(?:msi|exe)$/i.test(entry.href));
+  const portable = entries.find(entry => /\.zip$/i.test(entry.href));
+
+  const downloadUrl = installer ? safeDownloadUrl(repo, installer.href) : null;
+  const portableUrl = portable ? safeDownloadUrl(repo, portable.href) : null;
+
+  return {
+    downloadUrl,
+    sizeMb: downloadUrl ? installer?.sizeMb ?? null : null,
+    portableUrl,
+    portableSizeMb: portableUrl ? portable?.sizeMb ?? null : null,
+  };
 }
 
 async function fetchWebFallback(repo: ProductRepo, signal: AbortSignal): Promise<ReleasePayload> {
@@ -329,23 +353,7 @@ async function fetchWebFallback(repo: ProductRepo, signal: AbortSignal): Promise
     throw new Error('Expanded assets HTTP ' + assetsRes.status);
   }
   const html = await readBoundedText(assetsRes, MAX_RESPONSE_BYTES);
-
-  const prefix = `/Raflyf/${repo}/releases/download/${encodeURIComponent(version)}/`;
-  const hrefs: string[] = [];
-  const hrefRegex = /href="([^"]+)"/g;
-  for (let match = hrefRegex.exec(html); match; match = hrefRegex.exec(html)) {
-    if (match[1].startsWith(prefix)) hrefs.push('https://github.com' + match[1]);
-  }
-
-  const installerCandidate = hrefs.find(href => /(?:setup|installer).*\.(?:msi|exe)$/i.test(href));
-  const portableCandidate = hrefs.find(href => /\.zip$/i.test(href));
-  const downloadUrl = installerCandidate ? safeDownloadUrl(repo, installerCandidate) : null;
-  const portableUrl = portableCandidate ? safeDownloadUrl(repo, portableCandidate) : null;
-
-  const [sizeMb, portableSizeMb] = await Promise.all([
-    downloadUrl ? resolveAssetSizeMb(downloadUrl, signal) : Promise.resolve(null),
-    portableUrl ? resolveAssetSizeMb(portableUrl, signal) : Promise.resolve(null),
-  ]);
+  const { downloadUrl, sizeMb, portableUrl, portableSizeMb } = parseExpandedAssetsHtml(repo, version, html);
 
   return {
     status: 'ready',
