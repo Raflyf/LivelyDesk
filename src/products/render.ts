@@ -103,6 +103,95 @@ function getFerricGallery(id: boolean): GalleryShot[] {
   ];
 }
 
+function getFerricAndroidGallery(id: boolean): GalleryShot[] {
+  if (id) {
+    return [
+      {
+        id: 'overview',
+        label: 'Ringkasan 3 Layar',
+        base: 'ferric-android-overview',
+        version: 'v1',
+        width: 1280,
+        height: 720,
+        caption: 'Tampilan 3 layar Ferric Android v0.1.0 di ponsel: Home discovery, Full Player OGG 48.0 kHz, dan You Hub dengan sinkronisasi Spotify serta Ferric Connect.',
+        alt: 'Tampilan komposit tiga layar Ferric Android v0.1.0 menampilkan Home, Full Player, dan tab You',
+      },
+      {
+        id: 'home',
+        label: 'Home & Discovery',
+        base: 'ferric-android-home',
+        version: 'v1',
+        width: 1280,
+        height: 720,
+        caption: 'Layar Home Ferric Android v0.1.0 dengan kartu glass adaptif, chip suasana, Quick picks, Your go-tos, dan navigation dock melayang Liquid Glass.',
+        alt: 'Layar Home Ferric Android v0.1.0 dengan kartu Quick picks dan navigation dock Liquid Glass',
+      },
+      {
+        id: 'player',
+        label: 'Full Player (Oboe)',
+        base: 'ferric-android-player',
+        version: 'v1',
+        width: 1280,
+        height: 720,
+        caption: 'Layar Full Player dengan switch Audio/Video, pill output perangkat (Phone Speaker), badge OGG 48.0 kHz, kontrol kecepatan 1x, lirik, EQ, dan Ferric Connect.',
+        alt: 'Layar Full Player Ferric Android v0.1.0 menampilkan sampul album, kontrol pemutaran, dan badge OGG 48.0 kHz',
+      },
+      {
+        id: 'you',
+        label: 'You Hub & Sync',
+        base: 'ferric-android-you',
+        version: 'v1',
+        width: 1280,
+        height: 720,
+        caption: 'Tab You di Ferric Android v0.1.0: kartu login YouTube Music & Spotify tersinkron, OpenSubsonic/Navidrome, Ferric Connect Cloud E2EE, EQ & DSP, serta Theme Studio.',
+        alt: 'Tab You Ferric Android v0.1.0 menampilkan status akun Spotify tersinkron, OpenSubsonic, Ferric Connect, dan Theme Studio',
+      },
+    ];
+  }
+  return [
+    {
+      id: 'overview',
+      label: '3-Screen Overview',
+      base: 'ferric-android-overview',
+      version: 'v1',
+      width: 1280,
+      height: 720,
+      caption: 'Ferric Android v0.1.0 running across Home discovery, OGG 48.0 kHz Full Player, and You Hub with Spotify sync and Ferric Connect.',
+      alt: 'Three-screen composite view of Ferric Android v0.1.0 showing Home, Full Player, and You Hub',
+    },
+    {
+      id: 'home',
+      label: 'Home & Discovery',
+      base: 'ferric-android-home',
+      version: 'v1',
+      width: 1280,
+      height: 720,
+      caption: 'Ferric Android v0.1.0 Home screen with artwork-tinted glass cards, mood pills, Quick picks, Your go-tos, and floating Liquid Glass navigation dock.',
+      alt: 'Ferric Android v0.1.0 Home screen showing Quick picks and floating Liquid Glass dock',
+    },
+    {
+      id: 'player',
+      label: 'Full Player (Oboe)',
+      base: 'ferric-android-player',
+      version: 'v1',
+      width: 1280,
+      height: 720,
+      caption: 'Full Player screen featuring Audio/Video toggle, live Phone Speaker output pill, OGG 48.0 kHz format indicator, 1x speed, lyrics, EQ, and Ferric Connect actions.',
+      alt: 'Ferric Android v0.1.0 Full Player showing album cover, playback controls, and OGG 48.0 kHz format pill',
+    },
+    {
+      id: 'you',
+      label: 'You Hub & Sync',
+      base: 'ferric-android-you',
+      version: 'v1',
+      width: 1280,
+      height: 720,
+      caption: 'You Hub in Ferric Android v0.1.0: YouTube Music & Spotify account sync cards, OpenSubsonic/Navidrome, Ferric Connect Cloud E2EE, Equalizer & Audio DSP, and Theme Studio.',
+      alt: 'Ferric Android v0.1.0 You Hub showing synced Spotify account card, OpenSubsonic, Ferric Connect, and Theme Studio',
+    },
+  ];
+}
+
 function getWallpaperLiveGallery(id: boolean): GalleryShot[] {
   if (id) {
     return [
@@ -176,17 +265,25 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
   const home = id ? '/id' : '/';
   const guide = id ? '/doc/id' : '/doc';
   const canonical = siteOrigin + paths[lang];
+  const releaseUrl = slug === 'ferric-android'
+    ? product.repository + '/releases/tag/android-v' + product.version
+    : product.repository + '/releases/latest';
   const source = docSources.find(item => item.name === product.name) ?? {
     name: product.name,
     revision: 'main',
-    url: product.repository + '/blob/main/README.md',
+    url: slug === 'ferric-android'
+      ? product.repository + '/tree/main/apps/ferric-android'
+      : product.repository + '/blob/main/README.md',
   };
   const screenshotUrl = slug === 'wallpaperlive'
     ? siteOrigin + '/images/opt/showcase-library-1280-v2.webp'
     : slug === 'ferric'
       ? siteOrigin + '/images/opt/ferric-home-1280-v3.webp'
-      : siteOrigin + '/images/opt/desktop-preview-1200-v3.webp';
-  const appCategory = slug === 'ferric' ? 'MultimediaApplication' : 'UtilitiesApplication';
+      : slug === 'ferric-android'
+        ? siteOrigin + '/images/opt/ferric-android-overview-1280-v1.webp'
+        : siteOrigin + '/images/opt/desktop-preview-1200-v3.webp';
+  const appCategory = slug === 'ferric' || slug === 'ferric-android' ? 'MultimediaApplication' : 'UtilitiesApplication';
+  const operatingSystem = slug === 'ferric-android' ? 'Android 9+ (API 28+)' : 'Windows 10, Windows 11 (x64)';
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -195,10 +292,10 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
       { '@type': 'SoftwareApplication', '@id': canonical + '#app', name: product.name, url: canonical, description: copy.intro,
         softwareVersion: product.version,
         screenshot: screenshotUrl,
-        operatingSystem: 'Windows 10, Windows 11 (x64)', applicationCategory: appCategory, isAccessibleForFree: true,
-        image: siteOrigin + product.icon, downloadUrl: product.repository + '/releases/latest', sameAs: product.repository,
+        operatingSystem, applicationCategory: appCategory, isAccessibleForFree: true,
+        image: siteOrigin + product.icon, downloadUrl: releaseUrl, sameAs: product.repository,
         license: product.license === 'MIT' ? 'https://opensource.org/license/mit' : 'https://www.gnu.org/licenses/gpl-3.0.html',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: product.repository + '/releases/latest' } },
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: releaseUrl } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'LivelyDesk', item: siteOrigin + home },
         { '@type': 'ListItem', position: 2, name: product.name, item: canonical },
@@ -209,7 +306,9 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
     ? '/images/og-wallpaperlive-v1.jpg'
     : slug === 'ferric'
       ? '/images/og-ferric-v5.jpg'
-      : '/images/og-transparentbar-v2.jpg';
+      : slug === 'ferric-android'
+        ? '/images/og-ferric-android-v1.jpg'
+        : '/images/og-transparentbar-v2.jpg';
   const ogImageAlt = slug === 'wallpaperlive'
     ? (id
         ? 'WallpaperLive - Wallpaper bergerak 4K GPU cache dan Day Clock untuk Windows 10 & 11'
@@ -218,9 +317,13 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
       ? (id
           ? 'Ferric - Pemutar musik native Rust untuk Windows 10 & 11 dengan login dan sinkronisasi library Spotify, lirik tersinkron, dan Acrylic'
           : 'Ferric - Native Rust music player for Windows 10 & 11 with Spotify login, library sync, synced lyrics, and Acrylic')
-      : (id
-          ? 'TransparentBar - Taskbar transparan ringan 0.2 MB untuk Windows 10 & 11'
-          : 'TransparentBar - Lightweight 0.2 MB transparent taskbar for Windows 10 & 11');
+      : slug === 'ferric-android'
+        ? (id
+            ? 'Ferric Android - Pemutar musik Android 9+ dengan AGSL Liquid Glass, Oboe murni Rust, dan sinkronisasi Spotify'
+            : 'Ferric Android - Android 9+ music player with AGSL Liquid Glass, pure-Rust Oboe engine, and Spotify sync')
+        : (id
+            ? 'TransparentBar - Taskbar transparan ringan 0.2 MB untuk Windows 10 & 11'
+            : 'TransparentBar - Lightweight 0.2 MB transparent taskbar for Windows 10 & 11');
   const head = renderPageMetadata({
     title: copy.title,
     description: copy.description,
@@ -233,7 +336,7 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
   const sections = copy.sections.map(section => '<section data-reveal class="docs-section" id="' + escapeHtml(section.id) + '"><h2>' + escapeHtml(section.title) + '</h2>' + section.blocks.map(block => renderBlock(block, section.title)).join('') + '</section>').join('');
   const iconWebp = slug === 'wallpaperlive'
     ? '/icons/wallpaperlive-256-v1.webp'
-    : slug === 'ferric'
+    : slug === 'ferric' || slug === 'ferric-android'
       ? '/icons/ferric-256-v2.webp'
       : '/icons/transparentbar-256-v2.webp';
 
@@ -290,17 +393,52 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
       '<figcaption data-gallery-caption>' + escapeHtml(primary.caption) + ' ' + escapeHtml(id ? 'Sampul album dan judul lagu milik pemiliknya masing-masing dan tidak disertakan dalam unduhan aplikasi.' : 'Album artwork and track titles belong to their respective owners and are not included in the app download.') + '</figcaption>' +
       '<div class="product-gallery-thumbs" role="group" aria-label="' + escapeHtml(id ? 'Galeri cuplikan Ferric' : 'Ferric screenshot gallery') + '">' + buttons + '</div>' +
       '</figure>';
+  } else if (slug === 'ferric-android') {
+    const gallery = getFerricAndroidGallery(id);
+    const primary = gallery[0];
+    const buttons = gallery.map((shot, idx) => {
+      const ver = shot.version ?? 'v1';
+      const thumb640 = '/images/opt/' + shot.base + '-640-' + ver + '.webp';
+      const full1280 = '/images/opt/' + shot.base + '-1280-' + ver + '.webp';
+      const fullSrcSet = thumb640 + ' 640w, ' + full1280 + ' ' + String(shot.width ?? 1280) + 'w';
+      return '<button type="button" class="product-gallery-btn" aria-pressed="' + (idx === 0 ? 'true' : 'false') + '"' +
+        ' data-gallery-src="' + escapeHtml(full1280) + '"' +
+        ' data-gallery-srcset="' + escapeHtml(fullSrcSet) + '"' +
+        ' data-gallery-alt="' + escapeHtml(shot.alt) + '"' +
+        ' data-gallery-caption="' + escapeHtml(shot.caption) + '">' +
+        '<img src="' + escapeHtml(thumb640) + '" alt="" width="320" height="180" loading="lazy" decoding="async" />' +
+        '<span>' + escapeHtml(shot.label) + '</span>' +
+        '</button>';
+    }).join('');
+
+    const primaryVer = primary.version ?? 'v1';
+    previewBlock = '<figure data-reveal class="product-preview" data-product-gallery>' +
+      '<picture>' +
+      '<source type="image/webp" data-gallery-source srcSet="' + escapeHtml('/images/opt/' + primary.base + '-640-' + primaryVer + '.webp 640w, /images/opt/' + primary.base + '-1280-' + primaryVer + '.webp 1280w') + '" sizes="(max-width: 768px) 92vw, 1040px" />' +
+      '<img class="motion-card" data-gallery-img src="' + escapeHtml('/images/opt/' + primary.base + '-1280-' + primaryVer + '.webp') + '" alt="' + escapeHtml(primary.alt) + '" width="1280" height="720" fetchpriority="high" decoding="async" />' +
+      '</picture>' +
+      '<figcaption data-gallery-caption>' + escapeHtml(primary.caption) + ' ' + escapeHtml(id ? 'Sampul album dan judul lagu milik pemiliknya masing-masing dan tidak disertakan dalam APK.' : 'Album artwork and track titles belong to their respective owners and are not included in the APK.') + '</figcaption>' +
+      '<div class="product-gallery-thumbs" role="group" aria-label="' + escapeHtml(id ? 'Galeri cuplikan Ferric Android' : 'Ferric Android screenshot gallery') + '">' + buttons + '</div>' +
+      '</figure>';
   } else {
     previewBlock = '<figure data-reveal class="product-preview"><picture><source type="image/webp" srcSet="/images/opt/desktop-preview-640-v3.webp 640w, /images/opt/desktop-preview-1200-v3.webp 1200w" sizes="(max-width: 768px) 92vw, 1040px" /><img class="motion-card" src="/images/opt/desktop-preview-1200-v3.webp" alt="' + escapeHtml(id ? 'Pratinjau desktop mode gelap Windows 11 TransparentBar v0.2.7 dengan detail taskbar transparan.' : 'TransparentBar v0.2.7 dark-mode Windows 11 desktop preview with transparent taskbar detail.') + '" width="1200" height="925" fetchpriority="high" decoding="async" /></picture><figcaption>' + escapeHtml(id ? 'Pratinjau desktop mode gelap Windows 11 (v0.2.7, 27 November 2026) dengan detail taskbar transparan. Artwork bukan bagian unduhan aplikasi.' : 'Dark-mode Windows 11 desktop preview (v0.2.7, 27 November 2026) with transparent taskbar detail. Artwork is not included in the app download.') + '</figcaption></figure>';
   }
 
-  const signingPolicy = '<section data-reveal class="docs-section" id="code-signing-policy"><h2>' +
-    escapeHtml(id ? 'Verifikasi rilis & build unsigned' : 'Release verification & unsigned builds') + '</h2>' +
-    '<p>' + escapeHtml(id ? 'Rilis yang diterbitkan saat ini bersifat unsigned (belum memakai sertifikat Authenticode berbayar). Semua rilis dibangun otomatis dari kode sumber repositori publik melalui GitHub Actions.' : 'Published releases are currently unsigned (no Authenticode code-signing certificate is active). All official releases are built transparently from public source via GitHub Actions.') + '</p>' +
-    '<ul><li><strong>' + escapeHtml(id ? 'Checksum SHA-256:' : 'SHA-256 checksums:') + '</strong> ' + escapeHtml(id ? 'Cocokkan hash file lokal Anda dengan SHA256SUMS.txt pada halaman rilis sebelum menjalankan pemasang.' : 'Compare your local file digest against SHA256SUMS.txt on each GitHub Release before running Setup.') + '</li>' +
-    '<li><strong>' + escapeHtml(id ? 'Pengelola:' : 'Maintainer:') + '</strong> <a href="https://github.com/Raflyf">Rafly Firmansyah (@Raflyf)</a></li>' +
-    '<li><strong>' + escapeHtml(id ? 'Perlindungan Windows:' : 'Windows protections:') + '</strong> ' + escapeHtml(id ? 'Jangan menonaktifkan antivirus atau Windows Defender SmartScreen, dan jangan menjalankan Setup sebagai Administrator.' : 'Keep antivirus and Windows Defender protections enabled, and do not run Setup as Administrator.') + '</li></ul>' +
-    '<div class="docs-links"><a href="' + escapeHtml(product.repository + '#code-signing-policy') + '">' + escapeHtml(product.name + (id ? ' - Verifikasi rilis' : ' Release verification')) + '</a></div></section>';
+  const signingPolicy = slug === 'ferric-android'
+    ? '<section data-reveal class="docs-section" id="code-signing-policy"><h2>' +
+      escapeHtml(id ? 'Verifikasi APK & tanda tangan keystore resmi' : 'APK verification & official keystore signing') + '</h2>' +
+      '<p>' + escapeHtml(id ? 'APK rilis Ferric Android diterbitkan dengan tanda tangan digital resmi dari keystore rilis LivelyDesk (CN=Rafly Firmansyah, OU=Ferric, O=LivelyDesk, C=ID), dibangun otomatis lewat alur GitHub Actions publik release-android.yml dengan perataan halaman ELF 16 KB.' : 'Official Ferric Android release APKs are cryptographically signed with the LivelyDesk release keystore (CN=Rafly Firmansyah, OU=Ferric, O=LivelyDesk, C=ID), built reproducibly via the public release-android.yml GitHub Actions workflow with 16 KB ELF page alignment verified.') + '</p>' +
+      '<ul><li><strong>' + escapeHtml(id ? 'SHA-256 sertifikat APK:' : 'APK signing cert SHA-256:') + '</strong> <code>04c02b3524f84d1c247d9f51380048b315157c2b06344163ab9cfc956637fc5d</code></li>' +
+      '<li><strong>' + escapeHtml(id ? 'Manifes SHA256SUMS.txt:' : 'SHA256SUMS.txt manifest:') + '</strong> ' + escapeHtml(id ? 'Cocokkan hash file APK yang Anda unduh dengan SHA256SUMS.txt sebelum memasang.' : 'Compare your downloaded APK SHA-256 digest against SHA256SUMS.txt before installing.') + '</li>' +
+      '<li><strong>' + escapeHtml(id ? 'Pengelola:' : 'Maintainer:') + '</strong> <a href="https://github.com/Raflyf">Rafly Firmansyah (@Raflyf)</a></li></ul>' +
+      '<div class="docs-links"><a href="' + escapeHtml(releaseUrl) + '">' + escapeHtml(id ? 'Halaman rilis APK resmi (android-v' + product.version + ')' : 'Official APK release (android-v' + product.version + ')') + '</a></div></section>'
+    : '<section data-reveal class="docs-section" id="code-signing-policy"><h2>' +
+      escapeHtml(id ? 'Verifikasi rilis & build unsigned' : 'Release verification & unsigned builds') + '</h2>' +
+      '<p>' + escapeHtml(id ? 'Rilis yang diterbitkan saat ini bersifat unsigned (belum memakai sertifikat Authenticode berbayar). Semua rilis dibangun otomatis dari kode sumber repositori publik melalui GitHub Actions.' : 'Published releases are currently unsigned (no Authenticode code-signing certificate is active). All official releases are built transparently from public source via GitHub Actions.') + '</p>' +
+      '<ul><li><strong>' + escapeHtml(id ? 'Checksum SHA-256:' : 'SHA-256 checksums:') + '</strong> ' + escapeHtml(id ? 'Cocokkan hash file lokal Anda dengan SHA256SUMS.txt pada halaman rilis sebelum menjalankan pemasang.' : 'Compare your local file digest against SHA256SUMS.txt on each GitHub Release before running Setup.') + '</li>' +
+      '<li><strong>' + escapeHtml(id ? 'Pengelola:' : 'Maintainer:') + '</strong> <a href="https://github.com/Raflyf">Rafly Firmansyah (@Raflyf)</a></li>' +
+      '<li><strong>' + escapeHtml(id ? 'Perlindungan Windows:' : 'Windows protections:') + '</strong> ' + escapeHtml(id ? 'Jangan menonaktifkan antivirus atau Windows Defender SmartScreen, dan jangan menjalankan Setup sebagai Administrator.' : 'Keep antivirus and Windows Defender protections enabled, and do not run Setup as Administrator.') + '</li></ul>' +
+      '<div class="docs-links"><a href="' + escapeHtml(product.repository + '#code-signing-policy') + '">' + escapeHtml(product.name + (id ? ' - Verifikasi rilis' : ' Release verification')) + '</a></div></section>';
 
   const privacyText = slug === 'wallpaperlive'
     ? (id
@@ -310,25 +448,51 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
       ? (id
           ? 'Ferric tidak mengumpulkan atau mengirim telemetri, analitik, atau path pustaka lokal ke server pengembang. Database SQLite, cache sampul/stream, dan pengaturan tersimpan lokal di %LOCALAPPDATA%\\LivelyDesk\\Ferric dengan kredensial akun terenkripsi Windows DPAPI. Saat dijalankan, aplikasi memeriksa rilis di api.github.com (dapat dimatikan di Settings > About) dan memuat feed Home dari music.youtube.com serta CDN sampul (ditambah Spotify Pathfinder jika masuk akun Spotify). Pemutaran online memakai www.youtube.com / *.googlevideo.com, lirik memakai lrclib.net / api.lyrics.ovh bila berkas lokal tidak tersedia, sementara login Google/Spotify/Subsonic, Discord IPC lokal, dan discovery LAN UDP 43821 hanya aktif atas tindakan pengguna.'
           : 'Ferric does not collect or transmit telemetry, analytics, or local library paths to developer servers. Your SQLite database, caches, and settings stay locally under %LOCALAPPDATA%\\LivelyDesk\\Ferric with saved account credentials encrypted using Windows DPAPI. On startup, Ferric checks api.github.com for releases (opt-out in Settings > About) and loads Home shelves from music.youtube.com plus artwork CDNs (and Spotify Pathfinder when signed in to Spotify). On-demand playback uses www.youtube.com / *.googlevideo.com, lyrics query lrclib.net / api.lyrics.ovh when no local lyrics exist, while Google/Spotify/Subsonic sign-in, local Discord IPC, and Connect LAN UDP 43821 operate strictly on user action.')
-      : (id
-          ? 'TransparentBar tidak mengumpulkan atau mengirim data pribadi, telemetri, atau tangkapan layar ke server pengembang. Preferensi tersimpan lokal di HKCU\\Software\\TransparentBar (termasuk CheckUpdatesAtStartup) dan log startup terpangkas otomatis di %LOCALAPPDATA%\\TransparentBar\\startup.log. Sampel tepi layar konektor hanya diproses di memori. Cek pembaruan hanya mengirim permintaan HTTPS baca-saja ke github.com dan api.github.com untuk membandingkan tag rilis.'
-          : 'TransparentBar does not collect or transmit personal data, telemetry, or screen captures to developer servers. Preferences stay locally under HKCU\\Software\\TransparentBar (including CheckUpdatesAtStartup) and auto-trimmed startup diagnostics under %LOCALAPPDATA%\\TransparentBar\\startup.log. Connector edge samples remain in memory only. Update checks send only read-only HTTPS requests to github.com and api.github.com to compare release tags.');
+      : slug === 'ferric-android'
+        ? (id
+            ? 'Ferric Android tidak mengumpulkan atau mengirim telemetri maupun analitik ke server pengembang. Database pustaka lokal, cache audio offline, serta pengaturan disimpan di direktori privat aplikasi dengan enkripsi token akun memakai Android Keystore hardware (AES-256-GCM) dan akses folder lokal mengikuti Scoped Storage (MediaStore & SAF). Koneksi eksternal hanya menuju layanan pilihan Anda (YouTube Music, Spotify, OpenSubsonic, LRCLIB) atau sesi terenkripsi Ferric Connect E2EE.'
+            : 'Ferric Android collects and transmits zero analytics or telemetry to developer servers. Your SQLite library, offline cache, and settings stay in app-private storage, with account credentials encrypted inside hardware-backed Android Keystore (AES-256-GCM) and local folders accessed exclusively through Scoped Storage (MediaStore and SAF). Network traffic connects only to services you configure (YouTube Music, Spotify, OpenSubsonic, LRCLIB) or user-initiated Ferric Connect E2EE handoff.')
+        : (id
+            ? 'TransparentBar tidak mengumpulkan atau mengirim data pribadi, telemetri, atau tangkapan layar ke server pengembang. Preferensi tersimpan lokal di HKCU\\Software\\TransparentBar (termasuk CheckUpdatesAtStartup) dan log startup terpangkas otomatis di %LOCALAPPDATA%\\TransparentBar\\startup.log. Sampel tepi layar konektor hanya diproses di memori. Cek pembaruan hanya mengirim permintaan HTTPS baca-saja ke github.com dan api.github.com untuk membandingkan tag rilis.'
+            : 'TransparentBar does not collect or transmit personal data, telemetry, or screen captures to developer servers. Preferences stay locally under HKCU\\Software\\TransparentBar (including CheckUpdatesAtStartup) and auto-trimmed startup diagnostics under %LOCALAPPDATA%\\TransparentBar\\startup.log. Connector edge samples remain in memory only. Update checks send only read-only HTTPS requests to github.com and api.github.com to compare release tags.');
 
   const privacyHeading = id ? 'Kebijakan privasi' : 'Privacy policy';
   const privacyPolicy = '<section data-reveal class="docs-section" id="privacy-policy"><h2>' + escapeHtml(privacyHeading) + '</h2>' +
     '<p>' + escapeHtml(privacyText) + '</p>' +
-    '<div class="docs-links"><a href="' + escapeHtml(product.repository + '#privacy-policy') + '">' + escapeHtml(product.name + ' - ' + privacyHeading) + '</a></div></section>';
+    '<div class="docs-links"><a href="' + escapeHtml(slug === 'ferric-android' ? product.repository + '/tree/main/apps/ferric-android' : product.repository + '#privacy-policy') + '">' + escapeHtml(product.name + ' - ' + privacyHeading) + '</a></div></section>';
+
+  const platformSummary = slug === 'ferric-android' ? 'Android 9+ (API 28+)' : 'Windows 10/11 x64';
+  const guideHref = copy.guideSection ? guide + '#' + copy.guideSection : '#setup';
+  const guideActionLabel = copy.guideSection
+    ? (id ? 'Panduan penggunaan' : 'Read the user guide')
+    : (id ? 'Cara pasang APK' : 'How to install APK');
+  const noteSecurity = slug === 'ferric-android'
+    ? (id
+        ? 'APK resmi ditandatangani dengan keystore rilis Ferric Android (verifikasi SHA256SUMS.txt dan sidik jari sertifikat 04c02b35...7fc5d sebelum memasang).'
+        : 'Official APKs are signed with the Ferric Android release keystore (verify SHA256SUMS.txt and cert fingerprint 04c02b35...7fc5d before installing).')
+    : (id
+        ? 'Rilis resmi belum bertanda tangan digital (unsigned). Ikuti kebijakan keamanan perangkat dan periksa checksum SHA-256 sebelum pemasangan; jangan menonaktifkan antivirus atau proteksi Windows.'
+        : 'Official builds are unsigned. Follow your device security policy and verify SHA-256 checksums before installing; do not disable antivirus or Windows protection.');
+  const secondHelpLink = copy.guideSection
+    ? '<a href="' + escapeHtml(guide + '#troubleshooting') + '">' + escapeHtml(id ? 'Pemecahan masalah' : 'Troubleshooting') + '</a>'
+    : '<a href="' + escapeHtml(guide) + '">' + escapeHtml(id ? 'Dokumentasi suite desktop' : 'Desktop suite documentation') + '</a>';
+  const firstHelpLabel = copy.guideSection
+    ? (id ? 'Instalasi dan penggunaan ' : 'Install and use ') + product.name
+    : (id ? 'Pasang & atur ' : 'Install & set up ') + product.name;
+  const codeSigningLabel = slug === 'ferric-android'
+    ? (id ? 'Verifikasi APK' : 'APK verification')
+    : (id ? 'Verifikasi rilis' : 'Release verification');
 
   const body = '<a class="docs-skip" href="#docs-main">' + escapeHtml(id ? 'Langsung ke isi' : 'Skip to content') + '</a>' + renderSiteHeader(lang, paths) +
     '<main id="docs-main" tabindex="-1" class="product-page">' +
     '<nav class="docs-breadcrumbs" aria-label="' + escapeHtml(id ? 'Jejak navigasi' : 'Breadcrumb') + '"><a href="' + escapeHtml(home) + '">LivelyDesk</a><span aria-hidden="true">/</span><span aria-current="page">' + escapeHtml(product.name) + '</span></nav>' +
     '<div class="product-intro hero-line"><div><p class="product-name">' + escapeHtml(product.name) + '</p><h1>' + escapeHtml(copy.heading) + '</h1><p>' + escapeHtml(copy.intro) + '</p></div><img class="product-page-icon" src="' + escapeHtml(iconWebp) + '" alt="" width="128" height="128" decoding="async" /></div>' +
-    '<p class="product-license">Windows 10/11 x64 · ' + escapeHtml(id ? 'Gratis' : 'Free') + ' · ' + escapeHtml(product.license) + '</p>' +
-    '<div class="product-actions"><a class="product-download motion-button" href="' + escapeHtml(product.repository + '/releases/latest') + '">' + escapeHtml((id ? 'Unduh ' : 'Download ') + product.name) + '</a><a href="' + escapeHtml(guide + '#' + copy.guideSection) + '">' + escapeHtml(id ? 'Panduan penggunaan' : 'Read the user guide') + '</a><a href="' + escapeHtml(product.repository) + '">GitHub</a></div>' +
-    '<div data-reveal role="note" class="docs-note"><p>' + escapeHtml(copy.boundary) + '</p><p>' + escapeHtml(id ? 'Rilis resmi belum bertanda tangan digital (unsigned). Ikuti kebijakan keamanan perangkat dan periksa checksum SHA-256 sebelum pemasangan; jangan menonaktifkan antivirus atau proteksi Windows.' : 'Official builds are unsigned. Follow your device security policy and verify SHA-256 checksums before installing; do not disable antivirus or Windows protection.') + ' <a href="#code-signing-policy">' + escapeHtml(id ? 'Verifikasi rilis' : 'Release verification') + '</a>.</p></div>' +
-    '<nav data-reveal class="product-contents" aria-label="' + escapeHtml(id ? 'Pada halaman ini' : 'On this page') + '">' + copy.sections.map(section => '<a href="#' + escapeHtml(section.id) + '">' + escapeHtml(section.title) + '</a>').join('') + '<a href="#code-signing-policy">' + escapeHtml(id ? 'Verifikasi rilis' : 'Release verification') + '</a><a href="#privacy-policy">' + escapeHtml(privacyHeading) + '</a></nav>' +
+    '<p class="product-license">' + escapeHtml(platformSummary) + ' · ' + escapeHtml(id ? 'Gratis' : 'Free') + ' · ' + escapeHtml(product.license) + '</p>' +
+    '<div class="product-actions"><a class="product-download motion-button" href="' + escapeHtml(releaseUrl) + '">' + escapeHtml((id ? 'Unduh ' : 'Download ') + product.name) + '</a><a href="' + escapeHtml(guideHref) + '">' + escapeHtml(guideActionLabel) + '</a><a href="' + escapeHtml(slug === 'ferric-android' ? product.repository + '/tree/main/apps/ferric-android' : product.repository) + '">GitHub</a></div>' +
+    '<div data-reveal role="note" class="docs-note"><p>' + escapeHtml(copy.boundary) + '</p><p>' + escapeHtml(noteSecurity) + ' <a href="#code-signing-policy">' + escapeHtml(codeSigningLabel) + '</a>.</p></div>' +
+    '<nav data-reveal class="product-contents" aria-label="' + escapeHtml(id ? 'Pada halaman ini' : 'On this page') + '">' + copy.sections.map(section => '<a href="#' + escapeHtml(section.id) + '">' + escapeHtml(section.title) + '</a>').join('') + '<a href="#code-signing-policy">' + escapeHtml(codeSigningLabel) + '</a><a href="#privacy-policy">' + escapeHtml(privacyHeading) + '</a></nav>' +
     previewBlock +
     '<div class="product-copy">' + sections + signingPolicy + privacyPolicy +
-    '<section data-reveal class="docs-section" id="help"><h2>' + escapeHtml(id ? 'Panduan dan bantuan' : 'Guides and help') + '</h2><div class="docs-links"><a href="' + escapeHtml(guide + '#' + copy.guideSection) + '">' + escapeHtml((id ? 'Instalasi dan penggunaan ' : 'Install and use ') + product.name) + '</a><a href="' + escapeHtml(guide + '#troubleshooting') + '">' + escapeHtml(id ? 'Pemecahan masalah' : 'Troubleshooting') + '</a><a href="' + escapeHtml(product.repository + '/issues') + '">' + escapeHtml(id ? 'Laporkan masalah' : 'Report an issue') + '</a><a href="' + escapeHtml(source.url) + '">' + escapeHtml(id ? 'Dokumentasi sumber' : 'Source documentation') + '</a></div></section></div></main>' + renderSiteFooter(lang);
+    '<section data-reveal class="docs-section" id="help"><h2>' + escapeHtml(id ? 'Panduan dan bantuan' : 'Guides and help') + '</h2><div class="docs-links"><a href="' + escapeHtml(guideHref) + '">' + escapeHtml(firstHelpLabel) + '</a>' + secondHelpLink + '<a href="' + escapeHtml(product.repository + '/issues') + '">' + escapeHtml(id ? 'Laporkan masalah' : 'Report an issue') + '</a><a href="' + escapeHtml(source.url) + '">' + escapeHtml(id ? 'Dokumentasi sumber' : 'Source documentation') + '</a></div></section></div></main>' + renderSiteFooter(lang);
   return { head, body };
 }

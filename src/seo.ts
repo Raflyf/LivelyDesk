@@ -18,7 +18,7 @@ export function renderPageMetadata({
   lang,
   paths,
   schema,
-  image = '/images/og-livelydesk-v4.jpg',
+  image = '/images/og-livelydesk-v5.jpg',
   imageAlt,
   imageWidth = 1200,
   imageHeight = 630,
@@ -41,8 +41,8 @@ export function renderPageMetadata({
   const imageUrl = siteOrigin + image;
   const resolvedImageAlt = imageAlt ?? (
     lang === 'id'
-      ? 'LivelyDesk - WallpaperLive, TransparentBar, dan Ferric untuk Windows 10 & 11'
-      : 'LivelyDesk - WallpaperLive, TransparentBar, and Ferric for Windows 10 & 11'
+      ? 'LivelyDesk - WallpaperLive, TransparentBar, Ferric, dan Ferric Android'
+      : 'LivelyDesk - WallpaperLive, TransparentBar, Ferric, and Ferric Android'
   );
   const json = escapeJsonLd(schema);
   return [
@@ -78,22 +78,23 @@ export function renderPageMetadata({
 
 export function renderHomeMetadata(lang: PageLanguage) {
   const title = lang === 'id'
-    ? 'LivelyDesk | WallpaperLive, TransparentBar & Ferric untuk Windows 10 & 11'
-    : 'LivelyDesk | WallpaperLive, TransparentBar & Ferric for Windows 10 & 11';
+    ? 'LivelyDesk | WallpaperLive, TransparentBar & Ferric (Windows & Android)'
+    : 'LivelyDesk | WallpaperLive, TransparentBar & Ferric (Windows & Android)';
   const description = lang === 'id'
-    ? 'LivelyDesk: WallpaperLive untuk wallpaper bergerak, TransparentBar untuk taskbar transparan, dan Ferric sebagai pemutar musik native Rust dengan login dan sinkronisasi library Spotify.'
-    : 'LivelyDesk: WallpaperLive plays live wallpapers, TransparentBar clears the taskbar, and Ferric is a native Rust music player with Spotify login and library sync for Windows 10 & 11.';
+    ? 'LivelyDesk: WallpaperLive untuk wallpaper bergerak, TransparentBar untuk taskbar transparan, serta Ferric untuk Windows dan Android dengan login & sinkronisasi dua arah Spotify.'
+    : 'LivelyDesk: WallpaperLive plays live wallpapers, TransparentBar clears the taskbar, and Ferric brings Rust Hi-Fi audio with two-way Spotify sync to Windows and Android.';
   const paths = { en: '/', id: '/id' };
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', '@id': siteOrigin + '/#website', name: 'LivelyDesk', alternateName: ['LivelyDesk Windows Suite'], url: siteOrigin + '/', inLanguage: ['en', 'id'], sameAs: 'https://github.com/Raflyf/LivelyDesk' },
+      { '@type': 'WebSite', '@id': siteOrigin + '/#website', name: 'LivelyDesk', alternateName: ['LivelyDesk Suite'], url: siteOrigin + '/', inLanguage: ['en', 'id'], sameAs: 'https://github.com/Raflyf/LivelyDesk' },
       { '@type': 'CollectionPage', '@id': siteOrigin + paths[lang] + '#webpage', url: siteOrigin + paths[lang], name: title, description, inLanguage: lang,
         isPartOf: { '@id': siteOrigin + '/#website' },
         about: [
           { '@type': 'SoftwareApplication', name: 'WallpaperLive', url: siteOrigin + '/wallpaperlive' + (lang === 'id' ? '/id' : '') },
           { '@type': 'SoftwareApplication', name: 'TransparentBar', url: siteOrigin + '/transparentbar' + (lang === 'id' ? '/id' : '') },
           { '@type': 'SoftwareApplication', name: 'Ferric', url: siteOrigin + '/ferric' + (lang === 'id' ? '/id' : '') },
+          { '@type': 'SoftwareApplication', name: 'Ferric Android', url: siteOrigin + '/ferric-android' + (lang === 'id' ? '/id' : '') },
         ] },
     ],
   };

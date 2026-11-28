@@ -1,6 +1,6 @@
 import type { DocBlock } from '../docs/content.ts';
 
-export type ProductSlug = 'wallpaperlive' | 'transparentbar' | 'ferric';
+export type ProductSlug = 'wallpaperlive' | 'transparentbar' | 'ferric' | 'ferric-android';
 interface ProductCopy {
   title: string;
   heading: string;
@@ -21,7 +21,7 @@ interface Product {
 
 export const products: Record<ProductSlug, Product> = {
   wallpaperlive: {
-    name: 'WallpaperLive', version: '0.2.5', icon: '/icons/wallpaperlive.png', license: 'GPL-3.0-or-later', repository: 'https://github.com/Raflyf/WallpaperLive',
+    name: 'WallpaperLive', version: '0.2.6', icon: '/icons/wallpaperlive.png', license: 'GPL-3.0-or-later', repository: 'https://github.com/Raflyf/WallpaperLive',
     copy: {
       en: {
         title: 'WallpaperLive: Live Wallpaper App for Windows 11 & 10 | LivelyDesk',
@@ -188,7 +188,7 @@ export const products: Record<ProductSlug, Product> = {
   },
   ferric: {
     name: 'Ferric',
-    version: '0.1.1',
+    version: '0.1.3',
     icon: '/icons/ferric.png',
     license: 'MIT',
     repository: 'https://github.com/Raflyf/Ferric',
@@ -372,6 +372,193 @@ export const products: Record<ProductSlug, Product> = {
                 kind: 'note',
                 title: 'Apakah Ferric membangunkan GPU diskrit laptop atau memakai Electron?',
                 text: 'Tidak. Ferric dikompilasi native dengan Rust, antarmuka DirectX 11, dan kebijakan prioritas iGPU (0 DLL dGPU termuat saat uji idle), tanpa runtime Chromium maupun Electron.'
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  'ferric-android': {
+    name: 'Ferric Android',
+    version: '0.1.0',
+    icon: '/icons/ferric.png',
+    license: 'MIT',
+    repository: 'https://github.com/Raflyf/Ferric',
+    copy: {
+      en: {
+        title: 'Ferric Android: Liquid Glass & Native Rust Oboe Music Player | LivelyDesk',
+        heading: 'Native Rust Oboe & AGSL Liquid Glass music player for Android',
+        description: 'Android 9+ companion music player in Jetpack Compose with single-pass AGSL Liquid Glass, pure-Rust Oboe audio engine, Spotify & YouTube Music sync, 3 widgets, and Ferric Connect E2EE.',
+        intro: 'Ferric Android pairs a Jetpack Compose interface and single-pass AGSL Liquid Glass optical lens effects with the same pure-Rust audio engine behind Ferric Desktop, outputting over Google Oboe (AAudio / OpenSL ES) and Media3 foreground sessions. Sign in and sync Spotify (Free & Premium), YouTube Music, or OpenSubsonic alongside local lossless libraries.',
+        boundary: 'Ferric Android is a client music player and library manager for Android 9+ (API 28+). No copyrighted audio files are bundled; local storage folders and optional streaming accounts belong strictly to the user.',
+        guideSection: '',
+        sections: [
+          {
+            id: 'features',
+            title: 'AGSL Liquid Glass, Oboe audio engine, and Spotify sync',
+            blocks: [
+              {
+                kind: 'ul',
+                items: [
+                  'Unified Music Discovery & Playback: browse YouTube Music Home/Search/Smart Radio, sign in with Spotify (Free & Premium supported) or OpenSubsonic/Navidrome, and play offline cached or Scoped Storage (MediaStore + SAF) FLAC/ALAC/Opus/MP3 folders.',
+                  'Pure-Rust Oboe Engine (ferric_mobile_ffi): shared Symphonia, Opus, Rubato, and 10-band Biquad EQ pipeline bridged over JNI to Oboe (AAudio hardware path with OpenSL ES fallback), wrapped in AndroidX Media3 Foreground MediaSessionService for Lock Screen, Notification shade, and Bluetooth AVRCP controls.',
+                  'Single-pass AGSL RenderEffect Liquid Glass optics paired with AuroraBackdrop, four complete themes (Liquid Glass, AMOLED Black, Obsidian Studio, Warm Cream Light), and WCAG AA+ (>= 5.2:1) adaptive album-art accent derivation.',
+                  'Three Home Screen App Widgets: Ferric Strip (4x1), Ferric Cover (2x2), and Ferric Glass (4x2) with a live FerricWidgetConfigActivity picker and full-res Album Art FileProvider pipeline.',
+                  'Ferric Connect: encrypted companion handoff to Ferric Desktop over local LAN Wi-Fi E2EE sockets or Cloud E2EE Relay paired via Reed-Solomon QR codes.',
+                  'Security & ABI compliance: saved tokens and cookies are encrypted inside hardware-backed Android Keystore (AES-256-GCM), all native .so targets verify 16 KB ELF page alignment, and official APKs ship keystore-signed.'
+                ]
+              },
+              {
+                kind: 'p',
+                text: 'Built in Kotlin, Jetpack Compose, AndroidX Media3, and Rust FFI inside the shared Raflyf/Ferric monorepo (apps/ferric-android), compiled reproducibly on GitHub Actions.'
+              }
+            ]
+          },
+          {
+            id: 'setup',
+            title: 'How to choose and install the Ferric Android APK',
+            blocks: [
+              {
+                kind: 'ol',
+                items: [
+                  'Open the official android-v0.1.0 release and pick ferric-v0.1.0-android-arm64-v8a.apk (16.6 MB) for modern 64-bit Android phones (Android 9+ / API 28+), or ferric-v0.1.0-android-universal.apk (36.3 MB) if your device needs armeabi-v7a or x86_64.',
+                  'Compare your downloaded APK SHA-256 checksum against SHA256SUMS.txt on the release page.',
+                  'Open the APK on your phone, approve installation from your browser/file manager if prompted, and grant Notification + Audio access (Scoped Storage via MediaStore or Folder picker).',
+                  'Open the You Hub tab to sign in and sync Spotify or YouTube Music, tune Equalizer & Audio DSP, customize Theme Studio (Liquid Glass / AMOLED Black / Obsidian Studio / Warm Cream Light), or pair Ferric Connect with your Windows PC.',
+                  'Long-press your Android home screen and add Ferric Strip (4x1), Ferric Cover (2x2), or Ferric Glass (4x2).'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'requirements',
+            title: 'Android compatibility and release artifacts',
+            blocks: [
+              {
+                kind: 'table',
+                headings: ['Item', 'Specification'],
+                rows: [
+                  ['Minimum / Target OS', 'Android 9.0 (API 28) minimum; compiled against SDK 36, targeting Android 15 (targetSdk 35).'],
+                  ['arm64-v8a APK', 'ferric-v0.1.0-android-arm64-v8a.apk (16.6 MB, SHA-256 cf453d6f...7071b4). Recommended for modern 64-bit phones.'],
+                  ['Universal APK', 'ferric-v0.1.0-android-universal.apk (36.3 MB, SHA-256 2c4eba7d...272bf). Bundles arm64-v8a, armeabi-v7a, and x86_64.'],
+                  ['16 KB Page Size', 'libferric_mobile_ffi.so verified 16 KB ELF aligned for Android 15+ devices on arm64-v8a and x86_64.'],
+                  ['Keystore Certificate', 'Signed official release APK (CN=Rafly Firmansyah, OU=Ferric, O=LivelyDesk, C=ID · Cert SHA-256 04c02b35...7fc5d).']
+                ]
+              },
+              {
+                kind: 'p',
+                text: 'Ferric Android is verified in source across release-android.yml and actual Redmi/Android capture screenshots shown above. No fabricated RAM or battery benchmark numbers are claimed.'
+              }
+            ]
+          },
+          {
+            id: 'questions',
+            title: 'Questions before installing Ferric Android',
+            blocks: [
+              {
+                kind: 'note',
+                title: 'Do I need root or Google Play Services?',
+                text: 'No. Ferric Android uses standard Android Media3, Oboe/AAudio, Scoped Storage (MediaStore + SAF), and Android Keystore hardware encryption without root access or mandatory proprietary billing SDKs.'
+              },
+              {
+                kind: 'note',
+                title: 'How does Ferric Connect sync with Ferric on Windows?',
+                text: 'Pair directly using the generated QR code from You > Ferric Connect. Communication runs end-to-end encrypted either across your local Wi-Fi network or through an E2EE relay session without exposing credentials in plaintext.'
+              },
+              {
+                kind: 'note',
+                title: 'Does Ferric Android use the same account login as Desktop?',
+                text: 'Yes. Sign into Spotify (Free or Premium), YouTube Music, or OpenSubsonic independently inside You Hub; tokens are sealed locally inside Android Keystore AES-256-GCM.'
+              }
+            ]
+          }
+        ]
+      },
+      id: {
+        title: 'Ferric Android: Pemutar Musik Liquid Glass & Rust Oboe | LivelyDesk',
+        heading: 'Pemutar musik Android dengan AGSL Liquid Glass & engine Rust Oboe',
+        description: 'Aplikasi Android 9+ berantarmuka Jetpack Compose AGSL Liquid Glass, core audio Oboe murni Rust, sinkronisasi Spotify & YouTube Music, 3 widget layar utama, dan Ferric Connect E2EE.',
+        intro: 'Ferric Android memadukan antarmuka Jetpack Compose dengan efek lensa optik AGSL Liquid Glass satu lintasan di atas engine audio murni Rust yang sama dengan Ferric Desktop, berjalan melalui Google Oboe (AAudio / OpenSL ES) dan layanan Media3. Login dan sinkronkan Spotify (Free & Premium), YouTube Music, atau OpenSubsonic bersama folder lossless lokal.',
+        boundary: 'Ferric Android adalah pemutar musik dan pengelola pustaka untuk Android 9+ (API 28+). Tidak ada berkas musik berhak cipta yang disertakan; folder lokal serta akun streaming opsional sepenuhnya milik pengguna.',
+        guideSection: '',
+        sections: [
+          {
+            id: 'features',
+            title: 'AGSL Liquid Glass, engine audio Oboe, dan sinkronisasi Spotify',
+            blocks: [
+              {
+                kind: 'ul',
+                items: [
+                  'Eksplorasi & Pemutaran Terpadu: jelajahi YouTube Music Home/Search/Smart Radio, masuk akun Spotify (mendukung Free & Premium) atau OpenSubsonic/Navidrome, serta putar koleksi offline maupun folder lokal FLAC/ALAC/Opus/MP3 lewat Scoped Storage (MediaStore + SAF).',
+                  'Engine Oboe murni Rust (ferric_mobile_ffi): pipeline Symphonia, Opus, Rubato, dan EQ parametrik 10-band terhubung via JNI ke Oboe (jalur hardware AAudio dengan fallback OpenSL ES), dibalut AndroidX Media3 Foreground MediaSessionService untuk layar kunci, notifikasi, dan kontrol Bluetooth.',
+                  'Efek AGSL RenderEffect Liquid Glass satu lintasan berpadu AuroraBackdrop, empat tema penuh (Liquid Glass, AMOLED Black, Obsidian Studio, Warm Cream Light), serta aksen adaptif sampul berstandar kontras WCAG AA+ (>= 5.2:1).',
+                  'Tiga Widget Layar Utama: Ferric Strip (4x1), Ferric Cover (2x2), dan Ferric Glass (4x2) lengkap dengan halaman konfigurasi langsung FerricWidgetConfigActivity dan FileProvider sampul album resolusi penuh.',
+                  'Ferric Connect: koneksi pendamping terenkripsi ke Ferric Desktop lewat jaringan Wi-Fi LAN E2EE maupun Cloud E2EE Relay menggunakan QR Code Reed-Solomon.',
+                  'Keamanan & Perataan 16 KB: token dan cookie akun dienkripsi via hardware Android Keystore (AES-256-GCM), seluruh pustaka native .so memenuhi perataan halaman 16 KB ELF, dan APK resmi ditandatangani keystore rilis.'
+                ]
+              },
+              {
+                kind: 'p',
+                text: 'Dibangun dengan Kotlin, Jetpack Compose, AndroidX Media3, dan Rust FFI dalam monorepo bersama Raflyf/Ferric (apps/ferric-android) dan dikompilasi terbuka di GitHub Actions.'
+              }
+            ]
+          },
+          {
+            id: 'setup',
+            title: 'Cara memilih varian dan memasang APK Ferric Android',
+            blocks: [
+              {
+                kind: 'ol',
+                items: [
+                  'Buka halaman rilis resmi android-v0.1.0 dan pilih ferric-v0.1.0-android-arm64-v8a.apk (16.6 MB) untuk mayoritas ponsel Android 64-bit modern (minimal Android 9 / API 28+), atau ferric-v0.1.0-android-universal.apk (36.3 MB) bila perangkat membutuhkan armeabi-v7a atau x86_64.',
+                  'Verifikasi hash SHA-256 APK yang Anda unduh terhadap SHA256SUMS.txt pada halaman rilis.',
+                  'Buka berkas APK di ponsel, izinkan pemasangan aplikasi dari sumber browser/file manager jika diminta, lalu berikan izin Notifikasi serta akses Audio (Scoped Storage via MediaStore atau Folder picker).',
+                  'Buka tab You untuk login dan sinkronisasi Spotify atau YouTube Music, atur Equalizer & Audio DSP, pilih tema di Theme Studio (Liquid Glass / AMOLED Black / Obsidian Studio / Warm Cream Light), atau pasangkan Ferric Connect ke PC Windows Anda.',
+                  'Tekan tahan layar utama Android untuk menambahkan widget Ferric Strip (4x1), Ferric Cover (2x2), atau Ferric Glass (4x2).'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'requirements',
+            title: 'Kompatibilitas Android dan artefak rilis',
+            blocks: [
+              {
+                kind: 'table',
+                headings: ['Bagian', 'Spesifikasi'],
+                rows: [
+                  ['OS Minimum / Target', 'Minimum Android 9.0 (API 28); dikompilasi dengan SDK 36, target Android 15 (targetSdk 35).'],
+                  ['APK arm64-v8a', 'ferric-v0.1.0-android-arm64-v8a.apk (16.6 MB, SHA-256 cf453d6f...7071b4). Disarankan untuk mayoritas HP 64-bit.'],
+                  ['APK Universal', 'ferric-v0.1.0-android-universal.apk (36.3 MB, SHA-256 2c4eba7d...272bf). Memuat arm64-v8a, armeabi-v7a, dan x86_64.'],
+                  ['Page Alignment 16 KB', 'libferric_mobile_ffi.so terverifikasi selaras halaman ELF 16 KB untuk Android 15+ pada arm64-v8a dan x86_64.'],
+                  ['Sertifikat Keystore', 'APK rilis resmi bertanda tangan digital (CN=Rafly Firmansyah, OU=Ferric, O=LivelyDesk, C=ID · SHA-256 04c02b35...7fc5d).']
+                ]
+              },
+              {
+                kind: 'p',
+                text: 'Spesifikasi Ferric Android diverifikasi langsung dari repositori, alur build release-android.yml, serta tangkapan layar asli perangkat di atas tanpa angka benchmark sintetis.'
+              }
+            ]
+          },
+          {
+            id: 'questions',
+            title: 'Pertanyaan sebelum memasang Ferric Android',
+            blocks: [
+              {
+                kind: 'note',
+                title: 'Apakah memerlukan root atau Google Play Services?',
+                text: 'Tidak. Ferric Android memanfaatkan Android Media3, Oboe/AAudio, Scoped Storage (MediaStore + SAF), dan enkripsi hardware Android Keystore standar tanpa memerlukan akses root.'
+              },
+              {
+                kind: 'note',
+                title: 'Bagaimana cara Ferric Connect terhubung ke Ferric Desktop?',
+                text: 'Pindai QR Code dari menu You > Ferric Connect. Komunikasi berjalan terenkripsi end-to-end baik lewat jaringan Wi-Fi lokal maupun relay cloud E2EE tanpa mengirim kredensial akun secara terbuka.'
+              },
+              {
+                kind: 'note',
+                title: 'Apakah login akun di Android memakai sistem yang sama dengan Desktop?',
+                text: 'Ya. Anda dapat masuk ke Spotify (Free & Premium), YouTube Music, atau OpenSubsonic melalui tab You; token disimpan terenkripsi lokal di Android Keystore AES-256-GCM.'
               }
             ]
           }

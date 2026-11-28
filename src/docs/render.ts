@@ -47,6 +47,7 @@ export function renderSiteFooter(lang: 'en' | 'id') {
     '<a href="' + escapeHtml('/wallpaperlive' + suffix) + '">WallpaperLive</a>' +
     '<a href="' + escapeHtml('/transparentbar' + suffix) + '">TransparentBar</a>' +
     '<a href="' + escapeHtml('/ferric' + suffix) + '">Ferric</a>' +
+    '<a href="' + escapeHtml('/ferric-android' + suffix) + '">Ferric Android</a>' +
     '<a href="' + escapeHtml('/doc' + suffix) + '">' + escapeHtml(id ? 'Panduan' : 'User guide') + '</a>' +
     '<a href="' + escapeHtml(home + '#code-signing-policy') + '">' + escapeHtml(id ? 'Verifikasi rilis' : 'Code signing policy') + '</a>' +
     '<a href="' + escapeHtml(home + '#privacy-policy') + '">' + escapeHtml(id ? 'Kebijakan privasi' : 'Privacy policy') + '</a>' +
@@ -71,7 +72,7 @@ export function renderDocumentation(lang: 'en' | 'id') {
     inLanguage: lang,
     url: canonical,
     author: { '@type': 'Person', name: 'Rafly Firmansyah', url: 'https://github.com/Raflyf' },
-    image: siteOrigin + '/images/og-livelydesk-v4.jpg',
+    image: siteOrigin + '/images/og-livelydesk-v5.jpg',
     dateModified: '2026-11-27',
     isPartOf: { '@type': 'WebSite', name: 'LivelyDesk', url: siteOrigin + '/' },
     citation: docSources.map(source => source.url),

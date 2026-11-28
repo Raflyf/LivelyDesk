@@ -13,6 +13,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
   const wl = releases.WallpaperLive;
   const tb = releases.TransparentBar;
   const fr = releases.Ferric;
+  const frA = releases.FerricAndroid;
   const numberLocale = lang === 'id' ? 'id-ID' : 'en-US';
   const statusLabel = (status: string) => status === 'loading' ? t.download.releaseLoading : t.download.releaseUnavailable;
   const installerLabel = (url: string | null) => {
@@ -39,14 +40,14 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
         </p>
       </div>
 
-      {/* Three Main Cards: WallpaperLive, TransparentBar & Ferric */}
-      <div className="motion-sequence grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+      {/* Four Main Cards: 2x2 Grid (WallpaperLive, TransparentBar, Ferric, Ferric Android) */}
+      <div className="motion-sequence grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
 
         {/* Card 1: WallpaperLive */}
         <div data-reveal className="motion-card bg-surface p-6 sm:p-7 lg:p-8 rounded-3xl border border-fg/10 flex flex-col justify-between shadow-xs hover:border-burnt/40">
           <div>
-            <div className="flex items-center justify-between gap-2 mb-4">
-              <span className="px-3 py-1 rounded-full bg-inverse text-on-inverse text-xs font-mono font-semibold whitespace-nowrap">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span className="px-3 py-1 rounded-full bg-inverse text-on-inverse text-xs font-mono font-semibold">
                 {wl.version ? `${wl.version} ${t.download.latest}` : statusLabel(wl.status)}
               </span>
               <span className="text-xs font-mono text-fg/70 shrink-0">{t.download.wpLicense}</span>
@@ -60,7 +61,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
                 </a>
               </h3>
             </div>
-            <p className="text-sm text-fg/75 mb-4 leading-relaxed md:min-h-[5.75rem] lg:min-h-[7.25rem]">
+            <p className="text-sm text-fg/75 mb-4 leading-relaxed md:min-h-[4.5rem]">
               {t.download.wpDesc}
             </p>
             <a href={lang === 'id' ? '/wallpaperlive/id' : '/wallpaperlive'} className="mb-6 min-h-11 inline-flex items-center text-sm font-semibold text-accent-text underline underline-offset-4">
@@ -68,7 +69,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
             </a>
 
             {/* Feature Checklist */}
-            <ul className="text-xs font-mono text-fg/70 space-y-2 mb-6 md:min-h-[7rem] lg:min-h-[7.25rem]">
+            <ul className="text-xs font-mono text-fg/70 space-y-2 mb-6 md:min-h-[5.5rem]">
               {t.download.wpChecklist.map((item, idx) => (
                 <li key={idx} className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-burnt shrink-0" aria-hidden="true"></span>
@@ -76,7 +77,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
                 </li>
               ))}
             </ul>
-            <p className="text-xs text-fg/70 leading-relaxed mb-6 md:min-h-[6.1rem] lg:min-h-[5.75rem]">
+            <p className="text-xs text-fg/70 leading-relaxed mb-6 md:min-h-[4.75rem]">
               {t.download.wpCompatibility}
             </p>
           </div>
@@ -153,8 +154,8 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
         {/* Card 2: TransparentBar */}
         <div data-reveal className="motion-card bg-surface p-6 sm:p-7 lg:p-8 rounded-3xl border border-fg/10 flex flex-col justify-between shadow-xs hover:border-burnt/40">
           <div>
-            <div className="flex items-center justify-between gap-2 mb-4">
-              <span className="px-3 py-1 rounded-full bg-inverse text-on-inverse text-xs font-mono font-semibold whitespace-nowrap">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span className="px-3 py-1 rounded-full bg-inverse text-on-inverse text-xs font-mono font-semibold">
                 {tb.version ? `${tb.version} ${t.download.latest}` : statusLabel(tb.status)}
               </span>
               <span className="text-xs font-mono text-fg/70 shrink-0">{t.download.tbLicense}</span>
@@ -168,7 +169,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
                 </a>
               </h3>
             </div>
-            <p className="text-sm text-fg/75 mb-4 leading-relaxed md:min-h-[5.75rem] lg:min-h-[7.25rem]">
+            <p className="text-sm text-fg/75 mb-4 leading-relaxed md:min-h-[4.5rem]">
               {t.download.tbDesc}
             </p>
             <a href={lang === 'id' ? '/transparentbar/id' : '/transparentbar'} className="mb-6 min-h-11 inline-flex items-center text-sm font-semibold text-accent-text underline underline-offset-4">
@@ -176,7 +177,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
             </a>
 
             {/* Feature Checklist */}
-            <ul className="text-xs font-mono text-fg/70 space-y-2 mb-6 md:min-h-[7rem] lg:min-h-[7.25rem]">
+            <ul className="text-xs font-mono text-fg/70 space-y-2 mb-6 md:min-h-[5.5rem]">
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-burnt shrink-0" aria-hidden="true"></span>
                 <span>{t.hero.stat2} · {t.hero.stat2Sub}</span>
@@ -190,7 +191,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
                 <span>{t.download.tbStartup}</span>
               </li>
             </ul>
-            <p className="text-xs text-fg/70 leading-relaxed mb-6 md:min-h-[6.1rem] lg:min-h-[5.75rem]">
+            <p className="text-xs text-fg/70 leading-relaxed mb-6 md:min-h-[4.75rem]">
               {t.download.tbCompatibility}
             </p>
           </div>
@@ -253,11 +254,11 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
           </div>
         </div>
 
-        {/* Card 3: Ferric */}
-        <div data-reveal className="motion-card md:col-span-2 lg:col-span-1 bg-surface p-6 sm:p-7 lg:p-8 rounded-3xl border border-fg/10 flex flex-col justify-between shadow-xs hover:border-burnt/40">
+        {/* Card 3: Ferric Desktop */}
+        <div data-reveal className="motion-card bg-surface p-6 sm:p-7 lg:p-8 rounded-3xl border border-fg/10 flex flex-col justify-between shadow-xs hover:border-burnt/40">
           <div>
-            <div className="flex items-center justify-between gap-2 mb-4">
-              <span className="px-3 py-1 rounded-full bg-inverse text-on-inverse text-xs font-mono font-semibold whitespace-nowrap">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span className="px-3 py-1 rounded-full bg-inverse text-on-inverse text-xs font-mono font-semibold">
                 {fr.version ? `${fr.version} ${t.download.latest}` : statusLabel(fr.status)}
               </span>
               <span className="text-xs font-mono text-fg/70 shrink-0">{t.download.frLicense}</span>
@@ -271,7 +272,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
                 </a>
               </h3>
             </div>
-            <p className="text-sm text-fg/75 mb-4 leading-relaxed md:min-h-[5.75rem] lg:min-h-[7.25rem]">
+            <p className="text-sm text-fg/75 mb-4 leading-relaxed md:min-h-[4.5rem]">
               {t.download.frDesc}
             </p>
             <a href={lang === 'id' ? '/ferric/id' : '/ferric'} className="mb-6 min-h-11 inline-flex items-center text-sm font-semibold text-accent-text underline underline-offset-4">
@@ -279,7 +280,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
             </a>
 
             {/* Feature Checklist */}
-            <ul className="text-xs font-mono text-fg/70 space-y-2 mb-6 md:min-h-[7rem] lg:min-h-[7.25rem]">
+            <ul className="text-xs font-mono text-fg/70 space-y-2 mb-6 md:min-h-[5.5rem]">
               {t.download.frChecklist.map((item, idx) => (
                 <li key={idx} className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-burnt shrink-0" aria-hidden="true"></span>
@@ -287,7 +288,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
                 </li>
               ))}
             </ul>
-            <p className="text-xs text-fg/70 leading-relaxed mb-6 md:min-h-[6.1rem] lg:min-h-[5.75rem]">
+            <p className="text-xs text-fg/70 leading-relaxed mb-6 md:min-h-[4.75rem]">
               {t.download.frCompatibility}
             </p>
           </div>
@@ -313,7 +314,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
             {/* Release version, size, SHA-256 link, and download count (fixed height matching sibling cards) */}
             <div className="text-center py-0.5 min-h-[2.75rem] flex flex-col justify-center">
               {fr.version && (
-                <div className="text-[11px] text-fg/70 font-mono whitespace-nowrap">
+                <div className="text-[11px] text-fg/70 font-mono">
                   {t.download.version} {fr.version.replace(/^v/, '')}{fr.sizeMb && <>, {t.download.about} {fr.sizeMb}</>} ·{' '}
                   <a
                     href={`https://github.com/Raflyf/Ferric/releases/download/${encodeURIComponent(fr.version)}/SHA256SUMS.txt`}
@@ -348,6 +349,110 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
 
               <a
                 href="https://github.com/Raflyf/Ferric"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-11 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-inverse text-on-inverse text-xs font-medium hover:bg-inverse/90 transition-colors"
+              >
+                <Github className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Card 4: Ferric Android */}
+        <div data-reveal className="motion-card bg-surface p-6 sm:p-7 lg:p-8 rounded-3xl border border-fg/10 flex flex-col justify-between shadow-xs hover:border-burnt/40">
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span className="px-3 py-1 rounded-full bg-inverse text-on-inverse text-xs font-mono font-semibold">
+                {frA.version ? `${frA.version.replace(/^android-/, '')} ${t.download.latest}` : statusLabel(frA.status)}
+              </span>
+              <span className="text-xs font-mono text-fg/70 shrink-0">{t.download.frALicense}</span>
+            </div>
+
+            <div className="flex items-center gap-4 mb-4">
+              <img src="/icons/ferric-128-v2.webp" alt={t.download.frAIconAlt} width="64" height="64" loading="lazy" decoding="async" className="product-icon h-16 w-16 shrink-0 object-contain" />
+              <h3 className="font-display text-2xl font-bold text-fg">
+                <a href={lang === 'id' ? '/ferric-android/id' : '/ferric-android'} className="hover:text-accent-text inline-flex items-center min-h-11">
+                  {t.download.frATitle}
+                </a>
+              </h3>
+            </div>
+            <p className="text-sm text-fg/75 mb-4 leading-relaxed md:min-h-[4.5rem]">
+              {t.download.frADesc}
+            </p>
+            <a href={lang === 'id' ? '/ferric-android/id' : '/ferric-android'} className="mb-6 min-h-11 inline-flex items-center text-sm font-semibold text-accent-text underline underline-offset-4">
+              {lang === 'id' ? 'Fitur pemutar Android, Liquid Glass, dan APK' : 'Android player features, Liquid Glass, and APK'}
+            </a>
+
+            {/* Feature Checklist */}
+            <ul className="text-xs font-mono text-fg/70 space-y-2 mb-6 md:min-h-[5.5rem]">
+              {t.download.frAChecklist.map((item, idx) => (
+                <li key={idx} className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-burnt shrink-0" aria-hidden="true"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-fg/70 leading-relaxed mb-6 md:min-h-[4.75rem]">
+              {t.download.frACompatibility}
+            </p>
+          </div>
+
+          <div className="space-y-4 pt-6 border-t border-fg/10">
+            <a
+              href={frA.downloadUrl ?? 'https://github.com/Raflyf/Ferric/releases/tag/android-v0.1.0'}
+              className="motion-button w-full min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-burnt text-ink font-semibold text-xs sm:text-sm hover:bg-burnt-hover shadow-md shadow-burnt/20"
+            >
+              <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{t.download.apkBtn}</span>
+            </a>
+
+            <a
+              href={frA.portableUrl ?? 'https://github.com/Raflyf/Ferric/releases/tag/android-v0.1.0'}
+              className="motion-button w-full min-h-11 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-fg/5 hover:bg-fg/10 text-fg border border-fg/15 font-semibold text-xs"
+            >
+              <Package className="w-4 h-4 text-accent-text shrink-0" aria-hidden="true" />
+              <span>{t.download.apkUniversalBtn}{frA.portableSizeMb ? ` (${frA.portableSizeMb})` : ''}</span>
+            </a>
+
+            <div className="text-center py-0.5 min-h-[2.75rem] flex flex-col justify-center">
+              {frA.version && (
+                <div className="text-[11px] text-fg/70 font-mono">
+                  Android {frA.version.replace(/^android-v/, '')}{frA.sizeMb && <>, {t.download.about} {frA.sizeMb}</>} ·{' '}
+                  <a
+                    href={`https://github.com/Raflyf/Ferric/releases/download/${encodeURIComponent(frA.version)}/SHA256SUMS.txt`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-accent-text underline underline-offset-2"
+                    title="SHA256SUMS.txt"
+                  >
+                    SHA-256
+                  </a>
+                </div>
+              )}
+              <div className="text-xs font-mono text-fg/80 mt-0.5">
+                {frA.downloads !== null
+                  ? <><strong className="text-fg font-bold text-sm tabular-nums">{frA.downloads.toLocaleString(numberLocale)}</strong> {t.download.downloadsSoFar}</>
+                  : frA.status === 'loading'
+                    ? t.download.releaseLoading
+                    : t.download.downloadsUnavailable}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <a
+                href="https://github.com/Raflyf/Ferric/releases/tag/android-v0.1.0"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-11 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-fg/5 hover:bg-fg/10 text-fg border border-fg/15 text-xs font-medium transition-colors"
+              >
+                <span>{t.download.releasesBtn}</span>
+                <ExternalLink className="w-3 h-3 text-fg/70" aria-hidden="true" />
+              </a>
+
+              <a
+                href="https://github.com/Raflyf/Ferric/tree/main/apps/ferric-android"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="min-h-11 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-inverse text-on-inverse text-xs font-medium hover:bg-inverse/90 transition-colors"
@@ -420,6 +525,14 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
             >
               {t.download.frPolicyLink}
             </a>
+            <a
+              href="https://github.com/Raflyf/Ferric/releases/tag/android-v0.1.0"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-11 sm:min-h-0 pointer-coarse:min-h-11 inline-flex items-center text-accent-text underline underline-offset-2"
+            >
+              {t.download.frAPolicyLink}
+            </a>
           </div>
         </article>
 
@@ -442,6 +555,9 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
             </p>
             <p>
               <strong className="text-fg">{t.download.privacyFrLabel}</strong> {t.download.privacyFrText}
+            </p>
+            <p>
+              <strong className="text-fg">{t.download.privacyFrALabel}</strong> {t.download.privacyFrAText}
             </p>
             <p>
               <strong className="text-fg">{t.download.privacyWebLabel}</strong> {t.download.privacyWebText}
@@ -471,6 +587,14 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
               className="min-h-11 sm:min-h-0 pointer-coarse:min-h-11 inline-flex items-center text-accent-text underline underline-offset-2"
             >
               {t.download.frPrivacyLink}
+            </a>
+            <a
+              href="https://github.com/Raflyf/Ferric/tree/main/apps/ferric-android"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-11 sm:min-h-0 pointer-coarse:min-h-11 inline-flex items-center text-accent-text underline underline-offset-2"
+            >
+              {t.download.frAPrivacyLink}
             </a>
           </div>
         </article>

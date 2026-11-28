@@ -1,4 +1,4 @@
-export type ProductRepo = 'WallpaperLive' | 'TransparentBar' | 'Ferric';
+export type ProductRepo = 'WallpaperLive' | 'TransparentBar' | 'Ferric' | 'FerricAndroid';
 
 export interface ReleaseState {
   status: 'loading' | 'ready' | 'unavailable';
@@ -21,10 +21,14 @@ export const emptyRelease: ReleaseState = {
   downloads: null,
 };
 
-const TAG_NAME_RE = /^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
-const ASSET_EXT_RE = /\.(?:msi|exe|txt|zip)$/i;
+const TAG_NAME_RE = /^(?:android-)?v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+const ASSET_EXT_RE = /\.(?:msi|exe|txt|zip|apk)$/i;
 const MAX_FALLBACK_PAGES = 5;
 const FETCH_TIMEOUT_MS = 8000;
+
+function githubRepoName(repo: ProductRepo): string {
+  return repo === 'FerricAndroid' ? 'Ferric' : repo;
+}
 
 function record(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Invalid GitHub release response');
@@ -43,7 +47,7 @@ export function validateTagName(value: unknown): string {
 export function safeDownloadUrl(repo: ProductRepo, href: unknown): string {
   if (typeof href !== 'string') throw new Error('Invalid installer URL');
   const url = new URL(href);
-  const expectedPrefix = '/Raflyf/' + repo + '/releases/download/';
+  const expectedPrefix = '/Raflyf/' + githubRepoName(repo) + '/releases/download/';
   if (
     url.protocol !== 'https:' ||
     url.port !== '' ||
@@ -91,8 +95,13 @@ export function parseLatestRelease(repo: ProductRepo, value: unknown): ReleaseSt
   }
   const version = validateTagName(release.tag_name);
   const assets = release.assets.map(record);
-  const installer = assets.find(asset => typeof asset.name === 'string' && /(?:setup|installer).*\.(?:msi|exe)$/i.test(asset.name));
-  const portable = assets.find(asset => typeof asset.name === 'string' && /\.zip$/i.test(asset.name));
+  const installer = repo === 'FerricAndroid'
+    ? (assets.find(asset => typeof asset.name === 'string' && /-arm64-v8a\.apk$/i.test(asset.name))
+      ?? assets.find(asset => typeof asset.name === 'string' && /\.apk$/i.test(asset.name) && !/universal/i.test(asset.name)))
+    : assets.find(asset => typeof asset.name === 'string' && /(?:setup|installer).*\.(?:msi|exe)$/i.test(asset.name));
+  const portable = repo === 'FerricAndroid'
+    ? assets.find(asset => typeof asset.name === 'string' && /universal.*\.apk$/i.test(asset.name))
+    : assets.find(asset => typeof asset.name === 'string' && /\.zip$/i.test(asset.name));
 
   let downloadUrl: string | null = null;
   let sizeMb: string | null = null;
@@ -146,9 +155,11 @@ async function githubJson(url: string, signal: AbortSignal): Promise<unknown> {
 }
 
 async function downloadCount(repo: ProductRepo, signal: AbortSignal): Promise<number> {
+  const ghRepo = githubRepoName(repo);
+  const assetExtRe = repo === 'FerricAndroid' ? /\.apk$/i : /\.(?:exe|msi|zip)$/i;
   let total = 0;
   for (let page = 1; page <= MAX_FALLBACK_PAGES; page++) {
-    const releases = await githubJson('https://api.github.com/repos/Raflyf/' + repo + '/releases?per_page=100&page=' + page, signal);
+    const releases = await githubJson('https://api.github.com/repos/Raflyf/' + ghRepo + '/releases?per_page=100&page=' + page, signal);
     if (!Array.isArray(releases)) throw new Error('Invalid release list');
     for (const value of releases) {
       const release = record(value);
@@ -156,7 +167,7 @@ async function downloadCount(repo: ProductRepo, signal: AbortSignal): Promise<nu
       if (!Array.isArray(release.assets)) throw new Error('Invalid release assets');
       for (const rawAsset of release.assets) {
         const asset = record(rawAsset);
-        if (typeof asset.name !== 'string' || !/\.(?:exe|msi|zip)$/i.test(asset.name)) continue;
+        if (typeof asset.name !== 'string' || !assetExtRe.test(asset.name)) continue;
         if (typeof asset.download_count !== 'number' || !Number.isSafeInteger(asset.download_count) || asset.download_count < 0) throw new Error('Invalid download count');
         total += asset.download_count;
         if (!Number.isSafeInteger(total) || total < 0) throw new Error('Download count too large');
@@ -166,6 +177,29 @@ async function downloadCount(repo: ProductRepo, signal: AbortSignal): Promise<nu
   }
   if (!Number.isSafeInteger(total) || total < 0) throw new Error('Invalid total download count');
   return total;
+}
+
+async function fetchAndroidFallback(signal: AbortSignal): Promise<ReleaseState> {
+  const releases = await githubJson('https://api.github.com/repos/Raflyf/Ferric/releases?per_page=100&page=1', signal);
+  if (!Array.isArray(releases)) throw new Error('Invalid release list');
+  let latest: ReleaseState | null = null;
+  let total = 0;
+  for (const value of releases) {
+    const release = record(value);
+    if (release.draft === true) continue;
+    if (latest === null && release.prerelease === false && typeof release.tag_name === 'string' && release.tag_name.startsWith('android-v')) {
+      latest = parseLatestRelease('FerricAndroid', release);
+    }
+    if (!Array.isArray(release.assets)) continue;
+    for (const rawAsset of release.assets) {
+      const asset = record(rawAsset);
+      if (typeof asset.name === 'string' && /\.apk$/i.test(asset.name) && typeof asset.download_count === 'number' && Number.isSafeInteger(asset.download_count)) {
+        total += asset.download_count;
+      }
+    }
+  }
+  if (!latest) throw new Error('No Android release found');
+  return { ...latest, downloads: total };
 }
 
 const CACHE_PREFIX = 'livelydesk:release:v2:';
@@ -255,11 +289,15 @@ export async function loadRelease(repo: ProductRepo, signal: AbortSignal): Promi
       }
     }
 
-    const [latest, downloads] = await Promise.all([
-      githubJson('https://api.github.com/repos/Raflyf/' + repo + '/releases/latest', signal).then(value => parseLatestRelease(repo, value)),
-      downloadCount(repo, signal).catch(() => null),
-    ]);
-    const result: ReleaseState = { ...latest, downloads };
+    const result: ReleaseState = repo === 'FerricAndroid'
+      ? await fetchAndroidFallback(signal)
+      : await (async () => {
+          const [latest, downloads] = await Promise.all([
+            githubJson('https://api.github.com/repos/Raflyf/' + githubRepoName(repo) + '/releases/latest', signal).then(value => parseLatestRelease(repo, value)),
+            downloadCount(repo, signal).catch(() => null),
+          ]);
+          return { ...latest, downloads };
+        })();
     writeCache(repo, result);
     return result;
   } catch (error) {

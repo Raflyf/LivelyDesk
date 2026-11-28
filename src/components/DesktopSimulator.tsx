@@ -3,13 +3,13 @@ import { setupVideoVisibility } from '../motion';
 import { pauseSmoothScroll, resumeSmoothScroll } from '../utils/scroll';
 import { Translation } from '../types/content';
 import type { SimulatorTabKey } from '../types/schema';
-import { Monitor, LayoutGrid, Layers, Music, ExternalLink, Maximize2, X, Volume2, VolumeX } from 'lucide-react';
+import { Monitor, LayoutGrid, Layers, Music, Smartphone, ExternalLink, Maximize2, X, Volume2, VolumeX } from 'lucide-react';
 
 interface SimulatorProps {
   t: Translation;
 }
 
-const TAB_KEYS: SimulatorTabKey[] = ['desktop', 'library', 'taskbar', 'ferric'];
+const TAB_KEYS: SimulatorTabKey[] = ['desktop', 'library', 'taskbar', 'ferric', 'ferricAndroid'];
 
 const IMAGE_MEDIA_MAP: Record<Exclude<SimulatorTabKey, 'desktop'>, {
   src: string;
@@ -38,6 +38,13 @@ const IMAGE_MEDIA_MAP: Record<Exclude<SimulatorTabKey, 'desktop'>, {
     width: 1024,
     height: 558,
     repoLink: 'https://github.com/Raflyf/Ferric',
+  },
+  ferricAndroid: {
+    src: '/images/opt/ferric-android-overview-1280-v1.webp',
+    srcSet: '/images/opt/ferric-android-overview-640-v1.webp 640w, /images/opt/ferric-android-overview-1280-v1.webp 1280w',
+    width: 1280,
+    height: 720,
+    repoLink: 'https://github.com/Raflyf/Ferric/tree/main/apps/ferric-android',
   },
 };
 
@@ -71,6 +78,7 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
     library: null,
     taskbar: null,
     ferric: null,
+    ferricAndroid: null,
   });
 
   const openLightbox = (media: LightboxPayload) => {
@@ -181,6 +189,7 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t }) => {
       case 'library': return <LayoutGrid className="w-4 h-4 shrink-0" aria-hidden="true" />;
       case 'taskbar': return <Layers className="w-4 h-4 shrink-0" aria-hidden="true" />;
       case 'ferric': return <Music className="w-4 h-4 shrink-0" aria-hidden="true" />;
+      case 'ferricAndroid': return <Smartphone className="w-4 h-4 shrink-0" aria-hidden="true" />;
     }
   };
 

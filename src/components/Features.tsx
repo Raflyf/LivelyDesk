@@ -1,6 +1,6 @@
 import React from 'react';
 import { Translation } from '../types/content';
-import { Cpu, Music, Clock, Layers, SlidersHorizontal, ShieldCheck } from 'lucide-react';
+import { Cpu, Music, Clock, Layers, Smartphone, ShieldCheck } from 'lucide-react';
 
 interface FeaturesProps {
   t: Translation;
@@ -12,7 +12,7 @@ export const Features: React.FC<FeaturesProps> = ({ t }) => {
   const secondaryCards = [
     { icon: <Clock className="w-5 h-5 text-accent-text" aria-hidden="true" />, title: items.f3Title, desc: items.f3Desc, spec: 'WallpaperLive' },
     { icon: <Layers className="w-5 h-5 text-accent-text" aria-hidden="true" />, title: items.f4Title, desc: items.f4Desc, spec: 'TransparentBar' },
-    { icon: <SlidersHorizontal className="w-5 h-5 text-accent-text" aria-hidden="true" />, title: items.f5Title, desc: items.f5Desc, spec: items.f5Spec },
+    { icon: <Smartphone className="w-5 h-5 text-accent-text" aria-hidden="true" />, title: items.f5Title, desc: items.f5Desc, spec: items.f5Spec },
     { icon: <ShieldCheck className="w-5 h-5 text-accent-text" aria-hidden="true" />, title: items.f6Title, desc: items.f6Desc, spec: items.f6Spec },
   ];
 

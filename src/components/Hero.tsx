@@ -1,6 +1,6 @@
 import React from 'react';
 import { Translation } from '../types/content';
-import { Download, Heart, ArrowRight, Layers, Zap, Music } from 'lucide-react';
+import { Download, Heart, ArrowRight, Layers, Zap, Music, Smartphone } from 'lucide-react';
 import { scrollToSection } from '../utils/scroll';
 import type { ProductReleases } from '../releases';
 
@@ -13,7 +13,9 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
   const anyUnavailable =
     releases.WallpaperLive.status === 'unavailable' ||
     releases.TransparentBar.status === 'unavailable' ||
-    releases.Ferric.status === 'unavailable';
+    releases.Ferric.status === 'unavailable' ||
+    releases.FerricAndroid.status === 'unavailable';
+  const androidVer = releases.FerricAndroid.version?.replace(/^android-/, '') ?? 'v0.1.0';
 
   return (
     <section className="relative pt-12 pb-16 md:pt-20 md:pb-24 px-4 sm:px-6 max-w-6xl mx-auto">
@@ -61,7 +63,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
         </div>
 
         <p className="text-xs font-mono text-fg/75 pt-1">
-          WallpaperLive {releases.WallpaperLive.version ?? 'v0.2.6'} · TransparentBar {releases.TransparentBar.version ?? 'v0.2.7'} · Ferric {releases.Ferric.version ?? 'v0.1.1'} · {t.hero.metaInfo}
+          WallpaperLive {releases.WallpaperLive.version ?? 'v0.2.6'} · TransparentBar {releases.TransparentBar.version ?? 'v0.2.7'} · Ferric {releases.Ferric.version ?? 'v0.1.3'} · Ferric Android {androidVer} · {t.hero.metaInfo}
           {anyUnavailable && (
             <span className="block mt-1">
               {t.download.releaseUnavailable}{' '}
@@ -90,14 +92,23 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
                 className="inline-flex items-center pointer-coarse:min-h-11 underline text-accent-text"
               >
                 Ferric
+              </a>{' '}
+              ·{' '}
+              <a
+                href="https://github.com/Raflyf/Ferric/releases/tag/android-v0.1.0"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center pointer-coarse:min-h-11 underline text-accent-text"
+              >
+                Ferric Android
               </a>
             </span>
           )}
         </p>
       </div>
 
-      {/* 3 Value Metric Cards */}
-      <div className="motion-sequence grid grid-cols-1 md:grid-cols-3 auto-rows-fr gap-4 mt-14 pt-8 border-t border-fg/10">
+      {/* 4 Value Metric Cards */}
+      <div className="motion-sequence grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-4 mt-14 pt-8 border-t border-fg/10">
         <div className="motion-card bg-surface p-5 rounded-2xl border border-fg/10 flex items-start gap-3.5">
           <div className="p-2.5 rounded-xl bg-fg/5 text-accent-text shrink-0">
             <Zap className="w-5 h-5" aria-hidden="true" />
@@ -136,6 +147,20 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
             </div>
             <div className="text-xs text-fg/75 font-medium mt-0.5 leading-relaxed">
               {t.hero.stat3Sub}
+            </div>
+          </div>
+        </div>
+
+        <div className="motion-card bg-surface p-5 rounded-2xl border border-fg/10 flex items-start gap-3.5">
+          <div className="p-2.5 rounded-xl bg-fg/5 text-accent-text shrink-0">
+            <Smartphone className="w-5 h-5" aria-hidden="true" />
+          </div>
+          <div>
+            <div className="font-display font-bold text-2xl text-fg tabular-nums">
+              {t.hero.stat4}
+            </div>
+            <div className="text-xs text-fg/75 font-medium mt-0.5 leading-relaxed">
+              {t.hero.stat4Sub}
             </div>
           </div>
         </div>

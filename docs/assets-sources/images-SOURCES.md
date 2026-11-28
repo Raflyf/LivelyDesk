@@ -55,8 +55,24 @@ Ferric product showcase, interactive gallery WebPs, icon WebPs, and social previ
 | `../icons/ferric-128-v2.webp` | `assets/brand/ferric.png` (`v0.1.1`) | 6.9 KB (128x128) | `33c1fdce0c2acd3b0bb458fa84ed078e238c456e4b1f7c88d922a0d18ceb1640` |
 | `../icons/ferric-256-v2.webp` | `assets/brand/ferric.png` (`v0.1.1`) | 17.0 KB (256x256) | `888609129bcab8f2c9abdf6cf5550916703f82da7dc8a2cc2afedf197772b62a` |
 
-## Suite Open Graph banner (27 November 2026)
+## Ferric Android `android-v0.1.0` assets (29 November 2026)
+
+Android product showcase WebPs and Open Graph card composed from unmodified real Redmi/Android device screenshots (`You Hub`, `Full Player`, `Home`) supplied by the author for [apps/ferric-android](https://github.com/Raflyf/Ferric/tree/main/apps/ferric-android).
 
 | Web asset | Source | Size / Resolution | SHA256 |
 | --- | --- | --- | --- |
-| `og-livelydesk-v4.jpg` | Composed 3-app suite OG card from `favicon.svg`, official product icons, `showcase-library-1280-v2.webp`, and `ferric-home-1280-v3.webp` (with TransparentBar `0.2 MB` and Ferric Spotify Sync) | 145.8 KB (1200x630) | `8ab3ed157986161616f9583afc3f55fbe4814e0eddbe3535f29b1919e9c1beec` |
+| `opt/ferric-android-overview-1280-v1.webp` | 3-screen showcase composite (`Home` + `Full Player` + `You Hub`) | 86.0 KB (1280x720) | `5c087fc8d81a64d4370561ac689c709b247c4d89531d54dc920ef2164143793f` |
+| `opt/ferric-android-overview-640-v1.webp` | 3-screen showcase composite | 32.4 KB (640x360) | `367f507a4919dbf43a1b473acba17916861f5e2a411178642412c4492182ccec` |
+| `opt/ferric-android-home-1280-v1.webp` | `Home` real Android capture | 69.7 KB (1280x720) | `6d648d82de5ae15f09a03834728d69ae4a808f326df3d7b7f24f5f7c40bb4d4` |
+| `opt/ferric-android-home-640-v1.webp` | `Home` real Android capture | 25.2 KB (640x360) | `363b363f7bb48d96559dd60e264c02a07f7b3d2073fd94853dd8a442ed13e3ff` |
+| `opt/ferric-android-player-1280-v1.webp` | `Full Player` real Android capture | 58.6 KB (1280x720) | `bcb43887ebe21d6d59c4acfaaf2ac475b02015dff32aa2927d72df90224eaa57` |
+| `opt/ferric-android-player-640-v1.webp` | `Full Player` real Android capture | 22.0 KB (640x360) | `ee2bcfc0d4413b132abc2b989722209be40dd0fe8f4d31ad6d0fa95179ad403f` |
+| `opt/ferric-android-you-1280-v1.webp` | `You Hub` real Android capture | 57.5 KB (1280x720) | `abb3b7531590341597f4c1003d09983f1aae72d371c64637971e27fa3ebd4ce4` |
+| `opt/ferric-android-you-640-v1.webp` | `You Hub` real Android capture | 20.7 KB (640x360) | `0a7f5adaa4c10cbe9bb478595affeea2c660aaa4f5e314b7785af971001cf516` |
+| `og-ferric-android-v1.jpg` | Composed OG card from `ferric.png`, `Home`, `Full Player`, and `You Hub` | 149.6 KB (1200x630) | `1e5371425febb53ae6d7478dba7bdcaca96bb67445a5b677cb1df7a565535a33` |
+
+## Suite Open Graph banner (29 November 2026)
+
+| Web asset | Source | Size / Resolution | SHA256 |
+| --- | --- | --- | --- |
+| `og-livelydesk-v5.jpg` | Composed 4-app suite OG card covering `WallpaperLive v0.2.6`, `TransparentBar v0.2.7`, `Ferric Desktop v0.1.3`, and `Ferric Android android-v0.1.0` | 167.0 KB (1200x630) | `94bda9ebc04433be0cbeb9c1d37d869f96a7c150c220717e25cb70a3e3c26f0d` |

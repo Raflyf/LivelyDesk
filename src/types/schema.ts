@@ -1,6 +1,6 @@
 export type Language = 'id' | 'en';
 
-export type SimulatorTabKey = 'desktop' | 'library' | 'taskbar' | 'ferric';
+export type SimulatorTabKey = 'desktop' | 'library' | 'taskbar' | 'ferric' | 'ferricAndroid';
 
 export interface Translation {
   nav: {
@@ -33,6 +33,8 @@ export interface Translation {
     stat2Sub: string;
     stat3: string;
     stat3Sub: string;
+    stat4: string;
+    stat4Sub: string;
   };
   simulator: {
     title: string;
@@ -138,8 +140,15 @@ export interface Translation {
     frIconAlt: string;
     frChecklist: string[];
     frCompatibility: string;
+    frATitle: string;
+    frADesc: string;
+    frAIconAlt: string;
+    frAChecklist: string[];
+    frACompatibility: string;
     installerBtn: string;
     portableBtn: string;
+    apkBtn: string;
+    apkUniversalBtn: string;
     wpChecksumBtn: string;
     sourceBtn: string;
     requirements: string;
@@ -165,18 +174,23 @@ export interface Translation {
     privacyTbText: string;
     privacyFrLabel: string;
     privacyFrText: string;
+    privacyFrALabel: string;
+    privacyFrAText: string;
     privacyWebLabel: string;
     privacyWebText: string;
     wpLicense: string;
     tbLicense: string;
     frLicense: string;
+    frALicense: string;
     releasesBtn: string;
     wpVerificationLink: string;
     tbPolicyLink: string;
     frPolicyLink: string;
+    frAPolicyLink: string;
     wpPrivacyLink: string;
     tbPrivacyLink: string;
     frPrivacyLink: string;
+    frAPrivacyLink: string;
   };
   support: {
     badge: string;
@@ -202,6 +216,8 @@ export interface Translation {
     a4: string;
     q5: string;
     a5: string;
+    q6: string;
+    a6: string;
   };
   footer: {
     rights: string;

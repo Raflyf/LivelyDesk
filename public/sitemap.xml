@@ -49,6 +49,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://livelydesk.vercel.app/ferric" />
   </url>
   <url>
+    <loc>https://livelydesk.vercel.app/ferric-android</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://livelydesk.vercel.app/ferric-android" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://livelydesk.vercel.app/ferric-android/id" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://livelydesk.vercel.app/ferric-android" />
+  </url>
+  <url>
+    <loc>https://livelydesk.vercel.app/ferric-android/id</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://livelydesk.vercel.app/ferric-android" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://livelydesk.vercel.app/ferric-android/id" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://livelydesk.vercel.app/ferric-android" />
+  </url>
+  <url>
     <loc>https://livelydesk.vercel.app/doc</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://livelydesk.vercel.app/doc" />
     <xhtml:link rel="alternate" hreflang="id" href="https://livelydesk.vercel.app/doc/id" />

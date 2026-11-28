@@ -9,6 +9,8 @@
     { "source": "/transparentbar/id", "destination": "/transparentbar/id/index.html" },
     { "source": "/ferric", "destination": "/ferric/index.html" },
     { "source": "/ferric/id", "destination": "/ferric/id/index.html" },
+    { "source": "/ferric-android", "destination": "/ferric-android/index.html" },
+    { "source": "/ferric-android/id", "destination": "/ferric-android/id/index.html" },
     { "source": "/doc", "destination": "/doc/index.html" },
     { "source": "/doc/id", "destination": "/doc/id/index.html" }
   ],

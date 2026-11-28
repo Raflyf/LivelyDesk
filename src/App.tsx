@@ -23,7 +23,7 @@ export default function App({ initialLang = 'en', t }: { initialLang?: Language;
     try { localStorage.setItem('lang', lang); } catch { /* The URL still selects the language. */ }
   }, [lang]);
   const [releases, setReleases] = useState<ProductReleases>({
-    WallpaperLive: emptyRelease, TransparentBar: emptyRelease, Ferric: emptyRelease,
+    WallpaperLive: emptyRelease, TransparentBar: emptyRelease, Ferric: emptyRelease, FerricAndroid: emptyRelease,
   });
 
   useEffect(setupSmoothScroll, []);
@@ -31,7 +31,7 @@ export default function App({ initialLang = 'en', t }: { initialLang?: Language;
 
   useEffect(() => {
     const controller = new AbortController();
-    for (const repo of ['WallpaperLive', 'TransparentBar', 'Ferric'] as ProductRepo[]) {
+    for (const repo of ['WallpaperLive', 'TransparentBar', 'Ferric', 'FerricAndroid'] as ProductRepo[]) {
       loadRelease(repo, controller.signal).then(
         release => { if (!controller.signal.aborted) setReleases(current => ({ ...current, [repo]: release })); },
         () => { if (!controller.signal.aborted) setReleases(current => ({ ...current, [repo]: { ...emptyRelease, status: 'unavailable' } })); },

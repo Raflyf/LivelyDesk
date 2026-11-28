@@ -1,4 +1,4 @@
-type ProductRepo = 'WallpaperLive' | 'TransparentBar' | 'Ferric';
+type ProductRepo = 'WallpaperLive' | 'TransparentBar' | 'Ferric' | 'FerricAndroid';
 
 export interface ReleasePayload {
   status: 'ready';
@@ -22,9 +22,17 @@ interface CacheEntry {
   expiresAt: number;
 }
 
-const ALLOWED_REPOS = new Set<ProductRepo>(['WallpaperLive', 'TransparentBar', 'Ferric']);
-const TAG_NAME_RE = /^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
-const ASSET_EXT_RE = /\.(?:msi|exe|txt|zip)$/i;
+const ALLOWED_REPOS = new Set<ProductRepo>(['WallpaperLive', 'TransparentBar', 'Ferric', 'FerricAndroid']);
+const TAG_NAME_RE = /^(?:android-)?v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+const ASSET_EXT_RE = /\.(?:msi|exe|txt|zip|apk)$/i;
+
+function githubRepoName(repo: ProductRepo): string {
+  return repo === 'FerricAndroid' ? 'Ferric' : repo;
+}
+
+function isAndroidTag(tag: string): boolean {
+  return tag.startsWith('android-v');
+}
 const MAX_RELEASE_PAGES = 10;
 const TOTAL_BUDGET_MS = 8000;
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
@@ -53,7 +61,7 @@ function validateTagName(value: unknown): string {
 function safeDownloadUrl(repo: ProductRepo, href: unknown): string {
   if (typeof href !== 'string') throw new Error('Invalid download URL');
   const url = new URL(href);
-  const expectedPrefix = `/Raflyf/${repo}/releases/download/`;
+  const expectedPrefix = `/Raflyf/${githubRepoName(repo)}/releases/download/`;
   if (
     url.protocol !== 'https:' ||
     url.port !== '' ||
@@ -182,12 +190,13 @@ function parseApiRelease(repo: ProductRepo, value: unknown): Omit<ReleasePayload
   }
   const version = validateTagName(release.tag_name);
   const assets = release.assets.map(record);
-  const installer = assets.find(
-    asset => typeof asset.name === 'string' && /(?:setup|installer).*\.(?:msi|exe)$/i.test(asset.name),
-  );
-  const portable = assets.find(
-    asset => typeof asset.name === 'string' && /\.zip$/i.test(asset.name),
-  );
+  const installer = repo === 'FerricAndroid'
+    ? (assets.find(asset => typeof asset.name === 'string' && /-arm64-v8a\.apk$/i.test(asset.name))
+      ?? assets.find(asset => typeof asset.name === 'string' && /\.apk$/i.test(asset.name) && !/universal/i.test(asset.name)))
+    : assets.find(asset => typeof asset.name === 'string' && /(?:setup|installer).*\.(?:msi|exe)$/i.test(asset.name));
+  const portable = repo === 'FerricAndroid'
+    ? assets.find(asset => typeof asset.name === 'string' && /universal.*\.apk$/i.test(asset.name))
+    : assets.find(asset => typeof asset.name === 'string' && /\.zip$/i.test(asset.name));
 
   let downloadUrl: string | null = null;
   let sizeMb: string | null = null;
@@ -220,10 +229,12 @@ function parseApiRelease(repo: ProductRepo, value: unknown): Omit<ReleasePayload
 }
 
 async function sumDownloads(repo: ProductRepo, signal: AbortSignal): Promise<number> {
+  const ghRepo = githubRepoName(repo);
+  const assetExtRe = repo === 'FerricAndroid' ? /\.apk$/i : /\.(?:exe|msi|zip)$/i;
   let total = 0;
   for (let page = 1; page <= MAX_RELEASE_PAGES; page++) {
     const releases = await githubJson(
-      `https://api.github.com/repos/Raflyf/${repo}/releases?per_page=100&page=${page}`,
+      `https://api.github.com/repos/Raflyf/${ghRepo}/releases?per_page=100&page=${page}`,
       signal,
     );
     if (!Array.isArray(releases)) throw new Error('Invalid release list');
@@ -233,7 +244,7 @@ async function sumDownloads(repo: ProductRepo, signal: AbortSignal): Promise<num
       if (!Array.isArray(release.assets)) throw new Error('Invalid release assets');
       for (const rawAsset of release.assets) {
         const asset = record(rawAsset);
-        if (typeof asset.name !== 'string' || !/\.(?:exe|msi|zip)$/i.test(asset.name)) continue;
+        if (typeof asset.name !== 'string' || !assetExtRe.test(asset.name)) continue;
         if (typeof asset.download_count !== 'number' || !Number.isSafeInteger(asset.download_count) || asset.download_count < 0) {
           throw new Error('Invalid download count');
         }
@@ -249,6 +260,42 @@ async function sumDownloads(repo: ProductRepo, signal: AbortSignal): Promise<num
     throw new Error('Invalid total download count');
   }
   return total;
+}
+
+async function fetchAndroidApiRelease(signal: AbortSignal): Promise<ReleasePayload> {
+  let latest: Omit<ReleasePayload, 'downloads'> | null = null;
+  let total = 0;
+  for (let page = 1; page <= MAX_RELEASE_PAGES; page++) {
+    const releases = await githubJson(
+      `https://api.github.com/repos/Raflyf/Ferric/releases?per_page=100&page=${page}`,
+      signal,
+    );
+    if (!Array.isArray(releases)) throw new Error('Invalid release list');
+    for (const item of releases) {
+      const release = record(item);
+      if (release.draft === true) continue;
+      if (
+        latest === null &&
+        release.prerelease === false &&
+        typeof release.tag_name === 'string' &&
+        isAndroidTag(release.tag_name)
+      ) {
+        latest = parseApiRelease('FerricAndroid', release);
+      }
+      if (!Array.isArray(release.assets)) throw new Error('Invalid release assets');
+      for (const rawAsset of release.assets) {
+        const asset = record(rawAsset);
+        if (typeof asset.name !== 'string' || !/\.apk$/i.test(asset.name)) continue;
+        if (typeof asset.download_count !== 'number' || !Number.isSafeInteger(asset.download_count) || asset.download_count < 0) {
+          throw new Error('Invalid download count');
+        }
+        total += asset.download_count;
+      }
+    }
+    if (releases.length < 100) break;
+  }
+  if (!latest) throw new Error('No stable Ferric Android release found');
+  return { ...latest, downloads: total };
 }
 
 function parseHtmlAssetSizeMb(itemHtml: string): string | null {
@@ -275,7 +322,8 @@ function parseExpandedAssetsHtml(
   portableUrl: string | null;
   portableSizeMb: string | null;
 } {
-  const prefix = `/Raflyf/${repo}/releases/download/${encodeURIComponent(version)}/`;
+  const ghRepo = githubRepoName(repo);
+  const prefix = `/Raflyf/${ghRepo}/releases/download/${encodeURIComponent(version)}/`;
   const entries: { href: string; sizeMb: string | null }[] = [];
   const itemRegex = /<li\b[\s\S]*?<\/li>/gi;
 
@@ -299,8 +347,13 @@ function parseExpandedAssetsHtml(
     }
   }
 
-  const installer = entries.find(entry => /(?:setup|installer).*\.(?:msi|exe)$/i.test(entry.href));
-  const portable = entries.find(entry => /\.zip$/i.test(entry.href));
+  const installer = repo === 'FerricAndroid'
+    ? (entries.find(entry => /-arm64-v8a\.apk$/i.test(entry.href))
+      ?? entries.find(entry => /\.apk$/i.test(entry.href) && !/universal/i.test(entry.href)))
+    : entries.find(entry => /(?:setup|installer).*\.(?:msi|exe)$/i.test(entry.href));
+  const portable = repo === 'FerricAndroid'
+    ? entries.find(entry => /universal.*\.apk$/i.test(entry.href))
+    : entries.find(entry => /\.zip$/i.test(entry.href));
 
   const downloadUrl = installer ? safeDownloadUrl(repo, installer.href) : null;
   const portableUrl = portable ? safeDownloadUrl(repo, portable.href) : null;
@@ -314,34 +367,53 @@ function parseExpandedAssetsHtml(
 }
 
 async function fetchWebFallback(repo: ProductRepo, signal: AbortSignal): Promise<ReleasePayload> {
-  const latestRes = await fetch(`https://github.com/Raflyf/${repo}/releases/latest`, {
-    method: 'HEAD',
-    redirect: 'manual',
-    signal,
-    headers: { 'User-Agent': 'LivelyDesk-Release-Proxy' },
-  });
-  const location = latestRes.headers.get('location');
-  await latestRes.body?.cancel();
-  if (!location) throw new Error('Missing release redirect location');
+  const ghRepo = githubRepoName(repo);
+  let version: string;
 
-  const redirectUrl = new URL(location, 'https://github.com');
-  const expectedTagPrefix = `/Raflyf/${repo}/releases/tag/`;
-  if (
-    redirectUrl.protocol !== 'https:' ||
-    redirectUrl.port !== '' ||
-    redirectUrl.host !== 'github.com' ||
-    !redirectUrl.pathname.startsWith(expectedTagPrefix)
-  ) {
-    throw new Error('Unexpected release redirect location');
+  if (repo === 'FerricAndroid') {
+    const atomRes = await fetch(`https://github.com/Raflyf/${ghRepo}/releases.atom`, {
+      redirect: 'manual',
+      signal,
+      headers: { 'User-Agent': 'LivelyDesk-Release-Proxy' },
+    });
+    if (!atomRes.ok) {
+      await atomRes.body?.cancel();
+      throw new Error('Android releases feed HTTP ' + atomRes.status);
+    }
+    const feedXml = await readBoundedText(atomRes, MAX_RESPONSE_BYTES);
+    const tagMatch = /\/Raflyf\/Ferric\/releases\/tag\/(android-v[^"'<&\s?#]+)/.exec(feedXml);
+    if (!tagMatch) throw new Error('Missing Android release tag on GitHub');
+    version = validateTagName(decodeURIComponent(tagMatch[1]));
+  } else {
+    const latestRes = await fetch(`https://github.com/Raflyf/${ghRepo}/releases/latest`, {
+      method: 'HEAD',
+      redirect: 'manual',
+      signal,
+      headers: { 'User-Agent': 'LivelyDesk-Release-Proxy' },
+    });
+    const location = latestRes.headers.get('location');
+    await latestRes.body?.cancel();
+    if (!location) throw new Error('Missing release redirect location');
+
+    const redirectUrl = new URL(location, 'https://github.com');
+    const expectedTagPrefix = `/Raflyf/${ghRepo}/releases/tag/`;
+    if (
+      redirectUrl.protocol !== 'https:' ||
+      redirectUrl.port !== '' ||
+      redirectUrl.host !== 'github.com' ||
+      !redirectUrl.pathname.startsWith(expectedTagPrefix)
+    ) {
+      throw new Error('Unexpected release redirect location');
+    }
+    const rawTag = redirectUrl.pathname.slice(expectedTagPrefix.length);
+    if (!rawTag || rawTag.includes('/')) {
+      throw new Error('Unexpected release tag redirect');
+    }
+    version = validateTagName(decodeURIComponent(rawTag));
   }
-  const rawTag = redirectUrl.pathname.slice(expectedTagPrefix.length);
-  if (!rawTag || rawTag.includes('/')) {
-    throw new Error('Unexpected release tag redirect');
-  }
-  const version = validateTagName(decodeURIComponent(rawTag));
 
   const assetsRes = await fetch(
-    `https://github.com/Raflyf/${repo}/releases/expanded_assets/${encodeURIComponent(version)}`,
+    `https://github.com/Raflyf/${ghRepo}/releases/expanded_assets/${encodeURIComponent(version)}`,
     {
       redirect: 'manual',
       signal,
@@ -372,19 +444,25 @@ async function fetchReleaseWithBudget(repo: ProductRepo): Promise<FetchResult> {
 
   try {
     try {
-      const [latest, downloads] = await Promise.all([
-        githubJson(`https://api.github.com/repos/Raflyf/${repo}/releases/latest`, budgetController.signal).then(data =>
-          parseApiRelease(repo, data),
-        ),
-        sumDownloads(repo, budgetController.signal).catch(() => null),
-      ]);
-      const payload: ReleasePayload = { ...latest, downloads };
+      let payload: ReleasePayload;
+      if (repo === 'FerricAndroid') {
+        payload = await fetchAndroidApiRelease(budgetController.signal);
+      } else {
+        const ghRepo = githubRepoName(repo);
+        const [latest, downloads] = await Promise.all([
+          githubJson(`https://api.github.com/repos/Raflyf/${ghRepo}/releases/latest`, budgetController.signal).then(data =>
+            parseApiRelease(repo, data),
+          ),
+          sumDownloads(repo, budgetController.signal).catch(() => null),
+        ]);
+        payload = { ...latest, downloads };
+      }
       const hasAssets = payload.downloadUrl !== null || payload.portableUrl !== null;
       if (!hasAssets) {
         return { payload, cacheControl: 'no-store', memoryTtlMs: 0 };
       }
       const cacheControl =
-        downloads !== null
+        payload.downloads !== null
           ? 'public, max-age=120, s-maxage=300, stale-while-revalidate=1800'
           : 'public, max-age=60, s-maxage=180, stale-while-revalidate=600';
       return { payload, cacheControl, memoryTtlMs: MEMORY_TTL_MS };
