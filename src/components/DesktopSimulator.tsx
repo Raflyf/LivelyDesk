@@ -40,8 +40,8 @@ const IMAGE_MEDIA_MAP: Record<Exclude<SimulatorTabKey, 'desktop'>, {
     repoLink: 'https://github.com/Raflyf/Ferric',
   },
   ferricAndroid: {
-    src: '/images/opt/ferric-android-overview-1280-v1.webp',
-    srcSet: '/images/opt/ferric-android-overview-640-v1.webp 640w, /images/opt/ferric-android-overview-1280-v1.webp 1280w',
+    src: '/images/opt/ferric-android-overview-1280-v2.webp',
+    srcSet: '/images/opt/ferric-android-overview-640-v2.webp 640w, /images/opt/ferric-android-overview-1280-v2.webp 1280w',
     width: 1280,
     height: 720,
     repoLink: 'https://github.com/Raflyf/Ferric/tree/main/apps/ferric-android',

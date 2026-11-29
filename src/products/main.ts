@@ -1,5 +1,29 @@
 import '../docs/main.ts';
 import './products.css';
+import { loadRelease, type ProductRepo } from '../releases.ts';
+
+const ALLOWED_DOWNLOAD_REPOS = new Set<ProductRepo>([
+  'WallpaperLive',
+  'TransparentBar',
+  'Ferric',
+  'FerricAndroid',
+]);
+
+const downloadBtn = document.querySelector<HTMLAnchorElement>('.product-download[data-download-repo]');
+const repoAttr = downloadBtn?.dataset.downloadRepo as ProductRepo | undefined;
+if (downloadBtn && repoAttr && ALLOWED_DOWNLOAD_REPOS.has(repoAttr)) {
+  const controller = new AbortController();
+  window.addEventListener('pagehide', () => controller.abort(), { once: true });
+  loadRelease(repoAttr, controller.signal)
+    .then(release => {
+      if (release.downloadUrl) {
+        downloadBtn.href = release.downloadUrl;
+      }
+    })
+    .catch(() => {
+      // Keep fallback link to main #download hub on network or proxy failure.
+    });
+}
 
 const gallery = document.querySelector<HTMLElement>('[data-product-gallery]');
 if (gallery) {

@@ -18,7 +18,7 @@ export function renderPageMetadata({
   lang,
   paths,
   schema,
-  image = '/images/og-livelydesk-v5.jpg',
+  image = '/images/og-livelydesk-v6.jpg',
   imageAlt,
   imageWidth = 1200,
   imageHeight = 630,

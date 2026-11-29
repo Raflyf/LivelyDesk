@@ -15,7 +15,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
     releases.TransparentBar.status === 'unavailable' ||
     releases.Ferric.status === 'unavailable' ||
     releases.FerricAndroid.status === 'unavailable';
-  const androidVer = releases.FerricAndroid.version?.replace(/^android-/, '') ?? 'v0.1.0';
+  const androidVer = releases.FerricAndroid.version?.replace(/^android-/, '') ?? 'v0.1.1';
 
   return (
     <section className="relative pt-12 pb-16 md:pt-20 md:pb-24 px-4 sm:px-6 max-w-6xl mx-auto">
@@ -95,7 +95,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
               </a>{' '}
               ·{' '}
               <a
-                href="https://github.com/Raflyf/Ferric/releases/tag/android-v0.1.0"
+                href="https://github.com/Raflyf/Ferric/releases/tag/android-v0.1.1"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center pointer-coarse:min-h-11 underline text-accent-text"

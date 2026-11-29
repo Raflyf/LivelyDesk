@@ -381,32 +381,32 @@ export const products: Record<ProductSlug, Product> = {
   },
   'ferric-android': {
     name: 'Ferric Android',
-    version: '0.1.0',
+    version: '0.1.1',
     icon: '/icons/ferric.png',
     license: 'MIT',
     repository: 'https://github.com/Raflyf/Ferric',
     copy: {
       en: {
-        title: 'Ferric Android: Liquid Glass & Native Rust Oboe Music Player | LivelyDesk',
-        heading: 'Native Rust Oboe & AGSL Liquid Glass music player for Android',
-        description: 'Android 9+ companion music player in Jetpack Compose with single-pass AGSL Liquid Glass, pure-Rust Oboe audio engine, Spotify & YouTube Music sync, 3 widgets, and Ferric Connect E2EE.',
-        intro: 'Ferric Android pairs a Jetpack Compose interface and single-pass AGSL Liquid Glass optical lens effects with the same pure-Rust audio engine behind Ferric Desktop, outputting over Google Oboe (AAudio / OpenSL ES) and Media3 foreground sessions. Sign in and sync Spotify (Free & Premium), YouTube Music, or OpenSubsonic alongside local lossless libraries.',
+        title: 'Ferric Android: Liquid Glass, Share Studio & Rust Oboe Music Player | LivelyDesk',
+        heading: 'Native Rust Oboe, AGSL Liquid Glass & Share Studio for Android',
+        description: 'Android 9+ companion music player in Jetpack Compose with single-pass AGSL Liquid Glass, pure-Rust Oboe audio engine, H.264/AAC MP4 Share Studio, ML Kit 3D Posters, Spotify & YouTube Music sync, and 3 widgets.',
+        intro: 'Ferric Android pairs a Jetpack Compose interface and single-pass AGSL Liquid Glass optical lens effects with the same pure-Rust audio engine behind Ferric Desktop, outputting over Google Oboe (AAudio / OpenSL ES) and Media3 foreground sessions. Sign in and sync Spotify (Free & Premium), YouTube Music, or OpenSubsonic, normalize loudness with ReplayGain, and export lyric clips or 3D multi-card Posters in Share Studio.',
         boundary: 'Ferric Android is a client music player and library manager for Android 9+ (API 28+). No copyrighted audio files are bundled; local storage folders and optional streaming accounts belong strictly to the user.',
         guideSection: '',
         sections: [
           {
             id: 'features',
-            title: 'AGSL Liquid Glass, Oboe audio engine, and Spotify sync',
+            title: 'AGSL Liquid Glass, Share Studio, Oboe audio & Spotify sync',
             blocks: [
               {
                 kind: 'ul',
                 items: [
-                  'Unified Music Discovery & Playback: browse YouTube Music Home/Search/Smart Radio, sign in with Spotify (Free & Premium supported) or OpenSubsonic/Navidrome, and play offline cached or Scoped Storage (MediaStore + SAF) FLAC/ALAC/Opus/MP3 folders.',
-                  'Pure-Rust Oboe Engine (ferric_mobile_ffi): shared Symphonia, Opus, Rubato, and 10-band Biquad EQ pipeline bridged over JNI to Oboe (AAudio hardware path with OpenSL ES fallback), wrapped in AndroidX Media3 Foreground MediaSessionService for Lock Screen, Notification shade, and Bluetooth AVRCP controls.',
-                  'Single-pass AGSL RenderEffect Liquid Glass optics paired with AuroraBackdrop, four complete themes (Liquid Glass, AMOLED Black, Obsidian Studio, Warm Cream Light), and WCAG AA+ (>= 5.2:1) adaptive album-art accent derivation.',
+                  'Unified Music Discovery, ReplayGain & Personalized Radio: browse YouTube Music Home/Search/Smart Radio, sign in with Spotify (Free & Premium supported) or OpenSubsonic/Navidrome, normalize loudness automatically via YouTube Music loudnessDb & local REPLAYGAIN_TRACK_GAIN, and build personalized Up Next queues from search.',
+                  'Pure-Rust Oboe Engine (ferric_mobile_ffi) & Uniform Studio Equalizer: shared Symphonia, Opus, Rubato, and 10-band Biquad AutoEq pipeline bridged over JNI to Oboe (AAudio with OpenSL ES fallback), paired with AndroidX Media3 Foreground MediaSessionService and a fixed-height Studio Equalizer modal.',
+                  'Single-pass AGSL RenderEffect Liquid Glass optics paired with pre-warmed AuroraBackdrop & floating Navigation Pill live backdrop, four complete themes (Liquid Glass, AMOLED Black, Obsidian Studio, Warm Cream Light), and WCAG AA+ (>= 5.2:1) adaptive accents.',
+                  'Share Studio (Photo, Video MP4 & 3D Poster Studio): export crystal PNG lyric cards with Custom BG & outline watermark toggle, 10s-60s H.264/AAC .mp4 synced lyric videos (9:16 & 1:1 with live audio preview & 64-bar waveform scrubber), and 1-5 card 3D Posters with touch drag/pinch/rotate plus on-device ML Kit Subject Segmentation depth layering.',
                   'Three Home Screen App Widgets: Ferric Strip (4x1), Ferric Cover (2x2), and Ferric Glass (4x2) with a live FerricWidgetConfigActivity picker and full-res Album Art FileProvider pipeline.',
-                  'Ferric Connect: encrypted companion handoff to Ferric Desktop over local LAN Wi-Fi E2EE sockets or Cloud E2EE Relay paired via Reed-Solomon QR codes.',
-                  'Security & ABI compliance: saved tokens and cookies are encrypted inside hardware-backed Android Keystore (AES-256-GCM), all native .so targets verify 16 KB ELF page alignment, and official APKs ship keystore-signed.'
+                  'Ferric Connect & Security: encrypted LAN Wi-Fi / Cloud E2EE Relay handoff via Reed-Solomon QR codes, Android Keystore AES-256-GCM credential vault, 16 KB ELF page alignment, and keystore-signed APKs.'
                 ]
               },
               {
@@ -422,10 +422,10 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'ol',
                 items: [
-                  'Open the official android-v0.1.0 release and pick ferric-v0.1.0-android-arm64-v8a.apk (16.6 MB) for modern 64-bit Android phones (Android 9+ / API 28+), or ferric-v0.1.0-android-universal.apk (36.3 MB) if your device needs armeabi-v7a or x86_64.',
+                  'Open the official android-v0.1.1 release and pick ferric-v0.1.1-android-arm64-v8a.apk (28.2 MB) for modern 64-bit Android phones (Android 9+ / API 28+), or ferric-v0.1.1-android-universal.apk (78.1 MB) if your device needs armeabi-v7a or x86_64.',
                   'Compare your downloaded APK SHA-256 checksum against SHA256SUMS.txt on the release page.',
-                  'Open the APK on your phone, approve installation from your browser/file manager if prompted, and grant Notification + Audio access (Scoped Storage via MediaStore or Folder picker).',
-                  'Open the You Hub tab to sign in and sync Spotify or YouTube Music, tune Equalizer & Audio DSP, customize Theme Studio (Liquid Glass / AMOLED Black / Obsidian Studio / Warm Cream Light), or pair Ferric Connect with your Windows PC.',
+                  'Open the APK on your phone, approve installation from your browser/file manager if prompted, and grant Notification + Audio access (Scoped Storage via MediaStore or Folder picker). Note: upgrading from debug builds requires uninstalling the debug app once before installing a release-signed APK.',
+                  'Open the You Hub tab to sign in and sync Spotify or YouTube Music, open Studio Equalizer or Theme Studio, use Share from any playing track for Photo/Video/Poster export, or pair Ferric Connect with Windows.',
                   'Long-press your Android home screen and add Ferric Strip (4x1), Ferric Cover (2x2), or Ferric Glass (4x2).'
                 ]
               }
@@ -439,16 +439,16 @@ export const products: Record<ProductSlug, Product> = {
                 kind: 'table',
                 headings: ['Item', 'Specification'],
                 rows: [
-                  ['Minimum / Target OS', 'Android 9.0 (API 28) minimum; compiled against SDK 36, targeting Android 15 (targetSdk 35).'],
-                  ['arm64-v8a APK', 'ferric-v0.1.0-android-arm64-v8a.apk (16.6 MB, SHA-256 cf453d6f...7071b4). Recommended for modern 64-bit phones.'],
-                  ['Universal APK', 'ferric-v0.1.0-android-universal.apk (36.3 MB, SHA-256 2c4eba7d...272bf). Bundles arm64-v8a, armeabi-v7a, and x86_64.'],
+                  ['Minimum / Target OS', 'Android 9.0 (API 28) minimum; compiled against SDK 36, targeting Android 15 (targetSdk 35). AGSL Liquid Glass optics active on Android 13+.'],
+                  ['arm64-v8a APK', 'ferric-v0.1.1-android-arm64-v8a.apk (28.2 MB / 26.93 MiB, SHA-256 5966bc22...50a9c5). Recommended for modern 64-bit phones.'],
+                  ['Universal APK', 'ferric-v0.1.1-android-universal.apk (78.1 MB / 74.44 MiB, SHA-256 5a38ff18...3f7f4b6). Bundles arm64-v8a, armeabi-v7a, and x86_64.'],
                   ['16 KB Page Size', 'libferric_mobile_ffi.so verified 16 KB ELF aligned for Android 15+ devices on arm64-v8a and x86_64.'],
                   ['Keystore Certificate', 'Signed official release APK (CN=Rafly Firmansyah, OU=Ferric, O=LivelyDesk, C=ID · Cert SHA-256 04c02b35...7fc5d).']
                 ]
               },
               {
                 kind: 'p',
-                text: 'Ferric Android is verified in source across release-android.yml and actual Redmi/Android capture screenshots shown above. No fabricated RAM or battery benchmark numbers are claimed.'
+                text: 'Ferric Android v0.1.1 is verified across the release-android.yml workflow and actual Android device captures shown above. No fabricated RAM or battery benchmark numbers are claimed.'
               }
             ]
           },
@@ -459,7 +459,7 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'note',
                 title: 'Do I need root or Google Play Services?',
-                text: 'No. Ferric Android uses standard Android Media3, Oboe/AAudio, Scoped Storage (MediaStore + SAF), and Android Keystore hardware encryption without root access or mandatory proprietary billing SDKs.'
+                text: 'No. Ferric Android uses standard Android Media3, Oboe/AAudio, Scoped Storage (MediaStore + SAF), on-device ML Kit Subject Segmentation for optional Poster cutouts, and Android Keystore hardware encryption without root access.'
               },
               {
                 kind: 'note',
@@ -476,26 +476,26 @@ export const products: Record<ProductSlug, Product> = {
         ]
       },
       id: {
-        title: 'Ferric Android: Pemutar Musik Liquid Glass & Rust Oboe | LivelyDesk',
-        heading: 'Pemutar musik Android dengan AGSL Liquid Glass & engine Rust Oboe',
-        description: 'Aplikasi Android 9+ berantarmuka Jetpack Compose AGSL Liquid Glass, core audio Oboe murni Rust, sinkronisasi Spotify & YouTube Music, 3 widget layar utama, dan Ferric Connect E2EE.',
-        intro: 'Ferric Android memadukan antarmuka Jetpack Compose dengan efek lensa optik AGSL Liquid Glass satu lintasan di atas engine audio murni Rust yang sama dengan Ferric Desktop, berjalan melalui Google Oboe (AAudio / OpenSL ES) dan layanan Media3. Login dan sinkronkan Spotify (Free & Premium), YouTube Music, atau OpenSubsonic bersama folder lossless lokal.',
+        title: 'Ferric Android: Pemutar Musik Liquid Glass, Share Studio & Rust Oboe | LivelyDesk',
+        heading: 'Pemutar musik Android dengan AGSL Liquid Glass, Share Studio & Rust Oboe',
+        description: 'Aplikasi Android 9+ berantarmuka Jetpack Compose AGSL Liquid Glass, core audio Oboe murni Rust, Share Studio ekspor klip lirik MP4 H.264/AAC & Poster 3D ML Kit, sinkronisasi Spotify & YouTube Music, dan 3 widget.',
+        intro: 'Ferric Android memadukan antarmuka Jetpack Compose dan efek lensa optik AGSL Liquid Glass satu lintasan di atas engine audio murni Rust yang sama dengan Ferric Desktop, berjalan melalui Google Oboe (AAudio / OpenSL ES) dan layanan Media3. Login serta sinkronkan Spotify (Free & Premium), YouTube Music, atau OpenSubsonic, nikmati normalisasi ReplayGain, serta buat klip lirik MP4 dan Poster 3D multi-kartu lewat Share Studio.',
         boundary: 'Ferric Android adalah pemutar musik dan pengelola pustaka untuk Android 9+ (API 28+). Tidak ada berkas musik berhak cipta yang disertakan; folder lokal serta akun streaming opsional sepenuhnya milik pengguna.',
         guideSection: '',
         sections: [
           {
             id: 'features',
-            title: 'AGSL Liquid Glass, engine audio Oboe, dan sinkronisasi Spotify',
+            title: 'AGSL Liquid Glass, Share Studio, engine audio Oboe & sinkronisasi Spotify',
             blocks: [
               {
                 kind: 'ul',
                 items: [
-                  'Eksplorasi & Pemutaran Terpadu: jelajahi YouTube Music Home/Search/Smart Radio, masuk akun Spotify (mendukung Free & Premium) atau OpenSubsonic/Navidrome, serta putar koleksi offline maupun folder lokal FLAC/ALAC/Opus/MP3 lewat Scoped Storage (MediaStore + SAF).',
-                  'Engine Oboe murni Rust (ferric_mobile_ffi): pipeline Symphonia, Opus, Rubato, dan EQ parametrik 10-band terhubung via JNI ke Oboe (jalur hardware AAudio dengan fallback OpenSL ES), dibalut AndroidX Media3 Foreground MediaSessionService untuk layar kunci, notifikasi, dan kontrol Bluetooth.',
-                  'Efek AGSL RenderEffect Liquid Glass satu lintasan berpadu AuroraBackdrop, empat tema penuh (Liquid Glass, AMOLED Black, Obsidian Studio, Warm Cream Light), serta aksen adaptif sampul berstandar kontras WCAG AA+ (>= 5.2:1).',
-                  'Tiga Widget Layar Utama: Ferric Strip (4x1), Ferric Cover (2x2), dan Ferric Glass (4x2) lengkap dengan halaman konfigurasi langsung FerricWidgetConfigActivity dan FileProvider sampul album resolusi penuh.',
-                  'Ferric Connect: koneksi pendamping terenkripsi ke Ferric Desktop lewat jaringan Wi-Fi LAN E2EE maupun Cloud E2EE Relay menggunakan QR Code Reed-Solomon.',
-                  'Keamanan & Perataan 16 KB: token dan cookie akun dienkripsi via hardware Android Keystore (AES-256-GCM), seluruh pustaka native .so memenuhi perataan halaman 16 KB ELF, dan APK resmi ditandatangani keystore rilis.'
+                  'Eksplorasi Terpadu, ReplayGain & Radio Terpersonalisasi: jelajahi YouTube Music Home/Search/Smart Radio, masuk Spotify (mendukung Free & Premium) atau OpenSubsonic/Navidrome, samakan kenyaringan lewat loudnessDb & REPLAYGAIN_TRACK_GAIN, dan bangun antrean Up Next dari pemutaran pencarian.',
+                  'Engine Oboe murni Rust (ferric_mobile_ffi) & Studio Equalizer Konsisten: pipeline Symphonia, Opus, Rubato, dan EQ parametrik 10-band terhubung via JNI ke Oboe (jalur hardware AAudio dengan fallback OpenSL ES), dibalut AndroidX Media3 Foreground MediaSessionService dan modal Studio Equalizer tinggi tetap.',
+                  'Efek AGSL RenderEffect Liquid Glass satu lintasan dengan prapemanasan AuroraBackdrop & pill navigasi refraksi langsung, empat tema penuh (Liquid Glass, AMOLED Black, Obsidian Studio, Warm Cream Light), dan aksen WCAG AA+ (>= 5.2:1).',
+                  'Share Studio (Photo, Video MP4 & Poster Studio 3D): ekspor kartu lirik PNG dengan latar kustom & watermark luar kartu, video lirik H.264/AAC .mp4 berdurasi 10-60 dtk (rasio 9:16 & 1:1 lengkap dengan pratinjau audio langsung dan scrubber waveform 64-bar), serta kolase Poster 1-5 kartu dengan gestur cubit/putar dan segmentasi subjek ML Kit on-device.',
+                  'Tiga Widget Layar Utama: Ferric Strip (4x1), Ferric Cover (2x2), dan Ferric Glass (4x2) dengan halaman konfigurasi FerricWidgetConfigActivity dan FileProvider sampul album resolusi penuh.',
+                  'Ferric Connect & Keamanan: handoff terenkripsi via Wi-Fi LAN E2EE maupun Cloud E2EE Relay memakai QR Code Reed-Solomon, penyimpanan kredensial Android Keystore AES-256-GCM, perataan ELF 16 KB, dan APK bertanda tangan keystore resmi.'
                 ]
               },
               {
@@ -511,10 +511,10 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'ol',
                 items: [
-                  'Buka halaman rilis resmi android-v0.1.0 dan pilih ferric-v0.1.0-android-arm64-v8a.apk (16.6 MB) untuk mayoritas ponsel Android 64-bit modern (minimal Android 9 / API 28+), atau ferric-v0.1.0-android-universal.apk (36.3 MB) bila perangkat membutuhkan armeabi-v7a atau x86_64.',
+                  'Buka halaman rilis resmi android-v0.1.1 dan pilih ferric-v0.1.1-android-arm64-v8a.apk (28.2 MB) untuk mayoritas ponsel Android 64-bit modern (minimal Android 9 / API 28+), atau ferric-v0.1.1-android-universal.apk (78.1 MB) bila perangkat membutuhkan armeabi-v7a atau x86_64.',
                   'Verifikasi hash SHA-256 APK yang Anda unduh terhadap SHA256SUMS.txt pada halaman rilis.',
-                  'Buka berkas APK di ponsel, izinkan pemasangan aplikasi dari sumber browser/file manager jika diminta, lalu berikan izin Notifikasi serta akses Audio (Scoped Storage via MediaStore atau Folder picker).',
-                  'Buka tab You untuk login dan sinkronisasi Spotify atau YouTube Music, atur Equalizer & Audio DSP, pilih tema di Theme Studio (Liquid Glass / AMOLED Black / Obsidian Studio / Warm Cream Light), atau pasangkan Ferric Connect ke PC Windows Anda.',
+                  'Buka berkas APK di ponsel, izinkan pemasangan aplikasi dari sumber browser/file manager jika diminta, lalu berikan izin Notifikasi serta akses Audio (Scoped Storage via MediaStore atau Folder picker). Catatan: upgrade dari build debug mengharuskan uninstall versi debug sekali sebelum memasang APK rilis bertanda tangan.',
+                  'Buka tab You untuk login dan sinkronisasi Spotify atau YouTube Music, buka Studio Equalizer atau Theme Studio, akses Share dari lagu aktif untuk membuat Video MP4 / Poster 3D, atau pasangkan Ferric Connect ke PC Windows.',
                   'Tekan tahan layar utama Android untuk menambahkan widget Ferric Strip (4x1), Ferric Cover (2x2), atau Ferric Glass (4x2).'
                 ]
               }
@@ -528,16 +528,16 @@ export const products: Record<ProductSlug, Product> = {
                 kind: 'table',
                 headings: ['Bagian', 'Spesifikasi'],
                 rows: [
-                  ['OS Minimum / Target', 'Minimum Android 9.0 (API 28); dikompilasi dengan SDK 36, target Android 15 (targetSdk 35).'],
-                  ['APK arm64-v8a', 'ferric-v0.1.0-android-arm64-v8a.apk (16.6 MB, SHA-256 cf453d6f...7071b4). Disarankan untuk mayoritas HP 64-bit.'],
-                  ['APK Universal', 'ferric-v0.1.0-android-universal.apk (36.3 MB, SHA-256 2c4eba7d...272bf). Memuat arm64-v8a, armeabi-v7a, dan x86_64.'],
+                  ['OS Minimum / Target', 'Minimum Android 9.0 (API 28); dikompilasi dengan SDK 36, target Android 15 (targetSdk 35). Optik AGSL Liquid Glass aktif di Android 13+.'],
+                  ['APK arm64-v8a', 'ferric-v0.1.1-android-arm64-v8a.apk (28.2 MB / 26.93 MiB, SHA-256 5966bc22...50a9c5). Disarankan untuk mayoritas HP 64-bit.'],
+                  ['APK Universal', 'ferric-v0.1.1-android-universal.apk (78.1 MB / 74.44 MiB, SHA-256 5a38ff18...3f7f4b6). Memuat arm64-v8a, armeabi-v7a, dan x86_64.'],
                   ['Page Alignment 16 KB', 'libferric_mobile_ffi.so terverifikasi selaras halaman ELF 16 KB untuk Android 15+ pada arm64-v8a dan x86_64.'],
                   ['Sertifikat Keystore', 'APK rilis resmi bertanda tangan digital (CN=Rafly Firmansyah, OU=Ferric, O=LivelyDesk, C=ID · SHA-256 04c02b35...7fc5d).']
                 ]
               },
               {
                 kind: 'p',
-                text: 'Spesifikasi Ferric Android diverifikasi langsung dari repositori, alur build release-android.yml, serta tangkapan layar asli perangkat di atas tanpa angka benchmark sintetis.'
+                text: 'Spesifikasi Ferric Android v0.1.1 diverifikasi langsung dari repositori, alur build release-android.yml, serta tangkapan layar asli perangkat di atas tanpa angka benchmark sintetis.'
               }
             ]
           },
@@ -548,7 +548,7 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'note',
                 title: 'Apakah memerlukan root atau Google Play Services?',
-                text: 'Tidak. Ferric Android memanfaatkan Android Media3, Oboe/AAudio, Scoped Storage (MediaStore + SAF), dan enkripsi hardware Android Keystore standar tanpa memerlukan akses root.'
+                text: 'Tidak. Ferric Android memanfaatkan Android Media3, Oboe/AAudio, Scoped Storage (MediaStore + SAF), segmentasi subjek ML Kit on-device untuk Poster, serta enkripsi hardware Android Keystore standar tanpa memerlukan akses root.'
               },
               {
                 kind: 'note',

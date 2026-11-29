@@ -110,41 +110,41 @@ function getFerricAndroidGallery(id: boolean): GalleryShot[] {
         id: 'overview',
         label: 'Ringkasan 3 Layar',
         base: 'ferric-android-overview',
-        version: 'v1',
+        version: 'v2',
         width: 1280,
         height: 720,
-        caption: 'Tampilan 3 layar Ferric Android v0.1.0 di ponsel: Home discovery, Full Player OGG 48.0 kHz, dan You Hub dengan sinkronisasi Spotify serta Ferric Connect.',
-        alt: 'Tampilan komposit tiga layar Ferric Android v0.1.0 menampilkan Home, Full Player, dan tab You',
+        caption: 'Tampilan 3 layar Ferric Android v0.1.1 di ponsel: Home discovery berpill Liquid Glass, Full Player OGG 48.0 kHz, dan Share Studio ekspor klip lirik MP4 H.264/AAC.',
+        alt: 'Tampilan komposit tiga layar Ferric Android v0.1.1 menampilkan Home, Full Player, dan Share Studio',
       },
       {
         id: 'home',
         label: 'Home & Discovery',
         base: 'ferric-android-home',
-        version: 'v1',
+        version: 'v2',
         width: 1280,
         height: 720,
-        caption: 'Layar Home Ferric Android v0.1.0 dengan kartu glass adaptif, chip suasana, Quick picks, Your go-tos, dan navigation dock melayang Liquid Glass.',
-        alt: 'Layar Home Ferric Android v0.1.0 dengan kartu Quick picks dan navigation dock Liquid Glass',
+        caption: 'Layar Home Ferric Android v0.1.1 dengan kartu glass adaptif, chip suasana, Quick picks, Radio terpersonalisasi Your go-tos, dan navigation dock melayang Liquid Glass.',
+        alt: 'Layar Home Ferric Android v0.1.1 dengan kartu Quick picks dan navigation dock Liquid Glass',
       },
       {
-        id: 'player',
-        label: 'Full Player (Oboe)',
-        base: 'ferric-android-player',
-        version: 'v1',
+        id: 'share',
+        label: 'Share Studio (MP4 & Poster)',
+        base: 'ferric-android-share',
+        version: 'v2',
         width: 1280,
         height: 720,
-        caption: 'Layar Full Player dengan switch Audio/Video, pill output perangkat (Phone Speaker), badge OGG 48.0 kHz, kontrol kecepatan 1x, lirik, EQ, dan Ferric Connect.',
-        alt: 'Layar Full Player Ferric Android v0.1.0 menampilkan sampul album, kontrol pemutaran, dan badge OGG 48.0 kHz',
+        caption: 'Share Studio baru di v0.1.1 (Photo | Video | Poster): pratinjau kartu Liquid Glass langsung dengan audio, ekspor MP4 9:16 & 1:1, watermark luar kartu, latar kustom, dan Poster 3D segmentasi ML Kit.',
+        alt: 'Layar Lyric Video Share Studio Ferric Android v0.1.1 mode Video 9:16 dengan kartu lirik transparan dan kontrol ekspor MP4',
       },
       {
         id: 'you',
         label: 'You Hub & Sync',
         base: 'ferric-android-you',
-        version: 'v1',
+        version: 'v2',
         width: 1280,
         height: 720,
-        caption: 'Tab You di Ferric Android v0.1.0: kartu login YouTube Music & Spotify tersinkron, OpenSubsonic/Navidrome, Ferric Connect Cloud E2EE, EQ & DSP, serta Theme Studio.',
-        alt: 'Tab You Ferric Android v0.1.0 menampilkan status akun Spotify tersinkron, OpenSubsonic, Ferric Connect, dan Theme Studio',
+        caption: 'Tab You di Ferric Android v0.1.1: kartu login YouTube Music & Spotify tersinkron, OpenSubsonic/Navidrome, Ferric Connect Cloud E2EE, Studio Equalizer & DSP, serta Theme Studio.',
+        alt: 'Tab You Ferric Android v0.1.1 menampilkan status akun Spotify tersinkron, OpenSubsonic, Ferric Connect, Studio Equalizer, dan Theme Studio',
       },
     ];
   }
@@ -153,41 +153,41 @@ function getFerricAndroidGallery(id: boolean): GalleryShot[] {
       id: 'overview',
       label: '3-Screen Overview',
       base: 'ferric-android-overview',
-      version: 'v1',
+      version: 'v2',
       width: 1280,
       height: 720,
-      caption: 'Ferric Android v0.1.0 running across Home discovery, OGG 48.0 kHz Full Player, and You Hub with Spotify sync and Ferric Connect.',
-      alt: 'Three-screen composite view of Ferric Android v0.1.0 showing Home, Full Player, and You Hub',
+      caption: 'Ferric Android v0.1.1 running across Home discovery, OGG 48.0 kHz Full Player, and Share Studio H.264/AAC MP4 lyric video export.',
+      alt: 'Three-screen composite view of Ferric Android v0.1.1 showing Home, Full Player, and Share Studio',
     },
     {
       id: 'home',
       label: 'Home & Discovery',
       base: 'ferric-android-home',
-      version: 'v1',
+      version: 'v2',
       width: 1280,
       height: 720,
-      caption: 'Ferric Android v0.1.0 Home screen with artwork-tinted glass cards, mood pills, Quick picks, Your go-tos, and floating Liquid Glass navigation dock.',
-      alt: 'Ferric Android v0.1.0 Home screen showing Quick picks and floating Liquid Glass dock',
+      caption: 'Ferric Android v0.1.1 Home screen with artwork-tinted glass cards, mood pills, Quick picks, habit-weighted Your go-tos radio, and floating Liquid Glass navigation dock.',
+      alt: 'Ferric Android v0.1.1 Home screen showing Quick picks and floating Liquid Glass dock',
     },
     {
-      id: 'player',
-      label: 'Full Player (Oboe)',
-      base: 'ferric-android-player',
-      version: 'v1',
+      id: 'share',
+      label: 'Share Studio (MP4 & Poster)',
+      base: 'ferric-android-share',
+      version: 'v2',
       width: 1280,
       height: 720,
-      caption: 'Full Player screen featuring Audio/Video toggle, live Phone Speaker output pill, OGG 48.0 kHz format indicator, 1x speed, lyrics, EQ, and Ferric Connect actions.',
-      alt: 'Ferric Android v0.1.0 Full Player showing album cover, playback controls, and OGG 48.0 kHz format pill',
+      caption: 'New Share Studio in v0.1.1 (Photo | Video | Poster): live optical Liquid Glass card preview with real audio playback, 9:16 & 1:1 H.264 MP4 export, custom BG, watermark toggle, and 3D Posters.',
+      alt: 'Ferric Android v0.1.1 Lyric Video Share Studio in 9:16 Video mode showing translucent lyric card and MP4 export controls',
     },
     {
       id: 'you',
       label: 'You Hub & Sync',
       base: 'ferric-android-you',
-      version: 'v1',
+      version: 'v2',
       width: 1280,
       height: 720,
-      caption: 'You Hub in Ferric Android v0.1.0: YouTube Music & Spotify account sync cards, OpenSubsonic/Navidrome, Ferric Connect Cloud E2EE, Equalizer & Audio DSP, and Theme Studio.',
-      alt: 'Ferric Android v0.1.0 You Hub showing synced Spotify account card, OpenSubsonic, Ferric Connect, and Theme Studio',
+      caption: 'You Hub in Ferric Android v0.1.1: YouTube Music & Spotify account sync cards, OpenSubsonic/Navidrome, Ferric Connect Cloud E2EE, Equalizer & Audio DSP, and Theme Studio.',
+      alt: 'Ferric Android v0.1.1 You Hub showing synced Spotify account card, OpenSubsonic, Ferric Connect, Equalizer, and Theme Studio',
     },
   ];
 }
@@ -280,7 +280,7 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
     : slug === 'ferric'
       ? siteOrigin + '/images/opt/ferric-home-1280-v3.webp'
       : slug === 'ferric-android'
-        ? siteOrigin + '/images/opt/ferric-android-overview-1280-v1.webp'
+        ? siteOrigin + '/images/opt/ferric-android-overview-1280-v2.webp'
         : siteOrigin + '/images/opt/desktop-preview-1200-v3.webp';
   const appCategory = slug === 'ferric' || slug === 'ferric-android' ? 'MultimediaApplication' : 'UtilitiesApplication';
   const operatingSystem = slug === 'ferric-android' ? 'Android 9+ (API 28+)' : 'Windows 10, Windows 11 (x64)';
@@ -307,7 +307,7 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
     : slug === 'ferric'
       ? '/images/og-ferric-v5.jpg'
       : slug === 'ferric-android'
-        ? '/images/og-ferric-android-v1.jpg'
+        ? '/images/og-ferric-android-v2.jpg'
         : '/images/og-transparentbar-v2.jpg';
   const ogImageAlt = slug === 'wallpaperlive'
     ? (id
@@ -319,8 +319,8 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
           : 'Ferric - Native Rust music player for Windows 10 & 11 with Spotify login, library sync, synced lyrics, and Acrylic')
       : slug === 'ferric-android'
         ? (id
-            ? 'Ferric Android - Pemutar musik Android 9+ dengan AGSL Liquid Glass, Oboe murni Rust, dan sinkronisasi Spotify'
-            : 'Ferric Android - Android 9+ music player with AGSL Liquid Glass, pure-Rust Oboe engine, and Spotify sync')
+            ? 'Ferric Android - Pemutar musik Android 9+ dengan AGSL Liquid Glass, Share Studio MP4, Oboe murni Rust, dan sinkronisasi Spotify'
+            : 'Ferric Android - Android 9+ music player with AGSL Liquid Glass, MP4 Share Studio, pure-Rust Oboe engine, and Spotify sync')
         : (id
             ? 'TransparentBar - Taskbar transparan ringan 0.2 MB untuk Windows 10 & 11'
             : 'TransparentBar - Lightweight 0.2 MB transparent taskbar for Windows 10 & 11');
@@ -450,8 +450,8 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
           : 'Ferric does not collect or transmit telemetry, analytics, or local library paths to developer servers. Your SQLite database, caches, and settings stay locally under %LOCALAPPDATA%\\LivelyDesk\\Ferric with saved account credentials encrypted using Windows DPAPI. On startup, Ferric checks api.github.com for releases (opt-out in Settings > About) and loads Home shelves from music.youtube.com plus artwork CDNs (and Spotify Pathfinder when signed in to Spotify). On-demand playback uses www.youtube.com / *.googlevideo.com, lyrics query lrclib.net / api.lyrics.ovh when no local lyrics exist, while Google/Spotify/Subsonic sign-in, local Discord IPC, and Connect LAN UDP 43821 operate strictly on user action.')
       : slug === 'ferric-android'
         ? (id
-            ? 'Ferric Android tidak mengumpulkan atau mengirim telemetri maupun analitik ke server pengembang. Database pustaka lokal, cache audio offline, serta pengaturan disimpan di direktori privat aplikasi dengan enkripsi token akun memakai Android Keystore hardware (AES-256-GCM) dan akses folder lokal mengikuti Scoped Storage (MediaStore & SAF). Koneksi eksternal hanya menuju layanan pilihan Anda (YouTube Music, Spotify, OpenSubsonic, LRCLIB) atau sesi terenkripsi Ferric Connect E2EE.'
-            : 'Ferric Android collects and transmits zero analytics or telemetry to developer servers. Your SQLite library, offline cache, and settings stay in app-private storage, with account credentials encrypted inside hardware-backed Android Keystore (AES-256-GCM) and local folders accessed exclusively through Scoped Storage (MediaStore and SAF). Network traffic connects only to services you configure (YouTube Music, Spotify, OpenSubsonic, LRCLIB) or user-initiated Ferric Connect E2EE handoff.')
+            ? 'Ferric Android tidak mengumpulkan atau mengirim telemetri maupun analitik ke server pengembang. Database pustaka lokal, cache audio offline, serta pengaturan disimpan di direktori privat aplikasi dengan enkripsi token akun memakai Android Keystore hardware (AES-256-GCM) dan akses folder lokal mengikuti Scoped Storage (MediaStore & SAF). Segmentasi subjek ML Kit untuk Poster berjalan lokal di perangkat (offline) dan ekspor Photo/Video/Poster disimpan ke perangkat hanya atas tindakan pengguna. Koneksi eksternal hanya menuju layanan pilihan Anda (YouTube Music, Spotify, OpenSubsonic, LRCLIB) atau sesi terenkripsi Ferric Connect E2EE.'
+            : 'Ferric Android collects and transmits zero analytics or telemetry to developer servers. Your SQLite library, offline cache, and settings stay in app-private storage, with account credentials encrypted inside hardware-backed Android Keystore (AES-256-GCM) and local folders accessed exclusively through Scoped Storage (MediaStore and SAF). ML Kit Subject Segmentation for Posters executes strictly on-device, and Share Studio exports save locally only on user action. Network traffic connects only to services you configure (YouTube Music, Spotify, OpenSubsonic, LRCLIB) or user-initiated Ferric Connect E2EE handoff.')
         : (id
             ? 'TransparentBar tidak mengumpulkan atau mengirim data pribadi, telemetri, atau tangkapan layar ke server pengembang. Preferensi tersimpan lokal di HKCU\\Software\\TransparentBar (termasuk CheckUpdatesAtStartup) dan log startup terpangkas otomatis di %LOCALAPPDATA%\\TransparentBar\\startup.log. Sampel tepi layar konektor hanya diproses di memori. Cek pembaruan hanya mengirim permintaan HTTPS baca-saja ke github.com dan api.github.com untuk membandingkan tag rilis.'
             : 'TransparentBar does not collect or transmit personal data, telemetry, or screen captures to developer servers. Preferences stay locally under HKCU\\Software\\TransparentBar (including CheckUpdatesAtStartup) and auto-trimmed startup diagnostics under %LOCALAPPDATA%\\TransparentBar\\startup.log. Connector edge samples remain in memory only. Update checks send only read-only HTTPS requests to github.com and api.github.com to compare release tags.');
@@ -483,12 +483,20 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
     ? (id ? 'Verifikasi APK' : 'APK verification')
     : (id ? 'Verifikasi rilis' : 'Release verification');
 
+  const downloadRepoMap: Record<ProductSlug, string> = {
+    wallpaperlive: 'WallpaperLive',
+    transparentbar: 'TransparentBar',
+    ferric: 'Ferric',
+    'ferric-android': 'FerricAndroid',
+  };
+  const fallbackDownloadHref = home + '#download';
+
   const body = '<a class="docs-skip" href="#docs-main">' + escapeHtml(id ? 'Langsung ke isi' : 'Skip to content') + '</a>' + renderSiteHeader(lang, paths) +
     '<main id="docs-main" tabindex="-1" class="product-page">' +
     '<nav class="docs-breadcrumbs" aria-label="' + escapeHtml(id ? 'Jejak navigasi' : 'Breadcrumb') + '"><a href="' + escapeHtml(home) + '">LivelyDesk</a><span aria-hidden="true">/</span><span aria-current="page">' + escapeHtml(product.name) + '</span></nav>' +
     '<div class="product-intro hero-line"><div><p class="product-name">' + escapeHtml(product.name) + '</p><h1>' + escapeHtml(copy.heading) + '</h1><p>' + escapeHtml(copy.intro) + '</p></div><img class="product-page-icon" src="' + escapeHtml(iconWebp) + '" alt="" width="128" height="128" decoding="async" /></div>' +
     '<p class="product-license">' + escapeHtml(platformSummary) + ' · ' + escapeHtml(id ? 'Gratis' : 'Free') + ' · ' + escapeHtml(product.license) + '</p>' +
-    '<div class="product-actions"><a class="product-download motion-button" href="' + escapeHtml(releaseUrl) + '">' + escapeHtml((id ? 'Unduh ' : 'Download ') + product.name) + '</a><a href="' + escapeHtml(guideHref) + '">' + escapeHtml(guideActionLabel) + '</a><a href="' + escapeHtml(slug === 'ferric-android' ? product.repository + '/tree/main/apps/ferric-android' : product.repository) + '">GitHub</a></div>' +
+    '<div class="product-actions"><a class="product-download motion-button" href="' + escapeHtml(fallbackDownloadHref) + '" data-download-repo="' + escapeHtml(downloadRepoMap[slug]) + '">' + escapeHtml((id ? 'Unduh ' : 'Download ') + product.name) + '</a><a href="' + escapeHtml(guideHref) + '">' + escapeHtml(guideActionLabel) + '</a><a href="' + escapeHtml(slug === 'ferric-android' ? product.repository + '/tree/main/apps/ferric-android' : product.repository) + '">GitHub</a></div>' +
     '<div data-reveal role="note" class="docs-note"><p>' + escapeHtml(copy.boundary) + '</p><p>' + escapeHtml(noteSecurity) + ' <a href="#code-signing-policy">' + escapeHtml(codeSigningLabel) + '</a>.</p></div>' +
     '<nav data-reveal class="product-contents" aria-label="' + escapeHtml(id ? 'Pada halaman ini' : 'On this page') + '">' + copy.sections.map(section => '<a href="#' + escapeHtml(section.id) + '">' + escapeHtml(section.title) + '</a>').join('') + '<a href="#code-signing-policy">' + escapeHtml(codeSigningLabel) + '</a><a href="#privacy-policy">' + escapeHtml(privacyHeading) + '</a></nav>' +
     previewBlock +
