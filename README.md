@@ -103,9 +103,9 @@ The Performance section pairs an interactive before/after 4K GPU cache compariso
 - **Smooth scrolling:** Lenis smooths wheel input and section navigation while keeping touch scrolling native. Its frame loop runs only during input/inertia and suspends when idle or hidden.
 - **Light and dark themes:** Navbar switch keeps Cream `#F3EEE3`, Ink Black `#111111`, and Burnt Orange `#D9541E`. Dark is the default; an explicitly saved light theme is preserved when browser storage is available.
 - **Official product icons:** Official WallpaperLive, TransparentBar, and Ferric icons are bundled unchanged in WebP (`128`/`256`) and PNG, keeping their original colors and proportions. See [icon sources](<docs/assets-sources/icons-SOURCES.md>).
-- **Bilingual Support (ID / EN):** Indonesian and English have separate static URLs for Home, all three product pages, and the User Guide.
-- **Shared release metadata:** Hero versions and all three Download Hub cards use the `/api/releases` proxy (with direct `api.github.com` fallback) on page load, excluding drafts and prereleases and linking directly to `.msi`, `.zip`, and `SHA256SUMS.txt` assets.
-- **Support options:** Separate [Yapp](https://yapp.ink/raflyf) and [Saweria](https://saweria.co/BuyMatcha) cards inside a shared frame supporting all three apps equally.
+- **Bilingual Support (ID / EN):** Indonesian and English have separate static URLs for Home, all four product pages, and the User Guide.
+- **Shared release metadata:** Hero versions and all four Download Hub cards use the `/api/releases` proxy (with direct `api.github.com` fallback) on page load, excluding drafts and prereleases and linking directly to `.msi`, `.zip`, `.apk`, and `SHA256SUMS.txt` assets.
+- **Support options:** Separate [Yapp](https://yapp.ink/raflyf) and [Saweria](https://saweria.co/BuyMatcha) cards inside a shared frame supporting all four apps equally.
 
 ---
 
@@ -134,9 +134,9 @@ The [LivelyDesk mark](<public/favicon.svg>) uses layered desktop panels, copper-
 
 ## Documentation
 
-The [English guide](https://livelydesk.vercel.app/doc) and [Indonesian guide](https://livelydesk.vercel.app/doc/id) cover installation, local media, playback, taskbar controls, Ferric dual-deck audio/EQ/lyrics/themes, updates, data handling, and troubleshooting across all three applications.
+The [English guide](https://livelydesk.vercel.app/doc) and [Indonesian guide](https://livelydesk.vercel.app/doc/id) cover installation, local media, playback, taskbar controls, Ferric Desktop & Android (`v0.1.4`) features, Share Studio, TOFU Connect, updates, data handling, and troubleshooting across all four applications.
 
-[Guide content](<src/docs/content.ts>) records the upstream README references in `docSources` (`WallpaperLive`, `TransparentBar`, and `Ferric`). Update both languages together when upstream instructions change. Vite renders static HTML at build time using [the documentation renderer](<src/docs/render.ts>) and [the product page renderer](<src/products/render.ts>); content stays readable without JavaScript.
+[Guide content](<src/docs/content.ts>) records the upstream README references in `docSources` (`WallpaperLive`, `TransparentBar`, and `Ferric` covering both Windows Desktop and `apps/ferric-android`). Update both languages together when upstream instructions change. Vite renders static HTML at build time using [the documentation renderer](<src/docs/render.ts>) and [the product page renderer](<src/products/render.ts>); content stays readable without JavaScript.
 
 ---
 
@@ -192,7 +192,7 @@ npm run build
 
 ## Support
 
-WallpaperLive, TransparentBar, and Ferric are free, open-source Windows apps.
+WallpaperLive, TransparentBar, Ferric, and Ferric Android are free, open-source Windows and Android apps.
 
 If you find these projects helpful, consider supporting their ongoing development:
 
@@ -230,7 +230,7 @@ WallpaperLive, TransparentBar, Ferric Desktop, Ferric Android, and the LivelyDes
 
 - **WallpaperLive:** Settings, library entries, thumbnails, and cached SDR media copies stay locally under `%LOCALAPPDATA%\WallpaperLive`. Update checks send a single read-only HTTPS `GET` to `https://api.github.com/repos/Raflyf/WallpaperLive/releases/latest` (`User-Agent: WallpaperLive/<version>`, no cookies or auth). Confirmed updates and the pinned `libmpv` decoder download only from GitHub hosts with SHA-256 verification. See [WallpaperLive Privacy policy](https://github.com/Raflyf/WallpaperLive#privacy-policy).
 - **TransparentBar:** Preferences (`TaskbarConnector`, `TaskbarPattern`, `ReduceMotion`, `CheckUpdatesAtStartup`) stay locally under `HKCU\Software\TransparentBar`, optional sign-in startup under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, and auto-trimmed diagnostics under `%LOCALAPPDATA%\TransparentBar\startup.log`. Connector screen samples remain strictly in memory. Update checks send read-only HTTPS requests to `github.com` / `api.github.com`. See [TransparentBar Privacy policy](https://github.com/Raflyf/TransparentBar#privacy-policy).
-- **Ferric (Windows):** Your SQLite library, settings, cached artwork, and stream cache stay locally under `%LOCALAPPDATA%\LivelyDesk\Ferric`, with saved account tokens, cookies, and server passwords encrypted at rest via Windows DPAPI (`CryptProtectData`). Startup update checks (`api.github.com/repos/Raflyf/Ferric/releases/latest`) can be toggled off in **Settings > About**; updates download only after clicking **Update Now** and verify against `SHA256SUMS.txt`. Home discovery queries `music.youtube.com` and cover CDNs (plus Spotify Pathfinder when signed in to Spotify). On-demand playback resolves via `www.youtube.com` / `*.googlevideo.com`, lyrics fall back to `lrclib.net` / `api.lyrics.ovh` when no local lyrics exist, while Google/Spotify/OpenSubsonic login, local Discord IPC (`\\.\pipe\discord-ipc-0..9`), and Connect LAN UDP `43821` run strictly on user action. See [Ferric Privacy policy](https://github.com/Raflyf/Ferric#privacy-policy).
+- **Ferric (Windows):** Your SQLite library, settings, cached artwork, and stream cache stay locally under `%LOCALAPPDATA%\LivelyDesk\Ferric`, with saved account tokens, cookies, and server passwords encrypted at rest via Windows DPAPI (`CryptProtectData`) and per-device Connect X25519 keys isolated via TOFU approval. Startup update checks (`api.github.com/repos/Raflyf/Ferric/releases/latest`) can be toggled off in **Settings > About**; updates download only after clicking **Update Now** and verify against `SHA256SUMS.txt`. Home discovery queries `music.youtube.com` and cover CDNs (plus Spotify Pathfinder when signed in to Spotify). On-demand playback resolves via `www.youtube.com` / `*.googlevideo.com`, lyrics fall back to `lrclib.net` / `api.lyrics.ovh` when no local lyrics exist, while Google/Spotify/OpenSubsonic login, local Discord IPC (`\\.\pipe\discord-ipc-0..9`), and Ferric Connect (LAN UDP `43821` & Cloud E2EE Relay, controlled via persistent `Connect On / Off`) run strictly on user action. See [Ferric Privacy policy](https://github.com/Raflyf/Ferric#privacy-policy).
 - **Ferric Android:** Your SQLite library, offline cache, and preferences remain inside app-private Android storage, with account credentials sealed inside hardware-backed Android Keystore (`AES-256-GCM`) and local media accessed via Android Scoped Storage (`MediaStore` + SAF `content://` URIs). On-device ML Kit Subject Segmentation for Posters runs locally without cloud uploads, and Share Studio exports save on user action. Outbound traffic connects only to user-configured sources (`YouTube Music`, `Spotify`, `OpenSubsonic`, `LRCLIB`) or user-initiated Ferric Connect E2EE handoff.
 - **LivelyDesk website:** Static web portal deployed on Vercel without user accounts, analytics scripts, or tracking cookies. Browser `localStorage` stores only theme, language, and short-lived public release metadata cache, while `/api/releases` fetches public GitHub release metadata from `api.github.com`.
 

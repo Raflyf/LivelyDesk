@@ -99,7 +99,7 @@ export const localeEn: Translation = {
     items: {
       f1Title: "GPU-Accelerated 4K Cache & 5 Quality Tiers",
       f1Desc: "Oversized SDR videos play immediately while a background worker encodes display-sized H.264/AAC cache copies via NVENC, AMF, or Quick Sync (with multi-thread libx264 CPU fallback). Pick Native, High, Optimize, Medium, or Low and target Auto, dedicated, or integrated GPU.",
-      f1Tags: ["NVENC / AMF / QSV", "d3d11va-copy", "libx264 CPU fallback", "5 Quality presets"],
+      f1Tags: ["NVENC / AMF / QSV", "libmpv D3D11VA", "libx264 CPU fallback", "5 Quality presets"],
       f2Title: "Spotify Library Sync, Dual-Deck EQ & Fullscreen Lyrics",
       f2Desc: "Sign in and sync your Spotify library & playlists (Free & Premium) right inside Ferric alongside local lossless folders (FLAC/ALAC/Opus/MP3) and YouTube Music, powered by a DirectX 11 Rust shell with 0-12 s Automix crossfade, 24 AutoEq profiles, Fullscreen Synced Lyrics, Windows 11 Acrylic, and SMTC.",
       f2Tags: ["Spotify Library Sync", "Dual-Deck Crossfade", "10-Band AutoEq", "Windows 11 SMTC"],

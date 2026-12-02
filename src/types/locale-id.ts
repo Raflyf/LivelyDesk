@@ -99,7 +99,7 @@ export const localeId: Translation = {
     items: {
       f1Title: "Cache 4K Akselerasi GPU & 5 Preset Kualitas",
       f1Desc: "Video SDR beresolusi tinggi langsung diputar sementara worker latar menyandikan salinan cache ukuran layar via NVENC, AMF, atau Quick Sync (dengan fallback CPU libx264 multi-thread). Pilih Native, High, Optimize, Medium, atau Low serta preferensi GPU.",
-      f1Tags: ["NVENC / AMF / QSV", "d3d11va-copy", "Fallback libx264 CPU", "5 Preset Quality"],
+      f1Tags: ["NVENC / AMF / QSV", "libmpv D3D11VA", "Fallback libx264 CPU", "5 Preset Quality"],
       f2Title: "Sinkronisasi Library Spotify, EQ Dual-Deck & Lirik Fullscreen",
       f2Desc: "Login dan sinkronkan library & playlist Spotify Anda (Free & Premium) langsung di Ferric bersama koleksi lossless lokal (FLAC/ALAC/Opus/MP3) dan YouTube Music, di atas UI DirectX 11 Rust dengan crossfade Automix 0-12 dtk, 24 profil AutoEq, Fullscreen Synced Lyrics, Acrylic Windows 11, dan SMTC.",
       f2Tags: ["Sinkronisasi Spotify", "Crossfade Dual-Deck", "AutoEq 10-Band", "Windows 11 SMTC"],

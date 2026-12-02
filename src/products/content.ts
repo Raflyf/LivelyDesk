@@ -44,7 +44,7 @@ export const products: Record<ProductSlug, Product> = {
           ]},
           { id:'setup',title:'How to set a video or GIF as your wallpaper',blocks:[
             {kind:'ol',items:[
-              'Open the official Releases page and choose the Windows x64 MSI installer (wallpaperlivesetup-v0.2.5.msi). Verify the hash against SHA256SUMS.txt on unsigned installers.',
+              'Open the official Releases page and choose the Windows x64 MSI installer (wallpaperlivesetup-v0.2.6.msi). Verify the hash against SHA256SUMS.txt on unsigned installers.',
               'Run Setup for your user account without administrator privileges. When applying a video without libmpv-2.dll present, review the in-app Acrylic consent prompt to download and verify the pinned decoder (or run scripts\\Get-Decoder.ps1 / place mpv-dev.7z offline).',
               'Save a compatible video, GIF, or image on your PC. Choose Add wallpaper or Add folder in WallpaperLive.',
               'Select its thumbnail, choose the target display or All displays, then select Set wallpaper. Choosing a thumbnail alone only changes the preview.',
@@ -53,7 +53,7 @@ export const products: Record<ProductSlug, Product> = {
             {kind:'p',text:'Where to find wallpapers opens a panel of third-party browsing links. Those sites provide their own media and terms; WallpaperLive does not download their wallpapers for you.'}
           ]},
           { id:'requirements',title:'Requirements, GPU cache, and resource use',blocks:[
-            {kind:'table',headings:['Item','What to know'],rows:[['Operating system','Windows 10 or Windows 11 on an x64 PC.'],['Decoder','Separate libmpv decoder, reused locally when compatible or downloaded with explicit in-app consent and SHA-256 verification (or via Get-Decoder.ps1).'],['GPU & CPU Cache','Oversized SDR videos encode display-sized H.264/AAC cache copies via h264_nvenc, h264_amf, or h264_qsv (with d3d11va-copy decode) and automatic multi-threaded libx264 CPU fallback. Native mode bypasses caching.'],['Multiple displays','Each active display has its own decoder. More screens can increase memory and GPU use.'],['Pause','The last frame and decoder remain attached for resume; pause does not mean all memory or VRAM is released.']]},
+            {kind:'table',headings:['Item','What to know'],rows:[['Operating system','Windows 10 or Windows 11 on an x64 PC.'],['Decoder','Separate libmpv decoder, reused locally when compatible or downloaded with explicit in-app consent and SHA-256 verification (or via Get-Decoder.ps1).'],['GPU & CPU Cache','Oversized SDR videos drop excess frames before scaling and encode display-sized H.264/AAC cache copies via h264_nvenc, h264_amf, or h264_qsv (fed by CPU decode to avoid GPU readback stalls) with automatic multi-threaded libx264 CPU fallback. Native mode bypasses caching.'],['Multiple displays','Each active display has its own decoder. More screens can increase memory and GPU use.'],['Pause','The last frame and decoder remain attached for resume; pause does not mean all memory or VRAM is released.']]},
             {kind:'p',text:'21 November 2026 Windows 11 Task Manager captures: v0.2.5 4K GPU cache preparation showed 449.8 MB / 12.8% CPU during the ~16 s encode and 35.4 MB / 1.8% CPU once cached; v0.2.4 tray playback with Day Clock showed 24.3 MB / 1.5% CPU; v0.2.5 paused playback showed 2.1 MB / 0% CPU. These are individual observations, not guarantees.'}
           ]},
           {id:'questions',title:'Common questions before installing',blocks:[
@@ -84,7 +84,7 @@ export const products: Record<ProductSlug, Product> = {
           ]},
           {id:'setup',title:'Cara memasang wallpaper bergerak di PC atau laptop',blocks:[
             {kind:'ol',items:[
-              'Buka halaman Releases resmi dan pilih pemasang MSI Windows x64 (wallpaperlivesetup-v0.2.5.msi). Verifikasi hash berkas dengan SHA256SUMS.txt sebelum memasang.',
+              'Buka halaman Releases resmi dan pilih pemasang MSI Windows x64 (wallpaperlivesetup-v0.2.6.msi). Verifikasi hash berkas dengan SHA256SUMS.txt sebelum memasang.',
               'Jalankan Setup untuk akun Anda tanpa hak administrator. Saat menerapkan video tanpa libmpv-2.dll, tinjau dialog persetujuan Acrylic di dalam aplikasi untuk mengunduh serta memverifikasi decoder resmi (atau jalankan scripts\\Get-Decoder.ps1 / salin mpv-dev.7z secara offline).',
               'Simpan video, GIF, atau gambar yang kompatibel di PC. Pilih Add wallpaper atau Add folder di WallpaperLive.',
               'Pilih thumbnail, tentukan monitor atau All displays, lalu tekan Set wallpaper. Memilih thumbnail saja hanya mengganti pratinjau.',
@@ -93,7 +93,7 @@ export const products: Record<ProductSlug, Product> = {
             {kind:'p',text:'Where to find wallpapers membuka panel tautan situs pihak ketiga. Media dan ketentuannya berasal dari situs tersebut; WallpaperLive tidak mengunduh wallpaper dari sana untuk Anda.'}
           ]},
           {id:'requirements',title:'Kebutuhan sistem, cache GPU, dan sumber daya',blocks:[
-            {kind:'table',headings:['Bagian','Yang perlu diketahui'],rows:[['Sistem operasi','Windows 10 atau Windows 11 pada PC x64.'],['Decoder','libmpv terpisah, digunakan dari berkas lokal yang cocok atau diunduh atas persetujuan eksplisit di dalam aplikasi disertai verifikasi SHA-256 (atau lewat Get-Decoder.ps1).'],['Cache GPU & CPU','Video SDR besar disandikan ke salinan H.264/AAC ukuran layar melalui encoder h264_nvenc, h264_amf, atau h264_qsv (decode d3d11va-copy) dengan fallback otomatis ke CPU multi-thread libx264. Mode Native melewati cache.'],['Banyak monitor','Setiap layar aktif memiliki decoder sendiri. Tambahan layar dapat meningkatkan penggunaan memori dan GPU.'],['Pause','Frame terakhir dan decoder tetap terpasang untuk melanjutkan pemutaran; pause bukan berarti seluruh memori atau VRAM dilepas.']]},
+            {kind:'table',headings:['Bagian','Yang perlu diketahui'],rows:[['Sistem operasi','Windows 10 atau Windows 11 pada PC x64.'],['Decoder','libmpv terpisah, digunakan dari berkas lokal yang cocok atau diunduh atas persetujuan eksplisit di dalam aplikasi disertai verifikasi SHA-256 (atau lewat Get-Decoder.ps1).'],['Cache GPU & CPU','Video SDR besar memangkas kelebihan frame sebelum penskalaan dan disandikan ke salinan H.264/AAC ukuran layar melalui h264_nvenc, h264_amf, atau h264_qsv (dari decode CPU agar bebas jeda readback GPU) dengan fallback otomatis libx264 CPU multi-thread. Mode Native melewati cache.'],['Banyak monitor','Setiap layar aktif memiliki decoder sendiri. Tambahan layar dapat meningkatkan penggunaan memori dan GPU.'],['Pause','Frame terakhir dan decoder tetap terpasang untuk melanjutkan pemutaran; pause bukan berarti seluruh memori atau VRAM dilepas.']]},
             {kind:'p',text:'Tangkapan Task Manager Windows 11 pada 21 November 2026: persiapan cache GPU 4K v0.2.5 menunjukkan 449.8 MB / 12.8% CPU selama konversi ~16 detik dan 35.4 MB / 1.8% CPU saat selesai; pemutaran tray dengan Day Clock v0.2.4 menunjukkan 24.3 MB / 1.5% CPU; kondisi dijeda v0.2.5 sebesar 2.1 MB / 0% CPU. Angka berasal dari sistem penguji, bukan batas baku perangkat Anda.'}
           ]},
           {id:'questions',title:'Pertanyaan sebelum memasang aplikasi',blocks:[
@@ -392,7 +392,7 @@ export const products: Record<ProductSlug, Product> = {
         description: 'Android 9+ companion music player in Jetpack Compose with AGSL Liquid Glass + LegacyFrostBlur, 64-bit sinc Oboe audio, Share Studio MP4 & 9-effect ML Kit 3D Posters, TOFU QR Connect, and in-app APK updates.',
         intro: 'Ferric Android pairs a Jetpack Compose interface and single-pass AGSL Liquid Glass optics (with LegacyFrostBlur fallback on Android 9-12) with the same 64-bit pure-Rust audio engine behind Ferric Desktop, outputting over Google Oboe (AAudio / OpenSL ES) and Media3 foreground sessions. Sign in and sync Spotify (Free & Premium), YouTube Music, or OpenSubsonic, use 1-click TOFU X25519 Connect with Google QR scanning, export lyric clips or 3D Posters in Share Studio, and update APKs directly in-app.',
         boundary: 'Ferric Android is a client music player and library manager for Android 9+ (API 28+). No copyrighted audio files are bundled; local storage folders and optional streaming accounts belong strictly to the user.',
-        guideSection: '',
+        guideSection: 'ferric-android-install',
         sections: [
           {
             id: 'features',
@@ -481,7 +481,7 @@ export const products: Record<ProductSlug, Product> = {
         description: 'Aplikasi Android 9+ berantarmuka Jetpack Compose AGSL Liquid Glass + LegacyFrostBlur, core Oboe sinc 64-bit, Share Studio MP4 & Poster 3D 9 efek, pairing QR TOFU, serta update APK langsung.',
         intro: 'Ferric Android memadukan antarmuka Jetpack Compose dengan efek lensa optik AGSL Liquid Glass (dan fallback LegacyFrostBlur di Android 9-12) di atas core audio 64-bit murni Rust yang sama dengan Ferric Desktop, berjalan via Google Oboe (AAudio / OpenSL ES) dan layanan Media3. Login serta sinkronkan Spotify (Free & Premium), YouTube Music, atau OpenSubsonic, gunakan pairing QR X25519 TOFU sekali klik, buat klip MP4 & Poster 3D di Share Studio, dan perbarui APK langsung di dalam aplikasi.',
         boundary: 'Ferric Android adalah pemutar musik dan pengelola pustaka untuk Android 9+ (API 28+). Tidak ada berkas musik berhak cipta yang disertakan; folder lokal serta akun streaming opsional sepenuhnya milik pengguna.',
-        guideSection: '',
+        guideSection: 'ferric-android-install',
         sections: [
           {
             id: 'features',

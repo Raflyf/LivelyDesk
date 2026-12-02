@@ -1,4 +1,4 @@
-export type DocGroup = 'start' | 'wallpaperlive' | 'transparentbar' | 'ferric' | 'help';
+export type DocGroup = 'start' | 'wallpaperlive' | 'transparentbar' | 'ferric' | 'ferric-android' | 'help';
 
 export type DocBlock =
   | { kind: 'p'; text: string }
@@ -25,23 +25,24 @@ export interface DocContent {
 export const docs: Record<'en' | 'id', DocContent> = {
   "en": {
     "title": "LivelyDesk user guide",
-    "summary": "Install WallpaperLive, TransparentBar, and Ferric, manage local media, taskbar transparency, Hi-Fi audio playback, updates, and troubleshooting.",
+    "summary": "Install WallpaperLive, TransparentBar, Ferric Desktop, and Ferric Android, manage local media, taskbar transparency, 64-bit Hi-Fi audio, Share Studio, TOFU Connect, updates, and troubleshooting.",
     "groups": {
       "start": "Before you start",
       "wallpaperlive": "WallpaperLive",
       "transparentbar": "TransparentBar",
-      "ferric": "Ferric",
+      "ferric": "Ferric (Windows)",
+      "ferric-android": "Ferric Android",
       "help": "Help and source"
     },
     "sections": [
       {
         "id": "overview",
         "group": "start",
-        "title": "Choose your desktop tool",
+        "title": "Choose your LivelyDesk application",
         "blocks": [
           {
             "kind": "p",
-            "text": "WallpaperLive plays local videos, GIFs, and images as Windows desktop wallpapers. TransparentBar removes the taskbar background while leaving Windows icons and controls in place. Ferric is a native Rust desktop music player that lets you sign in and sync your Spotify library (Free & Premium) alongside local lossless audio folders, YouTube Music discovery, OpenSubsonic, and synchronized lyrics. This LivelyDesk guide covers their separate installers and controls."
+            "text": "WallpaperLive plays local videos, GIFs, and images as Windows desktop wallpapers. TransparentBar removes the taskbar background while leaving Windows icons and controls in place. Ferric (Windows) and Ferric Android share a pure-Rust 64-bit audio core for local lossless folders, two-way Spotify (Free & Premium) and YouTube Music sync, OpenSubsonic/Navidrome, synchronized lyrics, Share Studio exports, and E2EE Ferric Connect handoff. This LivelyDesk guide covers all four releases."
           },
           {
             "kind": "p",
@@ -59,7 +60,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
                 "url": "https://github.com/Raflyf/TransparentBar/releases/latest"
               },
               {
-                "label": "Download Ferric from GitHub Releases",
+                "label": "Download Ferric (Windows & Android) from GitHub Releases",
                 "url": "https://github.com/Raflyf/Ferric/releases/latest"
               }
             ]
@@ -77,33 +78,37 @@ export const docs: Record<'en' | 'id', DocContent> = {
               "Requirement",
               "WallpaperLive",
               "TransparentBar",
-              "Ferric"
+              "Ferric (Windows)",
+              "Ferric Android"
             ],
             "rows": [
               [
-                "Windows",
+                "Operating system",
                 "Windows 10 or 11, x64",
                 "Windows 10 or 11, x64; ARM64 is not supported",
-                "Windows 10 or 11, x64 (Native Acrylic best on Windows 11)"
+                "Windows 10 or 11, x64 (Native Acrylic best on Windows 11)",
+                "Android 9.0 (API 28) or higher (AGSL optics on Android 13+; LegacyFrostBlur on Android 9-12)"
               ],
               [
-                "Permissions",
-                "Per-user installation without administrator rights",
-                "Normal use does not require administrator access",
-                "Per-user MSI or portable ZIP without administrator rights"
+                "Permissions & signing",
+                "Per-user MSI without administrator rights (unsigned)",
+                "Normal use does not require administrator access (unsigned)",
+                "Per-user MSI or portable ZIP without admin rights (unsigned)",
+                "Standard APK install; release-signed keystore (04c02b35...7fc5d)"
               ],
               [
                 "Playback components",
                 "Separate libmpv decoder; wallpapers are not bundled",
                 "Native app with a versioned bridge DLL",
-                "Self-contained DirectX 11 UI and pure-Rust dual-deck audio engine; no Electron"
+                "DirectX 11 UI + 64-bit pure-Rust dual-deck WASAPI audio engine; no Electron",
+                "Jetpack Compose + Media3 + shared 64-bit pure-Rust Oboe (AAudio / OpenSL ES) core"
               ]
             ]
           },
           {
             "kind": "note",
-            "title": "Unsigned applications",
-            "text": "Official releases are currently unsigned (no Authenticode code-signing certificate is active); see Release verification on the download page and upstream READMEs. Windows may show an unknown-publisher or SmartScreen warning. Download only from the official GitHub Releases pages, verify SHA256SUMS.txt before running Setup, and keep antivirus and Windows protections enabled. Do not run as administrator to bypass desktop access errors."
+            "title": "Unsigned Windows applications vs. signed Android APKs",
+            "text": "Official Windows releases across WallpaperLive, TransparentBar, and Ferric Desktop are currently unsigned (no Authenticode certificate active; SmartScreen may show an unknown-publisher warning). Official Ferric Android APKs ARE release-signed with the LivelyDesk keystore (Cert SHA-256 04c02b35...7fc5d). Always download from official LivelyDesk / GitHub Releases pages, verify SHA256SUMS.txt before running Setup or installing APKs, keep antivirus and Windows protections enabled, and do not run Windows apps as Administrator."
           },
           {
             "kind": "p",
@@ -119,7 +124,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
           {
             "kind": "ol",
             "items": [
-              "Open WallpaperLive Releases and download the Windows x64 MSI installer (wallpaperlivesetup-v0.2.5.msi). Keep it in a dedicated folder without unrelated DLLs.",
+              "Open WallpaperLive Releases and download the Windows x64 MSI installer (wallpaperlivesetup-v0.2.6.msi). Keep it in a dedicated folder without unrelated DLLs.",
               "Run Setup as your normal Windows user without administrator privileges; the MSI installer itself makes no network request.",
               "When applying a video without libmpv-2.dll present, review the in-app Acrylic consent prompt and confirm to download and verify the pinned decoder automatically (or run scripts\\Get-Decoder.ps1 once).",
               "Finish Setup, open WallpaperLive from the Start menu, and open Settings to read Version (taken from the executable build rather than the installer filename)."
@@ -303,7 +308,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
         "blocks": [
           {
             "kind": "p",
-            "text": "Oversized SDR videos start from the original while one background worker encodes display-sized H.264/AAC MP4 copies according to the chosen Quality preset (Native bypasses cache conversion; High, Optimize, Medium, and Low build quality-isolated copies). Hardware-capable PCs use h264_nvenc, h264_amf, or h264_qsv with d3d11va-copy decode following your selected GPU preference, falling back automatically to multi-threaded libx264 on CPU. Smaller sources are not upscaled. HDR and animated images use originals."
+            "text": "Oversized SDR videos start from the original while one background worker drops excess frames before scaling and encodes display-sized H.264/AAC MP4 copies according to the chosen Quality preset (Native bypasses cache conversion; High, Optimize, Medium, and Low build quality-isolated copies). Hardware-capable PCs use h264_nvenc, h264_amf, or h264_qsv fed by CPU decode (avoiding GPU readback stalls) following your selected GPU preference, falling back automatically to multi-threaded libx264 on CPU. Smaller sources are not upscaled. HDR and animated images use originals."
           },
           {
             "kind": "table",
@@ -524,29 +529,29 @@ export const docs: Record<'en' | 'id', DocContent> = {
               ],
               [
                 "SHA-256 manifest (SHA256SUMS.txt)",
-                "Verifying installer and portable archive integrity before running."
+                "Unified release checksum manifest verifying Windows and Android packages before running."
               ]
             ]
           },
           {
             "kind": "ol",
             "items": [
-              "Open Ferric Releases, download the Windows x64 MSI installer or portable ZIP, and verify its SHA-256 digest against SHA256SUMS.txt.",
+              "Open Ferric Releases (unified v0.1.4+), download the Windows x64 MSI installer or portable ZIP, and verify its SHA-256 digest against SHA256SUMS.txt.",
               "Run Setup as your normal Windows user without administrator privileges, or extract the portable ZIP to a permanent folder.",
-              "Launch Ferric. Open Settings > Accounts to sign in with Spotify (Free & Premium) and sync your Spotify playlists and library directly into Ferric (or connect YouTube Music / OpenSubsonic/Navidrome), and add local music folders under Settings > Storage."
+              "Launch Ferric. Open Settings > Accounts to sign in with Spotify (Free & Premium) or YouTube Music for two-way library & playlist sync (or connect OpenSubsonic/Navidrome with one-click Disconnect), and add local music folders under Settings > Storage."
             ]
           },
           {
             "kind": "note",
-            "title": "Spotify library sync & local-first freedom",
-            "text": "Signing in with Spotify (Free or Premium) syncs your Spotify playlists and library directly into Ferric, with saved tokens encrypted at rest via Windows DPAPI (CryptProtectData). You can also use Ferric offline with local lossless folders or browse public YouTube Music discovery without signing in."
+            "title": "Two-way cloud sync & local-first freedom",
+            "text": "Signing in with Spotify (Free or Premium) or YouTube Music synchronizes Liked Songs, playlists, creations, renames, deletions, and Sync to Account actions back to your cloud account, with credentials encrypted locally via Windows DPAPI (CryptProtectData). Offline local lossless playback and public YouTube Music browsing still work without signing in."
           }
         ]
       },
       {
         "id": "ferric-playback",
         "group": "ferric",
-        "title": "Control playback, dual-deck EQ, and lyrics",
+        "title": "Control playback, 64-bit DSP, WASAPI outputs, and lyrics",
         "blocks": [
           {
             "kind": "table",
@@ -556,24 +561,28 @@ export const docs: Record<'en' | 'id', DocContent> = {
             ],
             "rows": [
               [
-                "Spotify sync & unified libraries",
-                "Sign in directly with Spotify (Free or Premium, no API key or Client ID needed) under Settings > Accounts to sync your Liked Songs, playlists, and Recommended Stations, alongside local FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, and AIFF folders, YouTube Music Home/Search/Smart Radio, OpenSubsonic/Navidrome, and public playlist URL or .m3u/.csv import."
+                "Two-way Spotify sync & unified libraries",
+                "Sign in directly with Spotify (Free or Premium, no API key needed) or YouTube Music under Settings > Accounts to sync and mirror Liked Songs, playlists (+ Create, Save Playlist, Save Queue, rename/delete, deduplicate, Sync to Account), and Recommended Stations alongside local FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, and AIFF folders, OpenSubsonic/Navidrome (with Disconnect), Refresh Up Next, Playlist Detail Sort/Deduplicate, and .m3u/.csv or URL import."
               ],
               [
-                "Dual-deck audio engine",
-                "Pure-Rust gapless album playback, configurable 0-12 s auto-crossfade (140 Hz Bass-Swap Automix, S-Curve Velvet, Equal-Power), ReplayGain, Mono downmix, Sleep Timer, and one-click bottom-bar Playback Speed (0.75x, 1.0x, 1.25x, 1.5x)."
+                "WASAPI output switcher & queue tools",
+                "Pick System Default or hot-switch live between headphones, speakers, USB DACs, and Bluetooth outputs inside Settings > Playback (Refresh, cycle button, and device chips) with automatic fallback if disconnected. Save or copy active queues straight from the right Queue sidebar."
               ],
               [
-                "10-band parametric EQ",
-                "Biquad equalizer with 24 built-in AutoEq headphone profiles and Equalizer APO .txt import/export."
+                "64-bit dual-deck audio engine",
+                "Pure-Rust gapless album playback with 256-tap Blackman-Harris sinc resampling, TPDF dither, stereo-linked peak limiting, configurable 0-12 s Automix crossfade (140 Hz Bass-Swap, S-Curve Velvet, Equal-Power), opt-in ReplayGain (off by default starting v0.1.4; supports REPLAYGAIN_TRACK_GAIN and YTM loudnessDb), Mono downmix, Sleep Timer, and Playback Speed (0.75x-1.5x)."
               ],
               [
-                "Synced & Fullscreen Lyrics",
-                "4-stage waterfall (local .lrc sidecar, embedded tags, LRCLIB, Lyrics.ovh), timing offset controls (-0.5s / +0.5s), ambient aurora Fullscreen Lyrics, and optional docked HD music video clips."
+                "64-bit 10-band parametric EQ",
+                "64-bit DirectForm1<f64> biquad equalizer (FerricEqGraph) integrated into Native Acrylic with 24 built-in AutoEq headphone profiles, preamp trim, and Equalizer APO .txt import/export."
               ],
               [
-                "Keyboard shortcuts",
-                "Space (play/pause), Shift+Left / Shift+Right (previous/next), M (mute), S (shuffle), R (repeat), L (lyrics panel), F (fullscreen lyrics), Ctrl+K (command palette), Ctrl - / Ctrl + / Ctrl 0 (UI zoom), Esc (close overlay)."
+                "Synced Lyrics & HD artwork",
+                "4-stage waterfall (local .lrc sidecar, embedded tags, LRCLIB, Lyrics.ovh), timing offset (-0.5s / +0.5s), ambient aurora Fullscreen Lyrics with live signal path telemetry and Like heart feedback, 3 background cover workers upgrading artwork to w600 HD, and optional docked HD music video clips."
+              ],
+              [
+                "Keyboard shortcuts & Powerbar",
+                "Space (play/pause), Shift+Left / Shift+Right (previous/next), M (mute), S (shuffle), R (repeat), L (lyrics panel), F (fullscreen lyrics), Ctrl+K (command palette), Ctrl+P (Powerbar: Copy Song/Playlist Link, Save Queue, About & Updates), Ctrl+Shift+C (copy track/playlist link), Ctrl - / Ctrl + / Ctrl 0 (UI zoom), Esc (close overlay)."
               ]
             ]
           },
@@ -586,11 +595,11 @@ export const docs: Record<'en' | 'id', DocContent> = {
       {
         "id": "ferric-appearance",
         "group": "ferric",
-        "title": "Customize themes, Windows 11 Acrylic, and integrations",
+        "title": "Customize themes, Acrylic EQ, Discord RPC, and Ferric Connect",
         "blocks": [
           {
             "kind": "p",
-            "text": "Open Settings > Appearance to switch between AMOLED Black (default), Native Acrylic, Obsidian Studio, and Warm Cream Light. Tune glass opacity and tint with the GPU HSV picker, enable Adaptive Artwork Accent or Adaptive Acrylic Tint calibrated for WCAG AA contrast, or import/export .ferric-theme.json presets."
+            "text": "Open Settings > Appearance to switch between AMOLED Black (default), Native Acrylic, Obsidian Studio, and Warm Cream Light. The 10-band FerricEqGraph blends seamlessly with Native Acrylic and adaptive artwork tinting. Tune glass opacity and tint with the GPU HSV picker, enable Adaptive Artwork Accent or Adaptive Acrylic Tint calibrated for WCAG AA contrast, or import/export .ferric-theme.json presets."
           },
           {
             "kind": "table",
@@ -612,8 +621,12 @@ export const docs: Record<'en' | 'id', DocContent> = {
                 "DirectX 11 adapter selection prefers the integrated GPU so discrete NVIDIA/AMD laptop GPUs stay asleep (0 NVIDIA DLLs loaded in idle tests)."
               ],
               [
-                "Discord RPC & Ferric Connect",
-                "Optional local Discord IPC (\\\\.\\pipe\\discord-ipc-0..9) and LAN QR discovery (UDP port 43821, active only while Settings > Connect is open)."
+                "Discord Rich Presence",
+                "Optional local Discord IPC (\\\\.\\pipe\\discord-ipc-0..9) under Settings > Integrations with Show Listen Button toggle (omitted automatically under Hide Track Details)."
+              ],
+              [
+                "Ferric Connect (TOFU X25519)",
+                "Bidirectional queue, like, and speaker handoff with Ferric Android over LAN (UDP port 43821) or ChaCha20-Poly1305 Cloud E2EE Relay. Controlled via persistent Connect On / Off toggle, 1-click TOFU Device Approval with DPAPI-encrypted per-device X25519 keys, Trusted Devices revocation, and Reed-Solomon QR pairing."
               ]
             ]
           }
@@ -629,7 +642,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
             "items": [
               "Open Settings > About to inspect the installed version, copy diagnostics with Copy System Info, toggle startup auto-update checks, or click Check for Updates manually.",
               "When a newer release is available, updates download only after you click Update Now from GitHub release hosts and verify against SHA256SUMS.txt.",
-              "MSI upgrades close running or tray-minimized instances cleanly while preserving your SQLite library database, equalizer presets, and themes."
+              "MSI upgrades close running or tray-minimized instances cleanly while preserving your SQLite library database, equalizer presets, Trusted Devices, and themes."
             ]
           },
           {
@@ -645,6 +658,100 @@ export const docs: Record<'en' | 'id', DocContent> = {
             "kind": "note",
             "title": "Clean uninstall",
             "text": "Performing a full uninstall through Windows Apps closes running Ferric instances and removes app binaries, %LOCALAPPDATA%\\LivelyDesk\\Ferric, and temporary Spotify login profiles (%TEMP%\\ferric-spotify-browser-*) without affecting WallpaperLive, TransparentBar, or your original local music folders."
+          }
+        ]
+      },
+      {
+        "id": "ferric-android-install",
+        "group": "ferric-android",
+        "title": "Install Ferric Android and pick the right APK",
+        "blocks": [
+          {
+            "kind": "table",
+            "headings": [
+              "Package",
+              "Use it for"
+            ],
+            "rows": [
+              [
+                "arm64-v8a APK (ferric-v0.1.4-android-arm64-v8a.apk)",
+                "Recommended smaller build (29.5 MB) for modern 64-bit ARM phones running Android 9+ (API 28+). Includes 16 KB ELF page-aligned libferric_mobile_ffi.so for Android 15+."
+              ],
+              [
+                "Universal APK (ferric-v0.1.4-android-universal.apk)",
+                "Broad compatibility build (67.4 MB) bundling arm64-v8a, armeabi-v7a, and x86_64."
+              ],
+              [
+                "SHA-256 manifest (SHA256SUMS.txt)",
+                "Unified release checksum manifest verifying Android APKs signed with keystore fingerprint 04c02b35...7fc5d (CN=Rafly Firmansyah, OU=Ferric, O=LivelyDesk, C=ID)."
+              ]
+            ]
+          },
+          {
+            "kind": "ol",
+            "items": [
+              "Download the arm64-v8a or Universal APK from LivelyDesk Download Hub or Ferric GitHub Releases (unified v0.1.4+) and check its SHA-256 against SHA256SUMS.txt.",
+              "Open the APK file on your Android device and allow package installation from your browser or file manager. If upgrading from an older debug APK, uninstall the debug app once first because official releases use the LivelyDesk release keystore.",
+              "Grant Notification and Audio storage permissions (Scoped Storage via MediaStore or Folder picker; no root required).",
+              "Open the You hub to connect Spotify (Free & Premium), YouTube Music, or OpenSubsonic/Navidrome, pick local folders in Settings & Storage, and optionally add Home Screen widgets."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ferric-android-features",
+        "group": "ferric-android",
+        "title": "Use Liquid Glass, Oboe 64-bit audio, Share Studio, and widgets",
+        "blocks": [
+          {
+            "kind": "table",
+            "headings": [
+              "Capability",
+              "What to expect"
+            ],
+            "rows": [
+              [
+                "You Hub, HD covers & Queue",
+                "Browse YouTube Music Home/Search/Smart Radio, sync Spotify (Free & Premium) and OpenSubsonic two-way, inspect w120-w1200 HD covers (4:3 crop), keep Queue played history + Refresh Up Next, and download tracks offline straight from the Full Player."
+              ],
+              [
+                "64-bit Oboe DSP & Studio Equalizer",
+                "Shared Rust audio core (ferric_mobile_ffi) outputting over Google Oboe (AAudio / OpenSL ES, SampleRateConversionQuality::Best) and AndroidX Media3 with 64-bit DirectForm1<f64> 10-band EQ, 24 AutoEq profiles, 256-tap Blackman-Harris sinc resampling, TPDF dither, stereo peak limiting, and opt-in ReplayGain."
+              ],
+              [
+                "AGSL Liquid Glass & Themes",
+                "API-gated single-pass AGSL RenderEffect convex lens refraction on Android 13+ with automatic LegacyFrostBlur frosted fallback on Android 9-12, four complete themes, and WCAG AA+ (>= 5.2:1) cover accents."
+              ],
+              [
+                "Share Studio (Photo, Video, Poster)",
+                "Create crystal PNG cards, beat-synced 10s-60s H.264/AAC MP4 lyric videos (9:16 & 1:1 with live preview & 64-bar waveform scrubber), and multi-card 3D Posters with adjustable 65%-105% Card Size, Custom BG, 6 ML Kit Behind-Subject cutout styles, and 9 vector effects (Stars, Hearts, Embers, Bokeh, Leaks, Prism, Grain, Beams, Confetti)."
+              ],
+              [
+                "Three Home Screen Widgets",
+                "Add Ferric Strip (4x1), Ferric Cover (2x2), or Ferric Glass (4x2) styled as Glass, Clear glass, Dark, Light, or Cover colour with launcher-native Chronometer ticking and live Windows Connect progress sync."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ferric-android-connect-updates",
+        "group": "ferric-android",
+        "title": "Pair Ferric Connect and update APKs in-app",
+        "blocks": [
+          {
+            "kind": "ol",
+            "items": [
+              "Open You > Ferric Connect and enable the persistent Connect On / Off toggle. Tap Scan QR to scan a Desktop QR code using Google Code Scanner (no camera permission prompt required) or scan from your system camera via ferric://pair deep-links.",
+              "Approve the new peer once with 1-click TOFU Device Approval. Each paired device gets an isolated X25519 E2EE key stored encrypted in hardware-backed Android Keystore (AES-256-GCM) and can be revoked anytime under Trusted Devices.",
+              "Play/pause, queue edits, likes, and speaker handoffs transfer over local Wi-Fi or ChaCha20-Poly1305 Cloud E2EE Relay, with automatic ConnectivityManager.NetworkCallback reconnect when switching networks.",
+              "Open You > About Ferric to check for updates. Starting in v0.1.4, Android updates download with live progress directly inside the app, verify SHA-256 against SHA256SUMS.txt, and launch the Android installer without leaving the app."
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "Background & Recents behavior",
+            "text": "Normal Home and app-switch playback continues smoothly through Media3 Foreground Service, while swiping Ferric away from Android Recents cleanly stops playback, releases audio focus, and exits the playback service."
           }
         ]
       },
@@ -699,12 +806,24 @@ export const docs: Record<'en' | 'id', DocContent> = {
               [
                 "Ferric Native Acrylic looks flat",
                 "DirectComposition Acrylic works best on Windows 11 with Windows Transparency Effects enabled; switch themes under Settings > Appearance on Windows 10."
+              ],
+              [
+                "Ferric Connect pairing or speaker handoff fails",
+                "Verify Connect On is active on both Windows and Android, confirm the 1-click TOFU Device Approval prompt on first pairing, ensure neither peer was revoked in Trusted Devices, or scan the QR code again."
+              ],
+              [
+                "Ferric Android APK won't install over an older build",
+                "If upgrading from an older debug APK, uninstall the debug build once before installing the release-signed APK, and verify SHA256SUMS.txt (keystore 04c02b35...7fc5d)."
+              ],
+              [
+                "Ferric Android Poster Behind Subject finds no subject",
+                "Make sure the chosen photo has a clear person or foreground subject; ML Kit falls back to bundled Selfie Segmentation automatically if a custom subject model download is pending."
               ]
             ]
           },
           {
             "kind": "p",
-            "text": "TransparentBar saves startup diagnostics here (for Ferric, use Copy System Info under Settings > About):"
+            "text": "TransparentBar saves startup diagnostics automatically capped at 64 KB here (for Ferric Desktop, use Copy System Info under Settings > About):"
           },
           {
             "kind": "code",
@@ -736,14 +855,14 @@ export const docs: Record<'en' | 'id', DocContent> = {
             "kind": "ol",
             "items": [
               "Check existing issues in the affected project before opening another report.",
-              "Include the app version and Windows build from winver. For TransparentBar, specify installer or portable (portable BUILD.txt records version and commit); for Ferric, paste Copy System Info from Settings > About.",
+              "Include the app version and OS details: Windows build from winver (for Desktop), portable BUILD.txt commit for TransparentBar, Copy System Info from Settings > About for Ferric Desktop, or Android OS version, ABI, and You > About Ferric version for Ferric Android.",
               "Describe expected behavior, actual behavior, exact errors, and steps to reproduce. Include monitor count and other taskbar tools. For WallpaperLive, add GPU and media format; for Ferric, note audio source (local codec, YouTube Music, Spotify, or Subsonic) and active theme.",
               "Attach only relevant, reviewed screenshots or diagnostics. Describe private media rather than uploading files you cannot share."
             ]
           },
           {
             "kind": "p",
-            "text": "Mention whether behavior changed after a Windows update, display reconnection, audio device change, or wallpaper change. These details help distinguish compatibility, media, and setup problems without discarding your data."
+            "text": "Mention whether behavior changed after a Windows or Android update, display reconnection, audio device change, or wallpaper change. These details help distinguish compatibility, media, and setup problems without discarding your data."
           },
           {
             "kind": "links",
@@ -757,7 +876,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
                 "url": "https://github.com/Raflyf/TransparentBar/issues"
               },
               {
-                "label": "Ferric issues",
+                "label": "Ferric & Ferric Android issues",
                 "url": "https://github.com/Raflyf/Ferric/issues"
               }
             ]
@@ -771,7 +890,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
         "blocks": [
           {
             "kind": "p",
-            "text": "WallpaperLive uses GPL-3.0-or-later; TransparentBar and Ferric use MIT. Application licenses cover the software itself, not third-party wallpaper artwork or music tracks. Review dependency notices and each creator's terms separately. libmpv remains a separate decoder download for WallpaperLive."
+            "text": "WallpaperLive uses GPL-3.0-or-later; TransparentBar, Ferric Desktop, and Ferric Android use MIT. Application licenses cover the software itself, not third-party wallpaper artwork or music tracks. Review dependency notices and each creator's terms separately. libmpv remains a separate decoder download for WallpaperLive."
           },
           {
             "kind": "table",
@@ -789,14 +908,18 @@ export const docs: Record<'en' | 'id', DocContent> = {
                 "Rust stable, x86_64-pc-windows-msvc, Visual Studio C++ build tools, and Windows SDK. Installer packaging uses WiX Toolset v5 (.NET 8 SDK)."
               ],
               [
-                "Ferric",
-                "Rust stable (x86_64-pc-windows-msvc), Visual Studio C++ build tools, Windows SDK, Python 3 (for PE hardening verification), and WiX Toolset via scripts\\Installer.ps1."
+                "Ferric (Windows)",
+                "Rust stable (x86_64-pc-windows-msvc), Visual Studio C++ build tools, Windows SDK, Python 3 (for PE hardening verification), and .\\scripts\\build-release.ps1 / WiX Toolset."
+              ],
+              [
+                "Ferric Android",
+                "Rust stable + cargo-ndk, Android SDK 36, Android NDK, and Java/Gradle via .\\scripts\\build-android.ps1 inside apps/ferric-android (produces 16 KB aligned dual APKs)."
               ]
             ]
           },
           {
             "kind": "p",
-            "text": "Source builds are optional for installer users. The linked READMEs describe packaging and contribution checks. Automated builds do not establish desktop compatibility. Optional donations do not enable or restrict features; support pages open only when selected."
+            "text": "Source builds are optional for installer and APK users. The linked READMEs describe packaging and contribution checks. Automated builds do not establish compatibility across every setup. Optional donations do not enable or restrict features; support pages open only when selected."
           },
           {
             "kind": "links",
@@ -826,8 +949,12 @@ export const docs: Record<'en' | 'id', DocContent> = {
                 "url": "https://github.com/Raflyf/Ferric/blob/main/LICENSE"
               },
               {
-                "label": "Ferric source build instructions",
+                "label": "Ferric & Android source build instructions",
                 "url": "https://github.com/Raflyf/Ferric/blob/main/README.md"
+              },
+              {
+                "label": "Ferric full CHANGELOG",
+                "url": "https://github.com/Raflyf/Ferric/blob/main/CHANGELOG.md"
               },
               {
                 "label": "WallpaperLive Code signing policy",
@@ -861,23 +988,24 @@ export const docs: Record<'en' | 'id', DocContent> = {
   },
   "id": {
     "title": "Panduan pengguna LivelyDesk",
-    "summary": "Pasang WallpaperLive, TransparentBar, dan Ferric, kelola media lokal, tampilan taskbar, pemutaran musik Hi-Fi, pembaruan, dan penanganan masalah.",
+    "summary": "Pasang WallpaperLive, TransparentBar, Ferric Desktop, dan Ferric Android, kelola media lokal, tampilan taskbar, audio Hi-Fi 64-bit, Share Studio, TOFU Connect, pembaruan, dan penanganan masalah.",
     "groups": {
       "start": "Sebelum memulai",
       "wallpaperlive": "WallpaperLive",
       "transparentbar": "TransparentBar",
-      "ferric": "Ferric",
+      "ferric": "Ferric (Windows)",
+      "ferric-android": "Ferric Android",
       "help": "Bantuan dan sumber"
     },
     "sections": [
       {
         "id": "overview",
         "group": "start",
-        "title": "Pilih alat untuk desktop Anda",
+        "title": "Pilih aplikasi LivelyDesk Anda",
         "blocks": [
           {
             "kind": "p",
-            "text": "WallpaperLive memutar video, GIF, dan gambar lokal sebagai wallpaper desktop Windows. TransparentBar menghilangkan latar taskbar tanpa memindahkan ikon dan kontrol Windows. Ferric adalah pemutar musik desktop native Rust yang mendukung login dan sinkronisasi library Spotify (Free & Premium) bersama folder audio lossless lokal, eksplorasi YouTube Music, OpenSubsonic, serta lirik tersinkron. Panduan LivelyDesk ini membahas pemasang serta kontrol masing-masing aplikasi."
+            "text": "WallpaperLive memutar video, GIF, dan gambar lokal sebagai wallpaper desktop Windows. TransparentBar menghilangkan latar taskbar tanpa memindahkan ikon dan kontrol Windows. Ferric (Windows) dan Ferric Android berbagi engine audio murni Rust 64-bit untuk folder lossless lokal, sinkronisasi dua arah Spotify (Free & Premium) dan YouTube Music, OpenSubsonic/Navidrome, lirik tersinkron, Share Studio, serta handoff E2EE Ferric Connect. Panduan LivelyDesk ini mencakup keempat rilis tersebut."
           },
           {
             "kind": "p",
@@ -895,7 +1023,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
                 "url": "https://github.com/Raflyf/TransparentBar/releases/latest"
               },
               {
-                "label": "Unduh Ferric dari GitHub Releases",
+                "label": "Unduh Ferric (Windows & Android) dari GitHub Releases",
                 "url": "https://github.com/Raflyf/Ferric/releases/latest"
               }
             ]
@@ -913,33 +1041,37 @@ export const docs: Record<'en' | 'id', DocContent> = {
               "Persyaratan",
               "WallpaperLive",
               "TransparentBar",
-              "Ferric"
+              "Ferric (Windows)",
+              "Ferric Android"
             ],
             "rows": [
               [
-                "Windows",
+                "Sistem operasi",
                 "Windows 10 atau 11, x64",
                 "Windows 10 atau 11, x64; ARM64 tidak didukung",
-                "Windows 10 atau 11, x64 (Native Acrylic optimal di Windows 11)"
+                "Windows 10 atau 11, x64 (Native Acrylic optimal di Windows 11)",
+                "Android 9.0 (API 28) ke atas (optik AGSL di Android 13+; LegacyFrostBlur di Android 9-12)"
               ],
               [
-                "Hak akses",
-                "Pemasangan per pengguna tanpa hak administrator",
-                "Penggunaan biasa tidak memerlukan akses administrator",
-                "MSI per pengguna atau ZIP portable tanpa hak administrator"
+                "Hak akses & tanda tangan",
+                "MSI per pengguna tanpa hak administrator (unsigned)",
+                "Penggunaan biasa tidak memerlukan akses administrator (unsigned)",
+                "MSI per pengguna atau ZIP portable tanpa hak admin (unsigned)",
+                "Instalasi APK standar; bertanda tangan keystore rilis (04c02b35...7fc5d)"
               ],
               [
                 "Komponen pemutaran",
                 "Decoder libmpv terpisah; wallpaper tidak disertakan",
                 "Aplikasi native dengan bridge DLL berversi",
-                "UI DirectX 11 dan engine audio dual-deck murni Rust; tanpa Electron"
+                "UI DirectX 11 + engine audio dual-deck WASAPI 64-bit murni Rust; tanpa Electron",
+                "Jetpack Compose + Media3 + core Oboe (AAudio / OpenSL ES) 64-bit murni Rust"
               ]
             ]
           },
           {
             "kind": "note",
-            "title": "Aplikasi tanpa tanda tangan digital",
-            "text": "Rilis resmi saat ini bersifat unsigned (tidak memakai sertifikat Authenticode); lihat Verifikasi rilis di halaman unduhan dan README sumber. Windows dapat menampilkan peringatan penerbit tidak dikenal atau SmartScreen. Unduh hanya dari halaman GitHub Releases resmi, cocokkan hash SHA256SUMS.txt sebelum memasang, dan biarkan antivirus serta perlindungan Windows aktif. Jangan jalankan sebagai administrator untuk melewati kesalahan akses desktop."
+            "title": "Aplikasi Windows tanpa tanda tangan digital vs. APK Android bertanda tangan",
+            "text": "Rilis resmi Windows untuk WallpaperLive, TransparentBar, dan Ferric Desktop saat ini bersifat unsigned (belum memakai sertifikat Authenticode; Windows dapat menampilkan peringatan SmartScreen). Sementara itu, APK resmi Ferric Android SUDAH ditandatangani dengan keystore LivelyDesk (Cert SHA-256 04c02b35...7fc5d). Unduh hanya dari situs LivelyDesk / halaman GitHub Releases resmi, cocokkan hash SHA256SUMS.txt sebelum memasang, biarkan antivirus dan perlindungan Windows aktif, dan jangan jalankan aplikasi Windows sebagai administrator."
           },
           {
             "kind": "p",
@@ -955,7 +1087,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
           {
             "kind": "ol",
             "items": [
-              "Buka WallpaperLive Releases dan unduh pemasang MSI Windows x64 (wallpaperlivesetup-v0.2.5.msi). Simpan dalam folder khusus tanpa DLL lain yang tidak terkait.",
+              "Buka WallpaperLive Releases dan unduh pemasang MSI Windows x64 (wallpaperlivesetup-v0.2.6.msi). Simpan dalam folder khusus tanpa DLL lain yang tidak terkait.",
               "Jalankan Setup sebagai pengguna Windows biasa tanpa hak administrator; pemasang MSI itu sendiri tidak mengirim permintaan jaringan.",
               "Saat menerapkan video tanpa libmpv-2.dll, tinjau dialog persetujuan Acrylic di dalam aplikasi lalu konfirmasi untuk mengunduh serta memverifikasi decoder resmi secara otomatis (atau jalankan scripts\\Get-Decoder.ps1 sekali).",
               "Selesaikan Setup, buka WallpaperLive dari Start menu, lalu buka Settings dan baca Version (nilai ini diambil dari build aplikasi, bukan nama file pemasang)."
@@ -1139,7 +1271,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
         "blocks": [
           {
             "kind": "p",
-            "text": "Video SDR beresolusi besar diputar dari file asli saat satu worker latar menyandikan salinan H.264/AAC MP4 ukuran layar sesuai preset Quality yang dipilih (Native melewati konversi cache; High, Optimize, Medium, dan Low membuat salinan terpisah per preset). Perangkat yang mendukung memakai encoder GPU h264_nvenc, h264_amf, atau h264_qsv dengan decode d3d11va-copy sesuai preferensi GPU, lalu fallback otomatis ke CPU multi-thread libx264. Sumber kecil tidak diperbesar. HDR dan gambar animasi menggunakan file asli."
+            "text": "Video SDR beresolusi besar diputar dari file asli saat satu worker latar memangkas kelebihan frame sebelum penskalaan dan menyandikan salinan H.264/AAC MP4 ukuran layar sesuai preset Quality yang dipilih (Native melewati konversi cache; High, Optimize, Medium, dan Low membuat salinan terpisah per preset). Perangkat yang mendukung memakai encoder GPU h264_nvenc, h264_amf, atau h264_qsv dari decode CPU (agar terhindar dari jeda readback GPU) sesuai preferensi GPU, lalu fallback otomatis ke CPU multi-thread libx264. Sumber kecil tidak diperbesar. HDR dan gambar animasi menggunakan file asli."
           },
           {
             "kind": "table",
@@ -1360,29 +1492,29 @@ export const docs: Record<'en' | 'id', DocContent> = {
               ],
               [
                 "Manifes SHA-256 (SHA256SUMS.txt)",
-                "Memverifikasi integritas pemasang maupun arsip portable sebelum dijalankan."
+                "Manifes checksum rilis terpadu untuk memverifikasi paket Windows dan Android sebelum dijalankan."
               ]
             ]
           },
           {
             "kind": "ol",
             "items": [
-              "Buka Ferric Releases, unduh pemasang MSI Windows x64 atau ZIP portable, lalu cocokkan digest SHA-256 dengan SHA256SUMS.txt.",
+              "Buka Ferric Releases (rilis terpadu v0.1.4+), unduh pemasang MSI Windows x64 atau ZIP portable, lalu cocokkan digest SHA-256 dengan SHA256SUMS.txt.",
               "Jalankan Setup sebagai pengguna Windows biasa tanpa hak administrator, atau ekstrak ZIP portable ke folder permanen.",
-              "Buka Ferric. Masuk melalui Settings > Accounts menggunakan akun Spotify (Free & Premium) untuk menyinkronkan playlist dan library Spotify langsung ke Ferric (atau hubungkan YouTube Music / OpenSubsonic/Navidrome), serta tambahkan folder musik lokal lewat Settings > Storage."
+              "Buka Ferric. Masuk melalui Settings > Accounts menggunakan akun Spotify (Free & Premium) atau YouTube Music untuk sinkronisasi dua arah library dan playlist (atau hubungkan OpenSubsonic/Navidrome lengkap dengan tombol Disconnect), serta tambahkan folder musik lokal lewat Settings > Storage."
             ]
           },
           {
             "kind": "note",
-            "title": "Sinkronisasi library Spotify & tetap bebas tanpa login",
-            "text": "Masuk memakai akun Spotify (Free maupun Premium) langsung menyinkronkan playlist dan library Spotify Anda ke Ferric dengan token terenkripsi lokal melalui Windows DPAPI (CryptProtectData). Anda tetap dapat memutar folder audio lossless lokal atau menjelajahi feed publik YouTube Music tanpa perlu login."
+            "title": "Sinkronisasi cloud dua arah & tetap bebas tanpa login",
+            "text": "Masuk memakai akun Spotify (Free maupun Premium) atau YouTube Music otomatis menyinkronkan Liked Songs, playlist, pembuatan, ubah nama, penghapusan, dan aksi Sync to Account dua arah ke akun cloud Anda dengan token terenkripsi Windows DPAPI (CryptProtectData). Anda tetap dapat memutar folder audio lossless lokal atau menjelajahi feed publik YouTube Music tanpa login."
           }
         ]
       },
       {
         "id": "ferric-playback",
         "group": "ferric",
-        "title": "Atur pemutaran, EQ dual-deck, dan lirik",
+        "title": "Atur pemutaran, DSP 64-bit, output WASAPI, dan lirik",
         "blocks": [
           {
             "kind": "table",
@@ -1392,24 +1524,28 @@ export const docs: Record<'en' | 'id', DocContent> = {
             ],
             "rows": [
               [
-                "Sinkronisasi Spotify & pustaka terpadu",
-                "Login langsung memakai akun Spotify (Free maupun Premium, tanpa API key atau Client ID) di Settings > Accounts untuk menyinkronkan Liked Songs, playlist, dan Recommended Stations, berdampingan dengan folder lokal FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, dan AIFF, YouTube Music Home/Search/Smart Radio, OpenSubsonic/Navidrome, serta impor URL playlist publik atau .m3u/.csv."
+                "Sinkronisasi Spotify dua arah & pustaka terpadu",
+                "Login langsung memakai akun Spotify (Free maupun Premium, tanpa API key) atau YouTube Music di Settings > Accounts untuk menyinkronkan dua arah Liked Songs, playlist (+ Create, Save Playlist, Save Queue, ubah nama/hapus, deduplikasi, Sync to Account), dan Recommended Stations bersama folder lokal FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, dan AIFF, OpenSubsonic/Navidrome (dengan Disconnect), Refresh Up Next, Playlist Detail Sort/Deduplicate, serta impor URL publik atau .m3u/.csv."
               ],
               [
-                "Engine audio dual-deck",
-                "Pemutaran album gapless murni Rust, auto-crossfade 0-12 detik (Bass-Swap Automix 140 Hz, S-Curve Velvet, Equal-Power), ReplayGain, Mono downmix, Sleep Timer, dan tombol cepat Playback Speed (0.75x, 1.0x, 1.25x, 1.5x) di bar bawah."
+                "Pemilih output WASAPI & alat antrean",
+                "Pilih System Default atau ganti langsung perangkat headphone, speaker, USB DAC, dan Bluetooth di Settings > Playback (Refresh, tombol cycle, dan chip perangkat) tanpa memutus pemutaran, dengan fallback otomatis jika terputus. Simpan atau salin antrean aktif lewat panel kanan Queue."
               ],
               [
-                "EQ parametrik 10-band",
-                "Equalizer Biquad lengkap dengan 24 profil headphone AutoEq bawaan serta impor/ekspor Equalizer APO .txt."
+                "Engine audio dual-deck 64-bit",
+                "Pemutaran album gapless murni Rust dengan resampling sinc 256-tap Blackman-Harris, dither TPDF, peak limiter stereo-linked, auto-crossfade Automix 0-12 detik (140 Hz Bass-Swap, S-Curve Velvet, Equal-Power), ReplayGain opt-in (mati bawaan mulai v0.1.4; mendukung REPLAYGAIN_TRACK_GAIN & YTM loudnessDb), Mono downmix, Sleep Timer, dan Playback Speed (0.75x-1.5x)."
               ],
               [
-                "Lirik tersinkron & Fullscreen",
-                "Pencarian 4 tahap (.lrc lokal, tag tertanam, LRCLIB, Lyrics.ovh), geser waktu (-0.5s / +0.5s), tampilan Fullscreen Lyrics berlatar aurora, dan klip video musik HD opsional."
+                "EQ parametrik 10-band 64-bit",
+                "Equalizer biquad DirectForm1<f64> 64-bit (FerricEqGraph) yang menyatu dengan Native Acrylic beserta 24 profil headphone AutoEq bawaan, preamp trim, dan impor/ekspor Equalizer APO .txt."
               ],
               [
-                "Pintasan keyboard",
-                "Space (play/pause), Shift+Left / Shift+Right (sebelumnya/berikutnya), M (bisu), S (acak), R (ulang), L (panel lirik), F (fullscreen lyrics), Ctrl+K (command palette), Ctrl - / Ctrl + / Ctrl 0 (zoom UI), Esc (tutup overlay)."
+                "Lirik tersinkron & sampul HD",
+                "Pencarian 4 tahap (.lrc lokal, tag tertanam, LRCLIB, Lyrics.ovh), geser waktu (-0.5s / +0.5s), Fullscreen Lyrics berlatar aurora dengan telemetri jalur sinyal dan ikon hati Like, 3 worker sampul beresolusi w600 HD, serta klip video musik HD opsional."
+              ],
+              [
+                "Pintasan keyboard & Powerbar",
+                "Space (play/pause), Shift+Left / Shift+Right (sebelumnya/berikutnya), M (bisu), S (acak), R (ulang), L (panel lirik), F (fullscreen lyrics), Ctrl+K (command palette), Ctrl+P (Powerbar: Copy Song/Playlist Link, Save Queue, About & Updates), Ctrl+Shift+C (salin tautan lagu/playlist), Ctrl - / Ctrl + / Ctrl 0 (zoom UI), Esc (tutup overlay)."
               ]
             ]
           },
@@ -1422,11 +1558,11 @@ export const docs: Record<'en' | 'id', DocContent> = {
       {
         "id": "ferric-appearance",
         "group": "ferric",
-        "title": "Sesuaikan tema, Windows 11 Acrylic, dan integrasi",
+        "title": "Sesuaikan tema, EQ Acrylic, Discord RPC, dan Ferric Connect",
         "blocks": [
           {
             "kind": "p",
-            "text": "Buka Settings > Appearance untuk beralih antara AMOLED Black (bawaan), Native Acrylic, Obsidian Studio, dan Warm Cream Light. Atur opasitas dan tint kaca melalui pemilih warna HSV GPU, aktifkan Adaptive Artwork Accent atau Adaptive Acrylic Tint yang menjaga kontras WCAG AA, atau impor/ekspor preset .ferric-theme.json."
+            "text": "Buka Settings > Appearance untuk beralih antara AMOLED Black (bawaan), Native Acrylic, Obsidian Studio, dan Warm Cream Light. Grafik EQ 10-band FerricEqGraph menyatu langsung dengan Native Acrylic dan tint sampul adaptif. Atur opasitas dan tint kaca melalui pemilih warna HSV GPU, aktifkan Adaptive Artwork Accent atau Adaptive Acrylic Tint yang menjaga kontras WCAG AA, atau impor/ekspor preset .ferric-theme.json."
           },
           {
             "kind": "table",
@@ -1448,8 +1584,12 @@ export const docs: Record<'en' | 'id', DocContent> = {
                 "Pemilihan adaptor DirectX 11 mengutamakan iGPU agar GPU diskrit NVIDIA/AMD pada laptop tetap tidur (0 DLL NVIDIA termuat saat uji idle)."
               ],
               [
-                "Discord RPC & Ferric Connect",
-                "Opsi lokal Discord IPC (\\\\.\\pipe\\discord-ipc-0..9) dan discovery QR LAN (port UDP 43821, aktif hanya saat tab Settings > Connect dibuka)."
+                "Discord Rich Presence",
+                "IPC Discord lokal opsional (\\\\.\\pipe\\discord-ipc-0..9) di Settings > Integrations dengan opsi Show Listen Button (otomatis disembunyikan saat Hide Track Details aktif)."
+              ],
+              [
+                "Ferric Connect (TOFU X25519)",
+                "Sinkronisasi antrean, like, dan handoff speaker dua arah dengan Ferric Android via LAN (port UDP 43821) maupun ChaCha20-Poly1305 Cloud E2EE Relay. Dikontrol lewat toggle persisten Connect On / Off, persetujuan TOFU Device Approval 1-klik dengan kunci X25519 per perangkat terenkripsi DPAPI, pencabutan di Trusted Devices, dan pairing QR Reed-Solomon."
               ]
             ]
           }
@@ -1465,7 +1605,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
             "items": [
               "Buka Settings > About untuk melihat versi terpasang, menyalin informasi sistem lewat Copy System Info, mengatur cek pembaruan otomatis saat startup, atau menekan Check for Updates secara manual.",
               "Jika rilis baru tersedia, pembaruan baru diunduh setelah Anda menekan Update Now dari host rilis GitHub dan diverifikasi dengan SHA256SUMS.txt.",
-              "Upgrade MSI menutup instance aktif atau yang berjalan di tray dengan aman sembari mempertahankan database SQLite, preset EQ, dan tema Anda."
+              "Upgrade MSI menutup instance aktif atau yang berjalan di tray dengan aman sembari mempertahankan database SQLite, preset EQ, Trusted Devices, dan tema Anda."
             ]
           },
           {
@@ -1481,6 +1621,100 @@ export const docs: Record<'en' | 'id', DocContent> = {
             "kind": "note",
             "title": "Uninstall bersih",
             "text": "Uninstall penuh melalui Windows Apps menutup proses Ferric yang berjalan dan menghapus biner aplikasi, %LOCALAPPDATA%\\LivelyDesk\\Ferric, serta profil sementara login Spotify (%TEMP%\\ferric-spotify-browser-*) tanpa menyentuh WallpaperLive, TransparentBar, maupun folder musik lokal asli Anda."
+          }
+        ]
+      },
+      {
+        "id": "ferric-android-install",
+        "group": "ferric-android",
+        "title": "Pasang Ferric Android dan pilih APK yang sesuai",
+        "blocks": [
+          {
+            "kind": "table",
+            "headings": [
+              "Paket",
+              "Kegunaan"
+            ],
+            "rows": [
+              [
+                "APK arm64-v8a (ferric-v0.1.4-android-arm64-v8a.apk)",
+                "Build ringkas yang disarankan (29.5 MB) untuk mayoritas ponsel Android 64-bit modern pada Android 9+ (API 28+). Sudah 16 KB ELF page-aligned untuk Android 15+."
+              ],
+              [
+                "APK Universal (ferric-v0.1.4-android-universal.apk)",
+                "Build kompatibilitas luas (67.4 MB) yang memuat arm64-v8a, armeabi-v7a, dan x86_64."
+              ],
+              [
+                "Manifes SHA-256 (SHA256SUMS.txt)",
+                "Manifes checksum terpadu untuk memverifikasi APK rilis bertanda tangan keystore 04c02b35...7fc5d (CN=Rafly Firmansyah, OU=Ferric, O=LivelyDesk, C=ID)."
+              ]
+            ]
+          },
+          {
+            "kind": "ol",
+            "items": [
+              "Unduh APK arm64-v8a atau Universal dari Download Hub LivelyDesk atau Ferric GitHub Releases (rilis terpadu v0.1.4+), lalu cocokkan SHA-256 dengan SHA256SUMS.txt.",
+              "Buka berkas APK di ponsel Android Anda dan izinkan pemasangan dari browser atau file manager. Jika sebelumnya memakai build debug, uninstall versi debug sekali terlebih dahulu sebelum memasang APK rilis bertanda tangan keystore resmi.",
+              "Berikan izin Notifikasi dan akses Audio (Scoped Storage via MediaStore atau Folder picker; tanpa perlu root).",
+              "Buka tab You untuk login Spotify (Free & Premium), YouTube Music, atau OpenSubsonic/Navidrome, pilih folder musik lokal di Settings & Storage, dan tambahkan widget layar utama bila diinginkan."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ferric-android-features",
+        "group": "ferric-android",
+        "title": "Gunakan Liquid Glass, audio Oboe 64-bit, Share Studio, dan widget",
+        "blocks": [
+          {
+            "kind": "table",
+            "headings": [
+              "Kemampuan",
+              "Yang bisa dilakukan"
+            ],
+            "rows": [
+              [
+                "You Hub, sampul HD & Queue",
+                "Jelajahi YouTube Music Home/Search/Smart Radio, sinkronisasi dua arah Spotify (Free & Premium) serta OpenSubsonic, tampilkan sampul HD w120-w1200 (crop 4:3), simpan riwayat lagu di Queue + Refresh Up Next, dan unduh lagu offline langsung dari Full Player."
+              ],
+              [
+                "DSP Oboe 64-bit & Studio Equalizer",
+                "Core audio Rust bersama (ferric_mobile_ffi) lewat Google Oboe (AAudio / OpenSL ES, SampleRateConversionQuality::Best) dan AndroidX Media3 dengan EQ 10-band DirectForm1<f64> 64-bit, 24 profil AutoEq, resampling sinc 256-tap Blackman-Harris, dither TPDF, peak limiter stereo, dan ReplayGain opt-in."
+              ],
+              [
+                "AGSL Liquid Glass & Tema",
+                "Efek refraksi lensa cembung AGSL RenderEffect satu pass di Android 13+ dengan fallback LegacyFrostBlur halus di Android 9-12, empat tema lengkap, dan aksen warna WCAG AA+ (>= 5.2:1)."
+              ],
+              [
+                "Share Studio (Photo, Video, Poster)",
+                "Buat kartu Photo PNG kristal, video lirik H.264/AAC MP4 10-60 dtk (9:16 & 1:1 lengkap dengan pratinjau audio & scrubber 64-bar), serta Poster 3D 1-5 kartu dengan Card Size 65%-105%, Custom BG, 6 gaya cutout Behind-Subject ML Kit, dan 9 efek vektor (Stars, Hearts, Embers, Bokeh, Leaks, Prism, Grain, Beams, Confetti)."
+              ],
+              [
+                "Tiga Widget Layar Utama",
+                "Pasang Ferric Strip (4x1), Ferric Cover (2x2), atau Ferric Glass (4x2) bergaya Glass, Clear glass, Dark, Light, atau Cover colour lengkap dengan stopwatch Chronometer real-time dan sinkronisasi progres handoff Desktop."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ferric-android-connect-updates",
+        "group": "ferric-android",
+        "title": "Hubungkan Ferric Connect dan perbarui APK di dalam aplikasi",
+        "blocks": [
+          {
+            "kind": "ol",
+            "items": [
+              "Buka You > Ferric Connect dan nyalakan toggle persisten Connect On / Off. Ketuk Scan QR untuk memindai kode QR Desktop memakai Google Code Scanner (tanpa izin kamera tambahan) atau pindai lewat kamera sistem via deep-link ferric://pair.",
+              "Konfirmasi perangkat baru sekali klik pada dialog TOFU Device Approval. Setiap perangkat memperoleh kunci E2EE X25519 terisolasi yang disimpan terenkripsi dalam hardware Android Keystore (AES-256-GCM) dan dapat dicabut kapan saja lewat Trusted Devices.",
+              "Status putar/jeda, edit antrean, like, dan handoff speaker berpindah mulus melalui Wi-Fi lokal atau ChaCha20-Poly1305 Cloud E2EE Relay, dilengkapi reconnect otomatis ConnectivityManager.NetworkCallback saat jaringan berganti.",
+              "Buka You > About Ferric untuk mengecek pembaruan. Mulai v0.1.4, pembaruan Android mengunduh APK langsung di dalam aplikasi lengkap dengan progres, verifikasi SHA-256 terhadap SHA256SUMS.txt, dan peluncuran installer Android tanpa membuka browser eksternal."
+            ]
+          },
+          {
+            "kind": "note",
+            "title": "Perilaku latar belakang & Swipe from Recents",
+            "text": "Berpindah ke layar Home atau aplikasi lain tetap mempertahankan pemutaran mulus melalui Media3 Foreground Service, sementara mengusap Ferric dari daftar Recents Android otomatis menghentikan pemutaran, melepas fokus audio, dan menutup layanan dengan bersih."
           }
         ]
       },
@@ -1535,12 +1769,24 @@ export const docs: Record<'en' | 'id', DocContent> = {
               [
                 "Native Acrylic Ferric tampak solid",
                 "DirectComposition Acrylic bekerja optimal di Windows 11 dengan Transparency Effects aktif; gunakan preset tema lain di Settings > Appearance pada Windows 10."
+              ],
+              [
+                "Pairing atau handoff Ferric Connect gagal",
+                "Pastikan Connect On aktif di Windows dan Android, setujui dialog TOFU Device Approval 1-klik saat pairing pertama, pastikan perangkat tidak dicabut di Trusted Devices, atau pindai ulang QR."
+              ],
+              [
+                "APK Ferric Android gagal dipasang menimpa build lama",
+                "Jika sebelumnya terpasang build debug, uninstall aplikasi debug sekali terlebih dahulu sebelum memasang APK rilis bertanda tangan keystore 04c02b35...7fc5d, lalu cek SHA256SUMS.txt."
+              ],
+              [
+                "Behind Subject pada Poster Android tidak mendeteksi subjek",
+                "Gunakan foto dengan objek orang/subjek depan yang jelas; ML Kit otomatis fallback ke Selfie Segmentation bawaan bila unduhan model subjek belum selesai."
               ]
             ]
           },
           {
             "kind": "p",
-            "text": "TransparentBar menyimpan diagnostik startup di lokasi berikut (untuk Ferric, gunakan Copy System Info di Settings > About):"
+            "text": "TransparentBar menyimpan diagnostik startup yang otomatis dipangkas maksimal 64 KB di lokasi berikut (untuk Ferric Desktop, gunakan Copy System Info di Settings > About):"
           },
           {
             "kind": "code",
@@ -1572,14 +1818,14 @@ export const docs: Record<'en' | 'id', DocContent> = {
             "kind": "ol",
             "items": [
               "Periksa issue yang sudah ada pada proyek terkait sebelum membuka laporan baru.",
-              "Sertakan versi aplikasi dan build Windows dari winver. Untuk TransparentBar, sebutkan installer atau portable (BUILD.txt mencatat versi dan commit); untuk Ferric, tempelkan hasil Copy System Info dari Settings > About.",
+              "Sertakan versi aplikasi dan detail sistem: build Windows dari winver (untuk Desktop), commit pada BUILD.txt untuk TransparentBar portable, Copy System Info dari Settings > About untuk Ferric Desktop, atau versi Android, ABI, dan versi You > About Ferric untuk Ferric Android.",
               "Jelaskan perilaku yang diharapkan, hasil yang terjadi, pesan kesalahan lengkap, dan langkah reproduksi. Sertakan jumlah monitor serta alat taskbar lain. Untuk WallpaperLive, tambahkan GPU dan format media; untuk Ferric, sebutkan sumber audio (codec lokal, YouTube Music, Spotify, atau Subsonic) dan tema aktif.",
               "Lampirkan hanya tangkapan layar atau diagnostik relevan yang sudah diperiksa. Jelaskan media pribadi tanpa mengunggah file yang tidak boleh dibagikan."
             ]
           },
           {
             "kind": "p",
-            "text": "Sebutkan apakah perilaku berubah setelah pembaruan Windows, penyambungan ulang layar, pergantian perangkat audio, atau pergantian wallpaper. Rincian ini membantu membedakan masalah kompatibilitas, media, dan pemasangan tanpa membuang data Anda."
+            "text": "Sebutkan apakah perilaku berubah setelah pembaruan Windows atau Android, penyambungan ulang layar, pergantian perangkat audio, atau pergantian wallpaper. Rincian ini membantu membedakan masalah kompatibilitas, media, dan pemasangan tanpa membuang data Anda."
           },
           {
             "kind": "links",
@@ -1593,7 +1839,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
                 "url": "https://github.com/Raflyf/TransparentBar/issues"
               },
               {
-                "label": "Issue Ferric",
+                "label": "Issue Ferric & Ferric Android",
                 "url": "https://github.com/Raflyf/Ferric/issues"
               }
             ]
@@ -1607,7 +1853,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
         "blocks": [
           {
             "kind": "p",
-            "text": "WallpaperLive memakai GPL-3.0-or-later; TransparentBar dan Ferric memakai MIT. Lisensi aplikasi mencakup perangkat lunak, bukan karya wallpaper atau rekaman musik pihak ketiga. Baca pemberitahuan dependensi dan ketentuan tiap pembuat secara terpisah. libmpv tetap merupakan unduhan decoder terpisah untuk WallpaperLive."
+            "text": "WallpaperLive memakai GPL-3.0-or-later; TransparentBar, Ferric Desktop, dan Ferric Android memakai MIT. Lisensi aplikasi mencakup perangkat lunak, bukan karya wallpaper atau rekaman musik pihak ketiga. Baca pemberitahuan dependensi dan ketentuan tiap pembuat secara terpisah. libmpv tetap merupakan unduhan decoder terpisah untuk WallpaperLive."
           },
           {
             "kind": "table",
@@ -1625,14 +1871,18 @@ export const docs: Record<'en' | 'id', DocContent> = {
                 "Rust stable, x86_64-pc-windows-msvc, Visual Studio C++ build tools, dan Windows SDK. Pembuatan pemasang menggunakan WiX Toolset v5 (.NET 8 SDK)."
               ],
               [
-                "Ferric",
-                "Rust stable (x86_64-pc-windows-msvc), Visual Studio C++ build tools, Windows SDK, Python 3 (untuk verifikasi PE hardening), serta WiX Toolset melalui scripts\\Installer.ps1."
+                "Ferric (Windows)",
+                "Rust stable (x86_64-pc-windows-msvc), Visual Studio C++ build tools, Windows SDK, Python 3 (untuk verifikasi PE hardening), serta .\\scripts\\build-release.ps1 / WiX Toolset."
+              ],
+              [
+                "Ferric Android",
+                "Rust stable + cargo-ndk, Android SDK 36, Android NDK, dan Java/Gradle melalui .\\scripts\\build-android.ps1 pada apps/ferric-android (menghasilkan APK ganda 16 KB aligned)."
               ]
             ]
           },
           {
             "kind": "p",
-            "text": "Pengguna pemasang tidak perlu membangun aplikasi dari sumber. README berikut menjelaskan pembuatan paket dan pemeriksaan kontribusi. Build otomatis tidak memastikan kompatibilitas desktop. Donasi bersifat pilihan dan tidak membuka atau membatasi fitur; halaman dukungan terbuka hanya saat dipilih."
+            "text": "Pengguna pemasang atau APK tidak perlu membangun aplikasi dari sumber. README berikut menjelaskan pembuatan paket dan pemeriksaan kontribusi. Build otomatis tidak memastikan kompatibilitas pada semua perangkat. Donasi bersifat pilihan dan tidak membuka atau membatasi fitur; halaman dukungan terbuka hanya saat dipilih."
           },
           {
             "kind": "links",
@@ -1662,8 +1912,12 @@ export const docs: Record<'en' | 'id', DocContent> = {
                 "url": "https://github.com/Raflyf/Ferric/blob/main/LICENSE"
               },
               {
-                "label": "Petunjuk build Ferric",
+                "label": "Petunjuk build Ferric & Android",
                 "url": "https://github.com/Raflyf/Ferric/blob/main/README.md"
+              },
+              {
+                "label": "CHANGELOG lengkap Ferric",
+                "url": "https://github.com/Raflyf/Ferric/blob/main/CHANGELOG.md"
               },
               {
                 "label": "WallpaperLive Code signing policy",
