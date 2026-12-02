@@ -401,7 +401,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
 
           <div className="space-y-4 pt-6 border-t border-fg/10">
             <a
-              href={frA.downloadUrl ?? 'https://github.com/Raflyf/Ferric/releases/tag/android-v0.1.1'}
+              href={frA.downloadUrl ?? 'https://github.com/Raflyf/Ferric/releases/latest'}
               className="motion-button w-full min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-burnt text-ink font-semibold text-xs sm:text-sm hover:bg-burnt-hover shadow-md shadow-burnt/20"
             >
               <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -409,7 +409,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
             </a>
 
             <a
-              href={frA.portableUrl ?? 'https://github.com/Raflyf/Ferric/releases/tag/android-v0.1.1'}
+              href={frA.portableUrl ?? 'https://github.com/Raflyf/Ferric/releases/latest'}
               className="motion-button w-full min-h-11 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-fg/5 hover:bg-fg/10 text-fg border border-fg/15 font-semibold text-xs"
             >
               <Package className="w-4 h-4 text-accent-text shrink-0" aria-hidden="true" />
@@ -419,7 +419,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
             <div className="text-center py-0.5 min-h-[2.75rem] flex flex-col justify-center">
               {frA.version && (
                 <div className="text-[11px] text-fg/70 font-mono">
-                  Android {frA.version.replace(/^android-v/, '')}{frA.sizeMb && <>, {t.download.about} {frA.sizeMb}</>} ·{' '}
+                  Android {frA.version.replace(/^(?:android-)?v/, '')}{frA.sizeMb && <>, {t.download.about} {frA.sizeMb}</>} ·{' '}
                   <a
                     href={`https://github.com/Raflyf/Ferric/releases/download/${encodeURIComponent(frA.version)}/SHA256SUMS.txt`}
                     target="_blank"
@@ -442,7 +442,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
 
             <div className="grid grid-cols-2 gap-2 pt-1">
               <a
-                href="https://github.com/Raflyf/Ferric/releases/tag/android-v0.1.1"
+                href="https://github.com/Raflyf/Ferric/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="min-h-11 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-fg/5 hover:bg-fg/10 text-fg border border-fg/15 text-xs font-medium transition-colors"
@@ -526,7 +526,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
               {t.download.frPolicyLink}
             </a>
             <a
-              href="https://github.com/Raflyf/Ferric/releases/tag/android-v0.1.1"
+              href="https://github.com/Raflyf/Ferric/releases/latest"
               target="_blank"
               rel="noopener noreferrer"
               className="min-h-11 sm:min-h-0 pointer-coarse:min-h-11 inline-flex items-center text-accent-text underline underline-offset-2"

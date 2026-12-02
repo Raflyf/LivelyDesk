@@ -15,7 +15,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
     releases.TransparentBar.status === 'unavailable' ||
     releases.Ferric.status === 'unavailable' ||
     releases.FerricAndroid.status === 'unavailable';
-  const androidVer = releases.FerricAndroid.version?.replace(/^android-/, '') ?? 'v0.1.1';
+  const androidVer = releases.FerricAndroid.version?.replace(/^android-/, '') ?? 'v0.1.4';
 
   return (
     <section className="relative pt-12 pb-16 md:pt-20 md:pb-24 px-4 sm:px-6 max-w-6xl mx-auto">
@@ -63,7 +63,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
         </div>
 
         <p className="text-xs font-mono text-fg/75 pt-1">
-          WallpaperLive {releases.WallpaperLive.version ?? 'v0.2.6'} · TransparentBar {releases.TransparentBar.version ?? 'v0.2.7'} · Ferric {releases.Ferric.version ?? 'v0.1.3'} · Ferric Android {androidVer} · {t.hero.metaInfo}
+          WallpaperLive {releases.WallpaperLive.version ?? 'v0.2.6'} · TransparentBar {releases.TransparentBar.version ?? 'v0.2.7'} · Ferric {releases.Ferric.version ?? 'v0.1.4'} · Ferric Android {androidVer} · {t.hero.metaInfo}
           {anyUnavailable && (
             <span className="block mt-1">
               {t.download.releaseUnavailable}{' '}
@@ -95,7 +95,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
               </a>{' '}
               ·{' '}
               <a
-                href="https://github.com/Raflyf/Ferric/releases/tag/android-v0.1.1"
+                href="https://github.com/Raflyf/Ferric/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center pointer-coarse:min-h-11 underline text-accent-text"

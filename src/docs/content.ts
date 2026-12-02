@@ -515,11 +515,11 @@ export const docs: Record<'en' | 'id', DocContent> = {
             ],
             "rows": [
               [
-                "Windows installer (ferricsetup-v0.1.1.msi)",
+                "Windows installer (ferricsetup-v0.1.4.msi)",
                 "Per-user installation, Start Menu shortcut (AppUserModelID), and clean root-level uninstall."
               ],
               [
-                "Portable ZIP (Ferric-v0.1.1-windows-x86_64.zip)",
+                "Portable ZIP (Ferric-v0.1.4-windows-x86_64.zip)",
                 "Running without installation. Extract the archive into a permanent folder."
               ],
               [
@@ -1351,11 +1351,11 @@ export const docs: Record<'en' | 'id', DocContent> = {
             ],
             "rows": [
               [
-                "Pemasang Windows (ferricsetup-v0.1.1.msi)",
+                "Pemasang Windows (ferricsetup-v0.1.4.msi)",
                 "Pemasangan per pengguna, pintasan Start Menu (AppUserModelID), dan uninstall bersih hingga ke akar."
               ],
               [
-                "ZIP portable (Ferric-v0.1.1-windows-x86_64.zip)",
+                "ZIP portable (Ferric-v0.1.4-windows-x86_64.zip)",
                 "Berjalan tanpa pemasangan. Ekstrak seluruh arsip ke folder permanen."
               ],
               [

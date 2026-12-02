@@ -187,12 +187,12 @@ async function fetchAndroidFallback(signal: AbortSignal): Promise<ReleaseState> 
   for (const value of releases) {
     const release = record(value);
     if (release.draft === true) continue;
-    if (latest === null && release.prerelease === false && typeof release.tag_name === 'string' && release.tag_name.startsWith('android-v')) {
+    const assets = Array.isArray(release.assets) ? release.assets.map(record) : [];
+    const hasApk = assets.some(asset => typeof asset.name === 'string' && /\.apk$/i.test(asset.name));
+    if (latest === null && release.prerelease === false && hasApk) {
       latest = parseLatestRelease('FerricAndroid', release);
     }
-    if (!Array.isArray(release.assets)) continue;
-    for (const rawAsset of release.assets) {
-      const asset = record(rawAsset);
+    for (const asset of assets) {
       if (typeof asset.name === 'string' && /\.apk$/i.test(asset.name) && typeof asset.download_count === 'number' && Number.isSafeInteger(asset.download_count)) {
         total += asset.download_count;
       }

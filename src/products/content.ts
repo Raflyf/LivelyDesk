@@ -188,7 +188,7 @@ export const products: Record<ProductSlug, Product> = {
   },
   ferric: {
     name: 'Ferric',
-    version: '0.1.3',
+    version: '0.1.4',
     icon: '/icons/ferric.png',
     license: 'MIT',
     repository: 'https://github.com/Raflyf/Ferric',
@@ -208,9 +208,9 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'ul',
                 items: [
-                  'Sign in directly with Spotify (Free or Premium, no API key or Developer Client ID required) under Settings > Accounts to sync your Liked Songs, personal and followed playlists, and personalized Recommended Stations into Ferric.',
-                  'Scan local lossless/lossy folders (FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, AIFF), browse YouTube Music Home/Search/Smart Radio, connect OpenSubsonic/Navidrome, or import public playlist URLs and .m3u/.csv files.',
-                  'Pure-Rust dual-deck engine with gapless album playback, 0-12 s auto-crossfade (140 Hz Bass-Swap Automix, S-Curve Velvet, Equal-Power), 10-band parametric Biquad EQ, 24 built-in AutoEq profiles, Equalizer APO import/export, ReplayGain, Sleep Timer, and one-click bottom-bar Playback Speed (0.75x to 1.5x).',
+                  'Two-way cloud sync & local playback: sign in directly with Spotify (Free or Premium) or YouTube Music to mirror Liked Songs, playlists, and Recommended Stations automatically, connect OpenSubsonic/Navidrome (with Disconnect), scan local lossless folders (FLAC/ALAC/Opus/MP3/WAV/AIFF), and hot-switch WASAPI audio output devices live.',
+                  'High-precision dual-deck audio engine: 64-bit DirectForm1 parametric 10-band EQ integrated cleanly into Native Acrylic with adaptive artwork tint, 256-tap Blackman-Harris sinc resampling, TPDF dither, stereo-linked peak limiting, opt-in ReplayGain, 24 AutoEq profiles, APO presets, 0-12 s Automix crossfade, and 0.75x-1.5x Playback Speed.',
+                  'Ferric Connect TOFU X25519 & HD artwork: bidirectional queue/like sync and seamless speaker handoff over LAN or E2EE relay with 1-click TOFU Device Approval (per-device keys encrypted via DPAPI), Trusted Devices management, 3 background cover workers with w600 HD upgrades, zero-clone O(1) search, and Fullscreen Synced Lyrics.',
                   '4-stage synchronized lyrics waterfall (local .lrc sidecar, embedded tags, LRCLIB, Lyrics.ovh) with timing offset buttons (-0.5s / +0.5s), Fullscreen Synced Lyrics aurora stage with live signal path telemetry, and optional docked HD music video clips.',
                   'Four themes (AMOLED Black default, Native Acrylic, Obsidian Studio, Warm Cream Light) with GPU HSV tint picker, Adaptive Artwork Accent, and Adaptive Acrylic Tint calibrated for WCAG AA contrast.',
                   'Full Windows SMTC integration (album cover art, live timeline position, and seekbar support for Quick Settings, Nusa Pro, NotchPixel, and ModernFlyouts), taskbar thumbnail media buttons, and device-theme-aware dark/light system tray controls.',
@@ -230,7 +230,7 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'ol',
                 items: [
-                  'Download the per-user Windows x64 MSI installer (ferricsetup-v0.1.1.msi) or portable ZIP (Ferric-v0.1.1-windows-x86_64.zip) from the official GitHub Release and verify its SHA-256 digest against SHA256SUMS.txt.',
+                  'Download the per-user Windows x64 MSI installer (ferricsetup-v0.1.4.msi) or portable ZIP (Ferric-v0.1.4-windows-x86_64.zip) from the official GitHub Release and verify its SHA-256 digest against SHA256SUMS.txt.',
                   'Run Setup for your user account without administrator privileges, or extract the portable ZIP into a permanent folder.',
                   'Open Settings > Accounts and sign in through the unified Spotify Account (Free & Premium) card to sync your Spotify playlists and library, or connect YouTube Music / OpenSubsonic. Add local music folders under Settings > Storage.',
                   'Open Settings > Appearance to switch between AMOLED Black, Native Acrylic, Obsidian Studio, and Warm Cream Light, or adjust UI zoom (Ctrl - / Ctrl + / Ctrl 0).',
@@ -300,9 +300,9 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'ul',
                 items: [
-                  'Login langsung memakai akun Spotify (Free maupun Premium, tanpa API key atau Developer Client ID) di Settings > Accounts untuk menyinkronkan Liked Songs, playlist pribadi maupun yang diikuti, serta Recommended Stations langsung ke Ferric.',
-                  'Pindai folder audio lossless/lossy lokal (FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, AIFF), jelajahi YouTube Music Home/Search/Smart Radio, hubungkan OpenSubsonic/Navidrome, atau impor URL playlist publik dan berkas .m3u/.csv.',
-                  'Engine dual-deck murni Rust dengan pemutaran album gapless, auto-crossfade 0-12 detik (Bass-Swap Automix 140 Hz, S-Curve Velvet, Equal-Power), EQ parametrik Biquad 10-band, 24 profil AutoEq bawaan, impor/ekspor Equalizer APO, ReplayGain, Sleep Timer, dan tombol Playback Speed (0.75x sampai 1.5x) langsung di bar bawah.',
+                  'Sinkronisasi cloud dua arah & pemutaran lokal: login langsung dengan akun Spotify (Free atau Premium) maupun YouTube Music untuk menyinkronkan Liked Songs, playlist, dan Recommended Stations secara otomatis, sambungkan OpenSubsonic/Navidrome (lengkap dengan Disconnect), pindai folder lossless lokal (FLAC/ALAC/Opus/MP3/WAV/AIFF), serta ganti perangkat output WASAPI secara langsung saat memutar.',
+                  'Engine audio presisi tinggi: EQ parametrik 10-band 64-bit DirectForm1 menyatu dengan Native Acrylic serta aksen sampul adaptif, resampling sinc 256-tap Blackman-Harris, dither TPDF, peak limiter stereo, ReplayGain opt-in, 24 profil AutoEq, impor/ekspor APO, crossfade Automix 0-12 dtk, dan Playback Speed 0.75x-1.5x.',
+                  'Ferric Connect TOFU X25519 & sampul HD: sinkronisasi antrean/like dua arah dan handoff speaker mulus via LAN atau relay E2EE dengan persetujuan perangkat TOFU sekali klik (kunci per perangkat terenkripsi DPAPI), manajemen Trusted Devices, 3 worker sampul HD w600, pencarian nol-kloning O(1), serta Fullscreen Synced Lyrics.',
                   'Lirik tersinkron 4 tahap (berkas .lrc lokal, tag tertanam, LRCLIB, Lyrics.ovh) lengkap dengan geser waktu (-0.5s / +0.5s), tampilan Fullscreen Synced Lyrics berlatar aurora beserta telemetri jalur sinyal real-time, serta pemutar klip video HD opsional.',
                   'Empat preset tema (AMOLED Black bawaan, Native Acrylic, Obsidian Studio, Warm Cream Light) dengan pemilih warna HSV GPU, Adaptive Artwork Accent, dan Adaptive Acrylic Tint yang menjaga kontras WCAG AA.',
                   'Integrasi penuh Windows SMTC (sampul album, posisi timeline real-time, dan seek untuk Quick Settings, Nusa Pro, NotchPixel, ModernFlyouts), tombol kontrol di thumbnail taskbar, serta menu tray dark/light mengikuti tema Windows.',
@@ -322,7 +322,7 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'ol',
                 items: [
-                  'Unduh pemasang MSI per pengguna Windows x64 (ferricsetup-v0.1.1.msi) atau ZIP portable (Ferric-v0.1.1-windows-x86_64.zip) dari GitHub Release resmi, lalu cocokkan hash SHA-256 dengan SHA256SUMS.txt.',
+                  'Unduh pemasang MSI per pengguna Windows x64 (ferricsetup-v0.1.4.msi) atau ZIP portable (Ferric-v0.1.4-windows-x86_64.zip) dari GitHub Release resmi, lalu cocokkan hash SHA-256 dengan SHA256SUMS.txt.',
                   'Jalankan Setup untuk akun pengguna Anda tanpa hak administrator, atau ekstrak ZIP portable ke folder permanen.',
                   'Buka Settings > Accounts lalu login melalui kartu terpadu Spotify Account (Free & Premium) untuk menyinkronkan playlist dan library Spotify Anda, atau hubungkan YouTube Music / OpenSubsonic. Tambahkan folder musik lokal lewat Settings > Storage.',
                   'Buka Settings > Appearance untuk beralih antara AMOLED Black, Native Acrylic, Obsidian Studio, dan Warm Cream Light, atau atur zoom UI (Ctrl - / Ctrl + / Ctrl 0).',
@@ -381,7 +381,7 @@ export const products: Record<ProductSlug, Product> = {
   },
   'ferric-android': {
     name: 'Ferric Android',
-    version: '0.1.1',
+    version: '0.1.4',
     icon: '/icons/ferric.png',
     license: 'MIT',
     repository: 'https://github.com/Raflyf/Ferric',
@@ -389,29 +389,29 @@ export const products: Record<ProductSlug, Product> = {
       en: {
         title: 'Ferric Android: Liquid Glass, Share Studio & Rust Oboe Music Player | LivelyDesk',
         heading: 'Native Rust Oboe, AGSL Liquid Glass & Share Studio for Android',
-        description: 'Android 9+ companion music player in Jetpack Compose with single-pass AGSL Liquid Glass, pure-Rust Oboe audio engine, H.264/AAC MP4 Share Studio, ML Kit 3D Posters, Spotify & YouTube Music sync, and 3 widgets.',
-        intro: 'Ferric Android pairs a Jetpack Compose interface and single-pass AGSL Liquid Glass optical lens effects with the same pure-Rust audio engine behind Ferric Desktop, outputting over Google Oboe (AAudio / OpenSL ES) and Media3 foreground sessions. Sign in and sync Spotify (Free & Premium), YouTube Music, or OpenSubsonic, normalize loudness with ReplayGain, and export lyric clips or 3D multi-card Posters in Share Studio.',
+        description: 'Android 9+ companion music player in Jetpack Compose with AGSL Liquid Glass + LegacyFrostBlur, 64-bit sinc Oboe audio, Share Studio MP4 & 9-effect ML Kit 3D Posters, TOFU QR Connect, and in-app APK updates.',
+        intro: 'Ferric Android pairs a Jetpack Compose interface and single-pass AGSL Liquid Glass optics (with LegacyFrostBlur fallback on Android 9-12) with the same 64-bit pure-Rust audio engine behind Ferric Desktop, outputting over Google Oboe (AAudio / OpenSL ES) and Media3 foreground sessions. Sign in and sync Spotify (Free & Premium), YouTube Music, or OpenSubsonic, use 1-click TOFU X25519 Connect with Google QR scanning, export lyric clips or 3D Posters in Share Studio, and update APKs directly in-app.',
         boundary: 'Ferric Android is a client music player and library manager for Android 9+ (API 28+). No copyrighted audio files are bundled; local storage folders and optional streaming accounts belong strictly to the user.',
         guideSection: '',
         sections: [
           {
             id: 'features',
-            title: 'AGSL Liquid Glass, Share Studio, Oboe audio & Spotify sync',
+            title: 'AGSL Liquid Glass, Share Studio, 64-bit Oboe audio & TOFU Connect',
             blocks: [
               {
                 kind: 'ul',
                 items: [
-                  'Unified Music Discovery, ReplayGain & Personalized Radio: browse YouTube Music Home/Search/Smart Radio, sign in with Spotify (Free & Premium supported) or OpenSubsonic/Navidrome, normalize loudness automatically via YouTube Music loudnessDb & local REPLAYGAIN_TRACK_GAIN, and build personalized Up Next queues from search.',
-                  'Pure-Rust Oboe Engine (ferric_mobile_ffi) & Uniform Studio Equalizer: shared Symphonia, Opus, Rubato, and 10-band Biquad AutoEq pipeline bridged over JNI to Oboe (AAudio with OpenSL ES fallback), paired with AndroidX Media3 Foreground MediaSessionService and a fixed-height Studio Equalizer modal.',
-                  'Single-pass AGSL RenderEffect Liquid Glass optics paired with pre-warmed AuroraBackdrop & floating Navigation Pill live backdrop, four complete themes (Liquid Glass, AMOLED Black, Obsidian Studio, Warm Cream Light), and WCAG AA+ (>= 5.2:1) adaptive accents.',
-                  'Share Studio (Photo, Video MP4 & 3D Poster Studio): export crystal PNG lyric cards with Custom BG & outline watermark toggle, 10s-60s H.264/AAC .mp4 synced lyric videos (9:16 & 1:1 with live audio preview & 64-bar waveform scrubber), and 1-5 card 3D Posters with touch drag/pinch/rotate plus on-device ML Kit Subject Segmentation depth layering.',
-                  'Three Home Screen App Widgets: Ferric Strip (4x1), Ferric Cover (2x2), and Ferric Glass (4x2) with a live FerricWidgetConfigActivity picker and full-res Album Art FileProvider pipeline.',
-                  'Ferric Connect & Security: encrypted LAN Wi-Fi / Cloud E2EE Relay handoff via Reed-Solomon QR codes, Android Keystore AES-256-GCM credential vault, 16 KB ELF page alignment, and keystore-signed APKs.'
+                  'Unified Music Discovery, HD Covers & Queue Control: browse YouTube Music Home/Search/Smart Radio, sign in with Spotify (Free & Premium) or OpenSubsonic/Navidrome, view w120-w1200 HD artwork with 4:3 crop, keep Queue play history + Refresh Up Next, and download offline directly from the Full Player.',
+                  '64-Bit Pure-Rust Oboe Engine (ferric_mobile_ffi) & Studio Equalizer: 64-bit DirectForm1 parametric 10-band EQ, 256-tap Blackman-Harris sinc resampling, TPDF dither, stereo-linked peak limiting, opt-in ReplayGain, and Oboe SampleRateConversionQuality::Best paired with AndroidX Media3.',
+                  'Android 9-15 Optical & Frosted Rendering: API-gated @RequiresApi AGSL Liquid Glass lenses across held & idle navigation pill states, LegacyFrostBlur software frost for Android 9-12 devices, 4 complete themes, and WCAG AA+ (>= 5.2:1) adaptive accents.',
+                  'Share Studio (Photo, Video MP4 & 3D Poster Studio): adjustable 65%-105% Card Size with pixel-accurate scaling, PNG cards, 10s-60s H.264/AAC .mp4 lyric videos (9:16 & 1:1 with live audio preview & 64-bar scrubber), multi-card 3D Posters with multi-subject ML Kit Behind-Subject styles, and 9 Poster vector effects (Stars, Hearts, Embers, Bokeh, Leaks, Prism, Grain, Beams, Confetti).',
+                  'TOFU X25519 Connect, Google QR Scan & In-App Updates: Connect On/Off toggle, 1-click Device Approval & Trusted Devices revocation, camera-permission-free Google Code Scanner QR pairing + ferric://pair deep-links, automatic ConnectivityManager reconnect, and direct in-app SHA-256 APK updates.',
+                  'Three Home Screen App Widgets: Ferric Strip (4x1), Ferric Cover (2x2), and Ferric Glass (4x2) with realtime Chronometer elapsed clock, desktop handoff sync, and Android Keystore AES-256-GCM encryption.'
                 ]
               },
               {
                 kind: 'p',
-                text: 'Built in Kotlin, Jetpack Compose, AndroidX Media3, and Rust FFI inside the shared Raflyf/Ferric monorepo (apps/ferric-android), compiled reproducibly on GitHub Actions.'
+                text: 'Built in Kotlin, Jetpack Compose, AndroidX Media3, and Rust FFI inside the shared Raflyf/Ferric monorepo (apps/ferric-android), published in parallel with Ferric Desktop under unified v* releases.'
               }
             ]
           },
@@ -422,10 +422,10 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'ol',
                 items: [
-                  'Open the official android-v0.1.1 release and pick ferric-v0.1.1-android-arm64-v8a.apk (28.2 MB) for modern 64-bit Android phones (Android 9+ / API 28+), or ferric-v0.1.1-android-universal.apk (78.1 MB) if your device needs armeabi-v7a or x86_64.',
-                  'Compare your downloaded APK SHA-256 checksum against SHA256SUMS.txt on the release page.',
+                  'Open the latest v0.1.4 unified Ferric release and pick ferric-v0.1.4-android-arm64-v8a.apk (29.5 MB) for modern 64-bit Android phones (Android 9+ / API 28+), or ferric-v0.1.4-android-universal.apk (67.4 MB) if your device needs armeabi-v7a or x86_64.',
+                  'Compare your downloaded APK SHA-256 checksum against SHA256SUMS.txt on the release page (future releases can also update and verify SHA-256 right inside Ferric About).',
                   'Open the APK on your phone, approve installation from your browser/file manager if prompted, and grant Notification + Audio access (Scoped Storage via MediaStore or Folder picker). Note: upgrading from debug builds requires uninstalling the debug app once before installing a release-signed APK.',
-                  'Open the You Hub tab to sign in and sync Spotify or YouTube Music, open Studio Equalizer or Theme Studio, use Share from any playing track for Photo/Video/Poster export, or pair Ferric Connect with Windows.',
+                  'Open the You Hub tab to sign in and sync Spotify or YouTube Music, open Studio Equalizer or Theme Studio, use Share from any playing track for Photo/Video/Poster export, or pair Ferric Connect via QR code.',
                   'Long-press your Android home screen and add Ferric Strip (4x1), Ferric Cover (2x2), or Ferric Glass (4x2).'
                 ]
               }
@@ -439,16 +439,16 @@ export const products: Record<ProductSlug, Product> = {
                 kind: 'table',
                 headings: ['Item', 'Specification'],
                 rows: [
-                  ['Minimum / Target OS', 'Android 9.0 (API 28) minimum; compiled against SDK 36, targeting Android 15 (targetSdk 35). AGSL Liquid Glass optics active on Android 13+.'],
-                  ['arm64-v8a APK', 'ferric-v0.1.1-android-arm64-v8a.apk (28.2 MB / 26.93 MiB, SHA-256 5966bc22...50a9c5). Recommended for modern 64-bit phones.'],
-                  ['Universal APK', 'ferric-v0.1.1-android-universal.apk (78.1 MB / 74.44 MiB, SHA-256 5a38ff18...3f7f4b6). Bundles arm64-v8a, armeabi-v7a, and x86_64.'],
+                  ['Minimum / Target OS', 'Android 9.0 (API 28) minimum; compiled against SDK 36, targeting Android 15 (targetSdk 35). AGSL Liquid Glass optics active on Android 13+; LegacyFrostBlur on Android 9-12.'],
+                  ['arm64-v8a APK', 'ferric-v0.1.4-android-arm64-v8a.apk (29.5 MB / 28.18 MiB, SHA-256 03339b49...61465e4). Recommended for modern 64-bit phones.'],
+                  ['Universal APK', 'ferric-v0.1.4-android-universal.apk (67.4 MB / 64.24 MiB, SHA-256 f9d5e392...36793cc). Bundles arm64-v8a, armeabi-v7a, and x86_64.'],
                   ['16 KB Page Size', 'libferric_mobile_ffi.so verified 16 KB ELF aligned for Android 15+ devices on arm64-v8a and x86_64.'],
                   ['Keystore Certificate', 'Signed official release APK (CN=Rafly Firmansyah, OU=Ferric, O=LivelyDesk, C=ID · Cert SHA-256 04c02b35...7fc5d).']
                 ]
               },
               {
                 kind: 'p',
-                text: 'Ferric Android v0.1.1 is verified across the release-android.yml workflow and actual Android device captures shown above. No fabricated RAM or battery benchmark numbers are claimed.'
+                text: 'Ferric Android v0.1.4 is verified across the unified release.yml workflow and actual Android device captures shown above. No fabricated RAM or battery benchmark numbers are claimed.'
               }
             ]
           },
@@ -459,12 +459,12 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'note',
                 title: 'Do I need root or Google Play Services?',
-                text: 'No. Ferric Android uses standard Android Media3, Oboe/AAudio, Scoped Storage (MediaStore + SAF), on-device ML Kit Subject Segmentation for optional Poster cutouts, and Android Keystore hardware encryption without root access.'
+                text: 'No. Ferric Android uses standard Android Media3, Oboe/AAudio, Scoped Storage (MediaStore + SAF), on-device ML Kit Subject Segmentation + Selfie fallback for Poster cutouts, and Android Keystore hardware encryption without root access.'
               },
               {
                 kind: 'note',
                 title: 'How does Ferric Connect sync with Ferric on Windows?',
-                text: 'Pair directly using the generated QR code from You > Ferric Connect. Communication runs end-to-end encrypted either across your local Wi-Fi network or through an E2EE relay session without exposing credentials in plaintext.'
+                text: 'Turn on Connect in You > Ferric Connect and pair via QR code (Google Code Scanner with zero camera permission prompt) or ferric://pair link. Once approved with 1-click TOFU Device Approval, communication uses per-device X25519 encrypted keys across local Wi-Fi or E2EE relay.'
               },
               {
                 kind: 'note',
@@ -478,29 +478,29 @@ export const products: Record<ProductSlug, Product> = {
       id: {
         title: 'Ferric Android: Pemutar Musik Liquid Glass, Share Studio & Rust Oboe | LivelyDesk',
         heading: 'Pemutar musik Android dengan AGSL Liquid Glass, Share Studio & Rust Oboe',
-        description: 'Aplikasi Android 9+ berantarmuka Jetpack Compose AGSL Liquid Glass, core audio Oboe murni Rust, Share Studio ekspor klip lirik MP4 H.264/AAC & Poster 3D ML Kit, sinkronisasi Spotify & YouTube Music, dan 3 widget.',
-        intro: 'Ferric Android memadukan antarmuka Jetpack Compose dan efek lensa optik AGSL Liquid Glass satu lintasan di atas engine audio murni Rust yang sama dengan Ferric Desktop, berjalan melalui Google Oboe (AAudio / OpenSL ES) dan layanan Media3. Login serta sinkronkan Spotify (Free & Premium), YouTube Music, atau OpenSubsonic, nikmati normalisasi ReplayGain, serta buat klip lirik MP4 dan Poster 3D multi-kartu lewat Share Studio.',
+        description: 'Aplikasi Android 9+ berantarmuka Jetpack Compose AGSL Liquid Glass + LegacyFrostBlur, core Oboe sinc 64-bit, Share Studio MP4 & Poster 3D 9 efek, pairing QR TOFU, serta update APK langsung.',
+        intro: 'Ferric Android memadukan antarmuka Jetpack Compose dengan efek lensa optik AGSL Liquid Glass (dan fallback LegacyFrostBlur di Android 9-12) di atas core audio 64-bit murni Rust yang sama dengan Ferric Desktop, berjalan via Google Oboe (AAudio / OpenSL ES) dan layanan Media3. Login serta sinkronkan Spotify (Free & Premium), YouTube Music, atau OpenSubsonic, gunakan pairing QR X25519 TOFU sekali klik, buat klip MP4 & Poster 3D di Share Studio, dan perbarui APK langsung di dalam aplikasi.',
         boundary: 'Ferric Android adalah pemutar musik dan pengelola pustaka untuk Android 9+ (API 28+). Tidak ada berkas musik berhak cipta yang disertakan; folder lokal serta akun streaming opsional sepenuhnya milik pengguna.',
         guideSection: '',
         sections: [
           {
             id: 'features',
-            title: 'AGSL Liquid Glass, Share Studio, engine audio Oboe & sinkronisasi Spotify',
+            title: 'AGSL Liquid Glass, Share Studio, core Oboe 64-bit & TOFU Connect',
             blocks: [
               {
                 kind: 'ul',
                 items: [
-                  'Eksplorasi Terpadu, ReplayGain & Radio Terpersonalisasi: jelajahi YouTube Music Home/Search/Smart Radio, masuk Spotify (mendukung Free & Premium) atau OpenSubsonic/Navidrome, samakan kenyaringan lewat loudnessDb & REPLAYGAIN_TRACK_GAIN, dan bangun antrean Up Next dari pemutaran pencarian.',
-                  'Engine Oboe murni Rust (ferric_mobile_ffi) & Studio Equalizer Konsisten: pipeline Symphonia, Opus, Rubato, dan EQ parametrik 10-band terhubung via JNI ke Oboe (jalur hardware AAudio dengan fallback OpenSL ES), dibalut AndroidX Media3 Foreground MediaSessionService dan modal Studio Equalizer tinggi tetap.',
-                  'Efek AGSL RenderEffect Liquid Glass satu lintasan dengan prapemanasan AuroraBackdrop & pill navigasi refraksi langsung, empat tema penuh (Liquid Glass, AMOLED Black, Obsidian Studio, Warm Cream Light), dan aksen WCAG AA+ (>= 5.2:1).',
-                  'Share Studio (Photo, Video MP4 & Poster Studio 3D): ekspor kartu lirik PNG dengan latar kustom & watermark luar kartu, video lirik H.264/AAC .mp4 berdurasi 10-60 dtk (rasio 9:16 & 1:1 lengkap dengan pratinjau audio langsung dan scrubber waveform 64-bar), serta kolase Poster 1-5 kartu dengan gestur cubit/putar dan segmentasi subjek ML Kit on-device.',
-                  'Tiga Widget Layar Utama: Ferric Strip (4x1), Ferric Cover (2x2), dan Ferric Glass (4x2) dengan halaman konfigurasi FerricWidgetConfigActivity dan FileProvider sampul album resolusi penuh.',
-                  'Ferric Connect & Keamanan: handoff terenkripsi via Wi-Fi LAN E2EE maupun Cloud E2EE Relay memakai QR Code Reed-Solomon, penyimpanan kredensial Android Keystore AES-256-GCM, perataan ELF 16 KB, dan APK bertanda tangan keystore resmi.'
+                  'Eksplorasi Terpadu, Sampul HD & Kontrol Antrean: jelajahi YouTube Music Home/Search/Smart Radio, masuk Spotify (Free & Premium) atau OpenSubsonic/Navidrome, nikmati sampul HD w120-w1200 dengan crop 4:3, riwayat antrean + Refresh Up Next, dan unduhan offline langsung dari Full Player.',
+                  'Engine Oboe Sinc 64-Bit (ferric_mobile_ffi) & Studio Equalizer: EQ parametrik 10-band DirectForm1<f64>, resampling sinc 256-tap Blackman-Harris, dither TPDF, peak limiter stereo, ReplayGain opt-in, serta kualitas resampling Oboe::Best dengan AndroidX Media3.',
+                  'Rendering Optik Android 9-15: lensa AGSL Liquid Glass terlindungi @RequiresApi untuk pill navigasi saat diam maupun digeser, LegacyFrostBlur software frost di Android 9-12, empat tema penuh, dan aksen WCAG AA+ (>= 5.2:1).',
+                  'Share Studio (Photo, Video MP4 & Poster Studio 3D): pengatur Card Size 65%-105% akurat piksel, kartu Foto PNG, video lirik H.264/AAC .mp4 10-60 dtk (9:16 & 1:1 dengan pratinjau audio & scrubber 64-bar), kolase Poster 3D multi-subjek ML Kit dengan 6 gaya outline/stiker, serta 9 efek vektor (Stars, Hearts, Embers, Bokeh, Leaks, Prism, Grain, Beams, Confetti).',
+                  'TOFU X25519 Connect, Scan QR & Update APK di Aplikasi: sakelar Connect On/Off, persetujuan perangkat TOFU sekali klik & pencabutan Trusted Devices, scan QR Google Code Scanner tanpa izin kamera + deep-link ferric://pair, auto-reconnect saat pindah jaringan, dan update APK SHA-256 langsung di aplikasi.',
+                  'Tiga Widget Layar Utama: Ferric Strip (4x1), Ferric Cover (2x2), dan Ferric Glass (4x2) dengan pewaktu Chronometer real-time, sinkronisasi handoff Desktop, dan enkripsi Android Keystore AES-256-GCM.'
                 ]
               },
               {
                 kind: 'p',
-                text: 'Dibangun dengan Kotlin, Jetpack Compose, AndroidX Media3, dan Rust FFI dalam monorepo bersama Raflyf/Ferric (apps/ferric-android) dan dikompilasi terbuka di GitHub Actions.'
+                text: 'Dibangun dengan Kotlin, Jetpack Compose, AndroidX Media3, dan Rust FFI dalam monorepo terpadu Raflyf/Ferric (apps/ferric-android) dan dirilis paralel bersama Ferric Desktop lewat tag v*.'
               }
             ]
           },
@@ -511,10 +511,10 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'ol',
                 items: [
-                  'Buka halaman rilis resmi android-v0.1.1 dan pilih ferric-v0.1.1-android-arm64-v8a.apk (28.2 MB) untuk mayoritas ponsel Android 64-bit modern (minimal Android 9 / API 28+), atau ferric-v0.1.1-android-universal.apk (78.1 MB) bila perangkat membutuhkan armeabi-v7a atau x86_64.',
-                  'Verifikasi hash SHA-256 APK yang Anda unduh terhadap SHA256SUMS.txt pada halaman rilis.',
+                  'Buka rilis terpadu terbaru v0.1.4 dan pilih ferric-v0.1.4-android-arm64-v8a.apk (29.5 MB) untuk mayoritas ponsel Android 64-bit modern (minimal Android 9 / API 28+), atau ferric-v0.1.4-android-universal.apk (67.4 MB) bila perangkat membutuhkan armeabi-v7a atau x86_64.',
+                  'Verifikasi hash SHA-256 APK yang Anda unduh terhadap SHA256SUMS.txt pada halaman rilis (mulai v0.1.4 pembaruan APK dapat diunduh & diverifikasi SHA-256 langsung dari menu About).',
                   'Buka berkas APK di ponsel, izinkan pemasangan aplikasi dari sumber browser/file manager jika diminta, lalu berikan izin Notifikasi serta akses Audio (Scoped Storage via MediaStore atau Folder picker). Catatan: upgrade dari build debug mengharuskan uninstall versi debug sekali sebelum memasang APK rilis bertanda tangan.',
-                  'Buka tab You untuk login dan sinkronisasi Spotify atau YouTube Music, buka Studio Equalizer atau Theme Studio, akses Share dari lagu aktif untuk membuat Video MP4 / Poster 3D, atau pasangkan Ferric Connect ke PC Windows.',
+                  'Buka tab You untuk login dan sinkronisasi Spotify atau YouTube Music, buka Studio Equalizer atau Theme Studio, akses Share dari lagu aktif untuk membuat Video MP4 / Poster 3D, atau pasangkan Ferric Connect via QR.',
                   'Tekan tahan layar utama Android untuk menambahkan widget Ferric Strip (4x1), Ferric Cover (2x2), atau Ferric Glass (4x2).'
                 ]
               }
@@ -528,16 +528,16 @@ export const products: Record<ProductSlug, Product> = {
                 kind: 'table',
                 headings: ['Bagian', 'Spesifikasi'],
                 rows: [
-                  ['OS Minimum / Target', 'Minimum Android 9.0 (API 28); dikompilasi dengan SDK 36, target Android 15 (targetSdk 35). Optik AGSL Liquid Glass aktif di Android 13+.'],
-                  ['APK arm64-v8a', 'ferric-v0.1.1-android-arm64-v8a.apk (28.2 MB / 26.93 MiB, SHA-256 5966bc22...50a9c5). Disarankan untuk mayoritas HP 64-bit.'],
-                  ['APK Universal', 'ferric-v0.1.1-android-universal.apk (78.1 MB / 74.44 MiB, SHA-256 5a38ff18...3f7f4b6). Memuat arm64-v8a, armeabi-v7a, dan x86_64.'],
+                  ['OS Minimum / Target', 'Minimum Android 9.0 (API 28); dikompilasi dengan SDK 36, target Android 15 (targetSdk 35). Optik AGSL Liquid Glass aktif di Android 13+; LegacyFrostBlur di Android 9-12.'],
+                  ['APK arm64-v8a', 'ferric-v0.1.4-android-arm64-v8a.apk (29.5 MB / 28.18 MiB, SHA-256 03339b49...61465e4). Disarankan untuk mayoritas HP 64-bit.'],
+                  ['APK Universal', 'ferric-v0.1.4-android-universal.apk (67.4 MB / 64.24 MiB, SHA-256 f9d5e392...36793cc). Memuat arm64-v8a, armeabi-v7a, dan x86_64.'],
                   ['Page Alignment 16 KB', 'libferric_mobile_ffi.so terverifikasi selaras halaman ELF 16 KB untuk Android 15+ pada arm64-v8a dan x86_64.'],
                   ['Sertifikat Keystore', 'APK rilis resmi bertanda tangan digital (CN=Rafly Firmansyah, OU=Ferric, O=LivelyDesk, C=ID · SHA-256 04c02b35...7fc5d).']
                 ]
               },
               {
                 kind: 'p',
-                text: 'Spesifikasi Ferric Android v0.1.1 diverifikasi langsung dari repositori, alur build release-android.yml, serta tangkapan layar asli perangkat di atas tanpa angka benchmark sintetis.'
+                text: 'Spesifikasi Ferric Android v0.1.4 diverifikasi langsung dari repositori, alur build terpadu release.yml, serta tangkapan layar asli perangkat di atas tanpa angka benchmark sintetis.'
               }
             ]
           },
@@ -548,12 +548,12 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'note',
                 title: 'Apakah memerlukan root atau Google Play Services?',
-                text: 'Tidak. Ferric Android memanfaatkan Android Media3, Oboe/AAudio, Scoped Storage (MediaStore + SAF), segmentasi subjek ML Kit on-device untuk Poster, serta enkripsi hardware Android Keystore standar tanpa memerlukan akses root.'
+                text: 'Tidak. Ferric Android memanfaatkan Android Media3, Oboe/AAudio, Scoped Storage (MediaStore + SAF), segmentasi subjek ML Kit on-device (dengan fallback Selfie) untuk Poster, serta enkripsi hardware Android Keystore standar tanpa akses root.'
               },
               {
                 kind: 'note',
                 title: 'Bagaimana cara Ferric Connect terhubung ke Ferric Desktop?',
-                text: 'Pindai QR Code dari menu You > Ferric Connect. Komunikasi berjalan terenkripsi end-to-end baik lewat jaringan Wi-Fi lokal maupun relay cloud E2EE tanpa mengirim kredensial akun secara terbuka.'
+                text: 'Nyalakan Connect di You > Ferric Connect lalu pindai QR Code (Google Code Scanner tanpa meminta izin kamera) atau tautan ferric://pair. Setelah dikonfirmasi lewat TOFU Device Approval sekali klik, komunikasi berjalan terenkripsi dengan kunci X25519 per perangkat lewat Wi-Fi lokal atau relay E2EE.'
               },
               {
                 kind: 'note',

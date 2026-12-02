@@ -110,41 +110,41 @@ function getFerricAndroidGallery(id: boolean): GalleryShot[] {
         id: 'overview',
         label: 'Ringkasan 3 Layar',
         base: 'ferric-android-overview',
-        version: 'v2',
+        version: 'v3',
         width: 1280,
         height: 720,
-        caption: 'Tampilan 3 layar Ferric Android v0.1.1 di ponsel: Home discovery berpill Liquid Glass, Full Player OGG 48.0 kHz, dan Share Studio ekspor klip lirik MP4 H.264/AAC.',
-        alt: 'Tampilan komposit tiga layar Ferric Android v0.1.1 menampilkan Home, Full Player, dan Share Studio',
+        caption: 'Tampilan 3 layar Ferric Android v0.1.4: Home discovery berpill Liquid Glass, Full Player OGG 48.0 kHz, dan Share Studio ekspor klip lirik MP4 H.264/AAC (cuplikan perangkat v0.1.1).',
+        alt: 'Tampilan komposit tiga layar Ferric Android v0.1.4 menampilkan Home, Full Player, dan Share Studio',
       },
       {
         id: 'home',
         label: 'Home & Discovery',
         base: 'ferric-android-home',
-        version: 'v2',
+        version: 'v3',
         width: 1280,
         height: 720,
-        caption: 'Layar Home Ferric Android v0.1.1 dengan kartu glass adaptif, chip suasana, Quick picks, Radio terpersonalisasi Your go-tos, dan navigation dock melayang Liquid Glass.',
-        alt: 'Layar Home Ferric Android v0.1.1 dengan kartu Quick picks dan navigation dock Liquid Glass',
+        caption: 'Layar Home Ferric Android dengan sampul HD w120-w1200, chip suasana, Quick picks, Your go-tos, navigation dock 3D Liquid Glass saat diam/ditahan, serta fallback LegacyFrostBlur Android 9-12.',
+        alt: 'Layar Home Ferric Android dengan kartu Quick picks dan navigation dock Liquid Glass',
       },
       {
         id: 'share',
         label: 'Share Studio (MP4 & Poster)',
         base: 'ferric-android-share',
-        version: 'v2',
+        version: 'v3',
         width: 1280,
         height: 720,
-        caption: 'Share Studio baru di v0.1.1 (Photo | Video | Poster): pratinjau kartu Liquid Glass langsung dengan audio, ekspor MP4 9:16 & 1:1, watermark luar kartu, latar kustom, dan Poster 3D segmentasi ML Kit.',
-        alt: 'Layar Lyric Video Share Studio Ferric Android v0.1.1 mode Video 9:16 dengan kartu lirik transparan dan kontrol ekspor MP4',
+        caption: 'Share Studio (Photo | Video | Poster): Card Size 65%-105%, klip lirik MP4 9:16 & 1:1 dengan pratinjau audio langsung, segmentasi multi-subjek ML Kit + 6 gaya efek, dan 9 efek vektor Poster.',
+        alt: 'Layar Lyric Video Share Studio Ferric Android mode Video 9:16 dengan kartu lirik transparan dan kontrol ekspor MP4',
       },
       {
         id: 'you',
-        label: 'You Hub & Sync',
+        label: 'You Hub & TOFU Connect',
         base: 'ferric-android-you',
-        version: 'v2',
+        version: 'v3',
         width: 1280,
         height: 720,
-        caption: 'Tab You di Ferric Android v0.1.1: kartu login YouTube Music & Spotify tersinkron, OpenSubsonic/Navidrome, Ferric Connect Cloud E2EE, Studio Equalizer & DSP, serta Theme Studio.',
-        alt: 'Tab You Ferric Android v0.1.1 menampilkan status akun Spotify tersinkron, OpenSubsonic, Ferric Connect, Studio Equalizer, dan Theme Studio',
+        caption: 'Tab You di Ferric Android: login YouTube Music & Spotify tersinkron, OpenSubsonic, TOFU X25519 Connect + scan QR Google Code Scanner, Studio Equalizer 64-bit, dan update APK in-app SHA-256.',
+        alt: 'Tab You Ferric Android menampilkan status akun Spotify tersinkron, OpenSubsonic, Ferric Connect, Equalizer, dan Theme Studio',
       },
     ];
   }
@@ -153,41 +153,41 @@ function getFerricAndroidGallery(id: boolean): GalleryShot[] {
       id: 'overview',
       label: '3-Screen Overview',
       base: 'ferric-android-overview',
-      version: 'v2',
+      version: 'v3',
       width: 1280,
       height: 720,
-      caption: 'Ferric Android v0.1.1 running across Home discovery, OGG 48.0 kHz Full Player, and Share Studio H.264/AAC MP4 lyric video export.',
-      alt: 'Three-screen composite view of Ferric Android v0.1.1 showing Home, Full Player, and Share Studio',
+      caption: 'Ferric Android v0.1.4 running across Home discovery, OGG 48.0 kHz Full Player, and Share Studio H.264/AAC MP4 lyric video export (v0.1.1 device captures).',
+      alt: 'Three-screen composite view of Ferric Android v0.1.4 showing Home, Full Player, and Share Studio',
     },
     {
       id: 'home',
       label: 'Home & Discovery',
       base: 'ferric-android-home',
-      version: 'v2',
+      version: 'v3',
       width: 1280,
       height: 720,
-      caption: 'Ferric Android v0.1.1 Home screen with artwork-tinted glass cards, mood pills, Quick picks, habit-weighted Your go-tos radio, and floating Liquid Glass navigation dock.',
-      alt: 'Ferric Android v0.1.1 Home screen showing Quick picks and floating Liquid Glass dock',
+      caption: 'Ferric Android Home screen with w120-w1200 HD covers, mood pills, Quick picks, Your go-tos, 3D held/idle Liquid Glass navigation dock, and Android 9-12 LegacyFrostBlur fallback.',
+      alt: 'Ferric Android Home screen showing Quick picks and floating Liquid Glass dock',
     },
     {
       id: 'share',
       label: 'Share Studio (MP4 & Poster)',
       base: 'ferric-android-share',
-      version: 'v2',
+      version: 'v3',
       width: 1280,
       height: 720,
-      caption: 'New Share Studio in v0.1.1 (Photo | Video | Poster): live optical Liquid Glass card preview with real audio playback, 9:16 & 1:1 H.264 MP4 export, custom BG, watermark toggle, and 3D Posters.',
-      alt: 'Ferric Android v0.1.1 Lyric Video Share Studio in 9:16 Video mode showing translucent lyric card and MP4 export controls',
+      caption: 'Share Studio (Photo | Video | Poster): adjustable 65%-105% Card Size, 9:16 & 1:1 H.264 MP4 export with live audio preview, multi-subject ML Kit depth styles, and 9 Poster vector effects.',
+      alt: 'Ferric Android Lyric Video Share Studio in 9:16 Video mode showing translucent lyric card and MP4 export controls',
     },
     {
       id: 'you',
-      label: 'You Hub & Sync',
+      label: 'You Hub & TOFU Connect',
       base: 'ferric-android-you',
-      version: 'v2',
+      version: 'v3',
       width: 1280,
       height: 720,
-      caption: 'You Hub in Ferric Android v0.1.1: YouTube Music & Spotify account sync cards, OpenSubsonic/Navidrome, Ferric Connect Cloud E2EE, Equalizer & Audio DSP, and Theme Studio.',
-      alt: 'Ferric Android v0.1.1 You Hub showing synced Spotify account card, OpenSubsonic, Ferric Connect, Equalizer, and Theme Studio',
+      caption: 'You Hub in Ferric Android: YouTube Music & Spotify sync cards, OpenSubsonic/Navidrome, 1-click TOFU X25519 Connect + QR scanner, 64-bit Studio Equalizer, and in-app SHA-256 APK updates.',
+      alt: 'Ferric Android You Hub showing synced Spotify account card, OpenSubsonic, Ferric Connect, Equalizer, and Theme Studio',
     },
   ];
 }
@@ -265,9 +265,7 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
   const home = id ? '/id' : '/';
   const guide = id ? '/doc/id' : '/doc';
   const canonical = siteOrigin + paths[lang];
-  const releaseUrl = slug === 'ferric-android'
-    ? product.repository + '/releases/tag/android-v' + product.version
-    : product.repository + '/releases/latest';
+  const releaseUrl = product.repository + '/releases/tag/v' + product.version;
   const source = docSources.find(item => item.name === product.name) ?? {
     name: product.name,
     revision: 'main',
@@ -280,7 +278,7 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
     : slug === 'ferric'
       ? siteOrigin + '/images/opt/ferric-home-1280-v3.webp'
       : slug === 'ferric-android'
-        ? siteOrigin + '/images/opt/ferric-android-overview-1280-v2.webp'
+        ? siteOrigin + '/images/opt/ferric-android-overview-1280-v3.webp'
         : siteOrigin + '/images/opt/desktop-preview-1200-v3.webp';
   const appCategory = slug === 'ferric' || slug === 'ferric-android' ? 'MultimediaApplication' : 'UtilitiesApplication';
   const operatingSystem = slug === 'ferric-android' ? 'Android 9+ (API 28+)' : 'Windows 10, Windows 11 (x64)';
@@ -307,7 +305,7 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
     : slug === 'ferric'
       ? '/images/og-ferric-v5.jpg'
       : slug === 'ferric-android'
-        ? '/images/og-ferric-android-v2.jpg'
+        ? '/images/og-ferric-android-v3.jpg'
         : '/images/og-transparentbar-v2.jpg';
   const ogImageAlt = slug === 'wallpaperlive'
     ? (id
@@ -397,7 +395,7 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
     const gallery = getFerricAndroidGallery(id);
     const primary = gallery[0];
     const buttons = gallery.map((shot, idx) => {
-      const ver = shot.version ?? 'v1';
+      const ver = shot.version ?? 'v3';
       const thumb640 = '/images/opt/' + shot.base + '-640-' + ver + '.webp';
       const full1280 = '/images/opt/' + shot.base + '-1280-' + ver + '.webp';
       const fullSrcSet = thumb640 + ' 640w, ' + full1280 + ' ' + String(shot.width ?? 1280) + 'w';
@@ -411,7 +409,7 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
         '</button>';
     }).join('');
 
-    const primaryVer = primary.version ?? 'v1';
+    const primaryVer = primary.version ?? 'v3';
     previewBlock = '<figure data-reveal class="product-preview" data-product-gallery>' +
       '<picture>' +
       '<source type="image/webp" data-gallery-source srcSet="' + escapeHtml('/images/opt/' + primary.base + '-640-' + primaryVer + '.webp 640w, /images/opt/' + primary.base + '-1280-' + primaryVer + '.webp 1280w') + '" sizes="(max-width: 768px) 92vw, 1040px" />' +
@@ -427,11 +425,11 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
   const signingPolicy = slug === 'ferric-android'
     ? '<section data-reveal class="docs-section" id="code-signing-policy"><h2>' +
       escapeHtml(id ? 'Verifikasi APK & tanda tangan keystore resmi' : 'APK verification & official keystore signing') + '</h2>' +
-      '<p>' + escapeHtml(id ? 'APK rilis Ferric Android diterbitkan dengan tanda tangan digital resmi dari keystore rilis LivelyDesk (CN=Rafly Firmansyah, OU=Ferric, O=LivelyDesk, C=ID), dibangun otomatis lewat alur GitHub Actions publik release-android.yml dengan perataan halaman ELF 16 KB.' : 'Official Ferric Android release APKs are cryptographically signed with the LivelyDesk release keystore (CN=Rafly Firmansyah, OU=Ferric, O=LivelyDesk, C=ID), built reproducibly via the public release-android.yml GitHub Actions workflow with 16 KB ELF page alignment verified.') + '</p>' +
+      '<p>' + escapeHtml(id ? 'APK rilis Ferric Android diterbitkan dengan tanda tangan digital resmi dari keystore rilis LivelyDesk (CN=Rafly Firmansyah, OU=Ferric, O=LivelyDesk, C=ID), dibangun otomatis lewat alur GitHub Actions terpadu release.yml dengan perataan halaman ELF 16 KB.' : 'Official Ferric Android release APKs are cryptographically signed with the LivelyDesk release keystore (CN=Rafly Firmansyah, OU=Ferric, O=LivelyDesk, C=ID), built reproducibly via the public release.yml unified GitHub Actions workflow with 16 KB ELF page alignment verified.') + '</p>' +
       '<ul><li><strong>' + escapeHtml(id ? 'SHA-256 sertifikat APK:' : 'APK signing cert SHA-256:') + '</strong> <code>04c02b3524f84d1c247d9f51380048b315157c2b06344163ab9cfc956637fc5d</code></li>' +
-      '<li><strong>' + escapeHtml(id ? 'Manifes SHA256SUMS.txt:' : 'SHA256SUMS.txt manifest:') + '</strong> ' + escapeHtml(id ? 'Cocokkan hash file APK yang Anda unduh dengan SHA256SUMS.txt sebelum memasang.' : 'Compare your downloaded APK SHA-256 digest against SHA256SUMS.txt before installing.') + '</li>' +
+      '<li><strong>' + escapeHtml(id ? 'Manifes SHA256SUMS.txt:' : 'SHA256SUMS.txt manifest:') + '</strong> ' + escapeHtml(id ? 'Cocokkan hash file APK yang Anda unduh dengan SHA256SUMS.txt sebelum memasang (atau verifikasi otomatis lewat updater in-app).' : 'Compare your downloaded APK SHA-256 digest against SHA256SUMS.txt before installing (or update with built-in SHA-256 verification inside About).') + '</li>' +
       '<li><strong>' + escapeHtml(id ? 'Pengelola:' : 'Maintainer:') + '</strong> <a href="https://github.com/Raflyf">Rafly Firmansyah (@Raflyf)</a></li></ul>' +
-      '<div class="docs-links"><a href="' + escapeHtml(releaseUrl) + '">' + escapeHtml(id ? 'Halaman rilis APK resmi (android-v' + product.version + ')' : 'Official APK release (android-v' + product.version + ')') + '</a></div></section>'
+      '<div class="docs-links"><a href="' + escapeHtml(releaseUrl) + '">' + escapeHtml(id ? 'Halaman rilis APK resmi (v' + product.version + ')' : 'Official APK release (v' + product.version + ')') + '</a></div></section>'
     : '<section data-reveal class="docs-section" id="code-signing-policy"><h2>' +
       escapeHtml(id ? 'Verifikasi rilis & build unsigned' : 'Release verification & unsigned builds') + '</h2>' +
       '<p>' + escapeHtml(id ? 'Rilis yang diterbitkan saat ini bersifat unsigned (belum memakai sertifikat Authenticode berbayar). Semua rilis dibangun otomatis dari kode sumber repositori publik melalui GitHub Actions.' : 'Published releases are currently unsigned (no Authenticode code-signing certificate is active). All official releases are built transparently from public source via GitHub Actions.') + '</p>' +
