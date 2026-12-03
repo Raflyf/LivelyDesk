@@ -1,3 +1,5 @@
+import releaseManifest from '../release-manifest.json';
+
 export type DocGroup = 'start' | 'wallpaperlive' | 'transparentbar' | 'ferric' | 'ferric-android' | 'help';
 
 export type DocBlock =
@@ -124,7 +126,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
           {
             "kind": "ol",
             "items": [
-              "Open WallpaperLive Releases and download the Windows x64 MSI installer (wallpaperlivesetup-v0.2.6.msi). Keep it in a dedicated folder without unrelated DLLs.",
+              `Open WallpaperLive Releases and download the Windows x64 MSI installer (${releaseManifest.WallpaperLive.installerName}). Keep it in a dedicated folder without unrelated DLLs.`,
               "Run Setup as your normal Windows user without administrator privileges; the MSI installer itself makes no network request.",
               "When applying a video without libmpv-2.dll present, review the in-app Acrylic consent prompt and confirm to download and verify the pinned decoder automatically (or run scripts\\Get-Decoder.ps1 once).",
               "Finish Setup, open WallpaperLive from the Start menu, and open Settings to read Version (taken from the executable build rather than the installer filename)."
@@ -179,7 +181,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
         "blocks": [
           {
             "kind": "p",
-            "text": "Library supports up to 4096 entries and shows nine thumbnails per page. Search filenames without case sensitivity within the current folder filter. Sort by newest imported, A-Z, or Z-A, then browse with Previous and Next. Library hotkeys include Space on the grid and the Left/Right Arrow keys."
+            "text": "Library supports up to 4096 entries and shows nine thumbnails per page. Opening the panel runs a lightweight rate-limited sync across watched Add folder roots to discover newly added files and prune deleted entries on mounted drives cleanly. Search filenames without case sensitivity within the current folder filter, sort by newest imported, A-Z, or Z-A, and browse with Space or Left/Right Arrow keys."
           },
           {
             "kind": "table",
@@ -274,11 +276,15 @@ export const docs: Record<'en' | 'id', DocContent> = {
               ],
               [
                 "Open TransparentBar",
-                "Settings control to launch TransparentBar or toggle it alongside WallpaperLive."
+                "Live Named Pipe controller (\\\\.\\pipe\\Raflyf.TransparentBar.Menu.v1) inside WallpaperLive Settings reflecting TransparentBar's real-time tray menu items and check states (falls back on pre-v0.2.8 installs)."
               ],
               [
-                "Sound: On/Off",
-                "Sound starts off. At most one wallpaper stream plays audio; files without audio remain silent."
+                "Slideshow",
+                "Settings playlist timer (Off, Every 5 min, 15 min, 30 min, 1 hour) cycling imported media sequentially or randomly during active playback only."
+              ],
+              [
+                "Sound & Volume %",
+                "Compact Acrylic volume selector (Off (Muted), 15%, 30%, 50%, 75%, 100%); at most one wallpaper stream plays audio. Tray menu preserves the active volume level."
               ],
               [
                 "Pause/Resume",
@@ -292,12 +298,12 @@ export const docs: Record<'en' | 'id', DocContent> = {
           },
           {
             "kind": "p",
-            "text": "FPS is a cap, not interpolation or a playback-speed control. Compatible rendering and hardware decoding prefer a detected dedicated GPU, with fallback when needed."
+            "text": "FPS is a cap, not interpolation or a playback-speed control. Still images (PNG, JPG, BMP, WebP) skip FPS filtering and park libmpv once rendered for zero idle GPU wakeups. Video decoding prefers a detected dedicated GPU, with fallback when needed."
           },
           {
             "kind": "note",
             "title": "Automatic pause",
-            "text": "Fullscreen or maximized apps pause the wallpaper on their display independently. Battery power, session lock, display sleep, and system suspend also pause playback. The last frame and decoder stay attached for resume without reloading. Paused playback does not mean decoder allocations or dedicated VRAM have been released."
+            "text": "Fullscreen or maximized apps pause the wallpaper on their display independently. Choose Always (on battery) vs Battery Saver only beside Pause on battery, plus session lock, display sleep, and system suspend pause triggers. The last frame and decoder remain attached for fast resume without meaning dedicated VRAM is released."
           }
         ]
       },
@@ -441,7 +447,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
       {
         "id": "transparentbar-connector",
         "group": "transparentbar",
-        "title": "Set the taskbar connector",
+        "title": "Configure Solid on maximize, Pause, and connector",
         "blocks": [
           {
             "kind": "table",
@@ -451,31 +457,35 @@ export const docs: Record<'en' | 'id', DocContent> = {
             ],
             "rows": [
               [
+                "Pause transparency",
+                "Temporarily returns all taskbars to solid Windows appearance and stops connector timers and window hooks without exiting."
+              ],
+              [
+                "Solid on maximized window",
+                "Independently restores the normal solid taskbar per monitor whenever that display shows a visible maximized app window, hiding its connector while keeping other monitors transparent."
+              ],
+              [
                 "Taskbar connector",
-                "Turns the soft gradient strip for maximized windows on or off."
+                "Turns the soft gradient strip along the visible bottom edge of a maximized window on or off."
               ],
               [
-                "Connector pattern",
-                "Toggles the faint grid on the strip."
-              ],
-              [
-                "Reduce connector animation",
-                "Disables cross-fading, so colors snap to the new edge immediately."
+                "Dynamic Menu IPC",
+                "Shares live tray items and toggle states over a protected per-user Named Pipe (\\\\.\\pipe\\Raflyf.TransparentBar.Menu.v1) for companion apps like WallpaperLive."
               ]
             ]
           },
           {
             "kind": "p",
-            "text": "The connector follows a thin visible band at the bottom edge of a maximized window, sampling at 16 ms while active, 64 ms when settled, and 250 ms when static with raw-frame change skipping. It samples four rows and smooths nearby columns. This is a softened approximation, not a capture of the entire application. Sampled pixels stay in memory and are not saved or uploaded."
+            "text": "When active, the connector follows a thin visible band at the bottom edge of a maximized window, sampling at 16 ms while active, 64 ms when settled, and 250 ms when static with raw-frame change skipping. It samples four rows and smooths nearby columns; sampled pixels stay strictly in memory."
           },
           {
             "kind": "note",
             "title": "Supported placement",
-            "text": "Primary and secondary taskbars must be bottom-docked with auto-hide off. Fullscreen windows and unsupported placements hide the connector. Monitor DPI controls sizing; height is capped at 55% of a thin taskbar and width at 1920 px."
+            "text": "Primary and secondary taskbars must be bottom-docked with auto-hide off. Fullscreen windows, solid maximized monitors, and unsupported placements hide the connector. Monitor DPI controls sizing; height is capped at 55% of a thin taskbar and width at 1920 px."
           },
           {
             "kind": "p",
-            "text": "Sampling pauses during display sleep or session lock. While idle, the overlay window is not allocated; disabling the connector stops its eligibility timer and releases overlay resources."
+            "text": "Sampling pauses during display sleep or session lock. While idle, paused, or disabled, the overlay window is not allocated and connector eligibility timers stay stopped."
           }
         ]
       },
@@ -490,13 +500,13 @@ export const docs: Record<'en' | 'id', DocContent> = {
           },
           {
             "kind": "p",
-            "text": "Check updates at launch toggles automatic startup checks against GitHub Releases. Check for updates starts a manual check; Update available opens the latest release page. About / license shows version and license information, and Buy me a coffee / Support via Saweria open only when selected."
+            "text": "Check updates at launch toggles automatic startup checks against GitHub Releases. Check for updates starts a manual check; Update available opens the latest release page. About / license shows version and license information, and Buy me a coffee opens only when selected."
           },
           {
             "kind": "ol",
             "items": [
               "Choose Exit to restore the saved taskbar appearance before closing or removing the app.",
-              "For an MSI installer update, run the new MSI (TransparentBar-setup-v0.2.7.msi). It closes the running instance, restores its saved appearance, preserves the loaded versioned bridge DLL so Explorer never restarts, and sweeps older unlocked bridge DLLs on next launch.",
+              `For an MSI installer update, run the new MSI (${releaseManifest.TransparentBar.installerName}). It closes the running instance, restores its saved appearance, preserves the loaded versioned bridge DLL so Explorer never restarts, and sweeps older unlocked bridge DLLs on next launch.`,
               "For an installed package, use its standard uninstall entry when removing it. Keep portable package files together while still in use."
             ]
           },
@@ -520,11 +530,11 @@ export const docs: Record<'en' | 'id', DocContent> = {
             ],
             "rows": [
               [
-                "Windows installer (ferricsetup-v0.1.4.msi)",
+                `Windows installer (${releaseManifest.Ferric.installerName})`,
                 "Per-user installation, Start Menu shortcut (AppUserModelID), and clean root-level uninstall."
               ],
               [
-                "Portable ZIP (Ferric-v0.1.4-windows-x86_64.zip)",
+                `Portable ZIP (${releaseManifest.Ferric.portableName})`,
                 "Running without installation. Extract the archive into a permanent folder."
               ],
               [
@@ -536,7 +546,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
           {
             "kind": "ol",
             "items": [
-              "Open Ferric Releases (unified v0.1.4+), download the Windows x64 MSI installer or portable ZIP, and verify its SHA-256 digest against SHA256SUMS.txt.",
+              `Open Ferric Releases (unified ${releaseManifest.Ferric.tag}+), download the Windows x64 MSI installer or portable ZIP, and verify its SHA-256 digest against SHA256SUMS.txt.`,
               "Run Setup as your normal Windows user without administrator privileges, or extract the portable ZIP to a permanent folder.",
               "Launch Ferric. Open Settings > Accounts to sign in with Spotify (Free & Premium) or YouTube Music for two-way library & playlist sync (or connect OpenSubsonic/Navidrome with one-click Disconnect), and add local music folders under Settings > Storage."
             ]
@@ -674,12 +684,12 @@ export const docs: Record<'en' | 'id', DocContent> = {
             ],
             "rows": [
               [
-                "arm64-v8a APK (ferric-v0.1.4-android-arm64-v8a.apk)",
-                "Recommended smaller build (29.5 MB) for modern 64-bit ARM phones running Android 9+ (API 28+). Includes 16 KB ELF page-aligned libferric_mobile_ffi.so for Android 15+."
+                `arm64-v8a APK (${releaseManifest.FerricAndroid.installerName})`,
+                `Recommended smaller build (${releaseManifest.FerricAndroid.installerSizeMb}) for modern 64-bit ARM phones running Android 9+ (API 28+). Includes 16 KB ELF page-aligned libferric_mobile_ffi.so for Android 15+.`
               ],
               [
-                "Universal APK (ferric-v0.1.4-android-universal.apk)",
-                "Broad compatibility build (67.4 MB) bundling arm64-v8a, armeabi-v7a, and x86_64."
+                `Universal APK (${releaseManifest.FerricAndroid.portableName})`,
+                `Broad compatibility build (${releaseManifest.FerricAndroid.portableSizeMb}) bundling arm64-v8a, armeabi-v7a, and x86_64.`
               ],
               [
                 "SHA-256 manifest (SHA256SUMS.txt)",
@@ -690,7 +700,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
           {
             "kind": "ol",
             "items": [
-              "Download the arm64-v8a or Universal APK from LivelyDesk Download Hub or Ferric GitHub Releases (unified v0.1.4+) and check its SHA-256 against SHA256SUMS.txt.",
+              `Download the arm64-v8a or Universal APK from LivelyDesk Download Hub or Ferric GitHub Releases (unified ${releaseManifest.FerricAndroid.tag}+) and check its SHA-256 against SHA256SUMS.txt.`,
               "Open the APK file on your Android device and allow package installation from your browser or file manager. If upgrading from an older debug APK, uninstall the debug app once first because official releases use the LivelyDesk release keystore.",
               "Grant Notification and Audio storage permissions (Scoped Storage via MediaStore or Folder picker; no root required).",
               "Open the You hub to connect Spotify (Free & Premium), YouTube Music, or OpenSubsonic/Navidrome, pick local folders in Settings & Storage, and optionally add Home Screen widgets."
@@ -1087,7 +1097,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
           {
             "kind": "ol",
             "items": [
-              "Buka WallpaperLive Releases dan unduh pemasang MSI Windows x64 (wallpaperlivesetup-v0.2.6.msi). Simpan dalam folder khusus tanpa DLL lain yang tidak terkait.",
+              `Buka WallpaperLive Releases dan unduh pemasang MSI Windows x64 (${releaseManifest.WallpaperLive.installerName}). Simpan dalam folder khusus tanpa DLL lain yang tidak terkait.`,
               "Jalankan Setup sebagai pengguna Windows biasa tanpa hak administrator; pemasang MSI itu sendiri tidak mengirim permintaan jaringan.",
               "Saat menerapkan video tanpa libmpv-2.dll, tinjau dialog persetujuan Acrylic di dalam aplikasi lalu konfirmasi untuk mengunduh serta memverifikasi decoder resmi secara otomatis (atau jalankan scripts\\Get-Decoder.ps1 sekali).",
               "Selesaikan Setup, buka WallpaperLive dari Start menu, lalu buka Settings dan baca Version (nilai ini diambil dari build aplikasi, bukan nama file pemasang)."
@@ -1142,7 +1152,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
         "blocks": [
           {
             "kind": "p",
-            "text": "Library mendukung hingga 4096 entri dan menampilkan sembilan thumbnail per halaman. Pencarian nama file tidak membedakan huruf besar dan kecil dalam filter folder aktif. Urutkan menurut waktu impor terbaru, A-Z, atau Z-A, lalu gunakan Previous dan Next untuk berpindah halaman. Pintasan Library mencakup Space pada grid dan tombol panah kiri/kanan."
+            "text": "Library mendukung hingga 4096 entri dan menampilkan sembilan thumbnail per halaman. Membuka panel menjalankan sinkronisasi ringan terbatas laju untuk mendeteksi media baru pada folder Add folder dan membersihkan file terhapus di drive terpasang. Pencarian nama file peka filter folder aktif, mendukung urutan terbaru / A-Z / Z-A, serta navigasi Space dan panah kiri/kanan."
           },
           {
             "kind": "table",
@@ -1237,11 +1247,15 @@ export const docs: Record<'en' | 'id', DocContent> = {
               ],
               [
                 "Open TransparentBar",
-                "Pintasan di Settings untuk membuka atau mengaktifkan TransparentBar bersama WallpaperLive."
+                "Kontroler Named Pipe langsung (\\\\.\\pipe\\Raflyf.TransparentBar.Menu.v1) di Settings WallpaperLive yang membaca daftar opsi dan status centang TransparentBar secara real-time (fallback pada versi pra-v0.2.8)."
               ],
               [
-                "Sound: On/Off",
-                "Suara awalnya nonaktif. Hanya satu aliran wallpaper yang memutar audio; file tanpa audio tetap senyap."
+                "Slideshow",
+                "Pemilih rotasi playlist di Settings (Off, Every 5 min, 15 min, 30 min, 1 hour) secara berurutan atau acak CSPRNG hanya selama pemutaran aktif."
+              ],
+              [
+                "Sound & Volume %",
+                "Pemilih volume Acrylic ringkas (Off (Muted), 15%, 30%, 50%, 75%, 100%); maksimal satu aliran memutar audio. Menu tray menjaga tingkat volume terpilih."
               ],
               [
                 "Pause/Resume",
@@ -1255,12 +1269,12 @@ export const docs: Record<'en' | 'id', DocContent> = {
           },
           {
             "kind": "p",
-            "text": "FPS merupakan batas, bukan interpolasi atau pengatur kecepatan pemutaran. Rendering dan decoding perangkat keras yang kompatibel mengutamakan GPU dedicated yang terdeteksi, dengan jalur alternatif saat diperlukan."
+            "text": "FPS merupakan batas, bukan interpolasi atau pengatur kecepatan pemutaran. Gambar statis (PNG, JPG, BMP, WebP) melewati filter FPS dan memarkir libmpv setelah frame tampil agar GPU nol wakeup saat diam. Decoding video mengutamakan GPU dedicated yang terdeteksi."
           },
           {
             "kind": "note",
             "title": "Jeda otomatis",
-            "text": "Aplikasi fullscreen atau maximized menjeda wallpaper pada layarnya secara terpisah. Daya baterai, penguncian sesi, layar tidur, dan sistem suspend juga menjeda pemutaran. Frame terakhir serta decoder tetap terpasang agar pemutaran dapat dilanjutkan tanpa memuat ulang. Jeda tidak berarti alokasi decoder atau VRAM dedicated sudah dilepaskan."
+            "text": "Aplikasi fullscreen atau maximized menjeda wallpaper pada layarnya secara terpisah. Pilih Always (on battery) vs Battery Saver only di samping Pause on battery, ditambah pemicu kunci sesi, layar tidur, dan sistem suspend. Frame terakhir serta decoder tetap terpasang agar cepat lanjut kembali."
           }
         ]
       },
@@ -1404,7 +1418,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
       {
         "id": "transparentbar-connector",
         "group": "transparentbar",
-        "title": "Atur konektor taskbar",
+        "title": "Atur Solid on maximize, Pause, dan konektor",
         "blocks": [
           {
             "kind": "table",
@@ -1414,31 +1428,35 @@ export const docs: Record<'en' | 'id', DocContent> = {
             ],
             "rows": [
               [
+                "Pause transparency",
+                "Mengembalikan seluruh taskbar ke tampilan solid Windows sementara dan menghentikan timer/hook konektor tanpa keluar aplikasi."
+              ],
+              [
+                "Solid on maximized window",
+                "Mengembalikan taskbar solid secara terpisah per monitor saat monitor tersebut menampilkan jendela aplikasi maximized, sambil menyembunyikan konektornya."
+              ],
+              [
                 "Taskbar connector",
-                "Mengaktifkan atau menonaktifkan strip gradasi lembut untuk jendela maximized."
+                "Mengaktifkan atau menonaktifkan strip gradasi lembut pada tepi bawah jendela maximized."
               ],
               [
-                "Connector pattern",
-                "Mengaktifkan atau menonaktifkan pola kisi tipis pada strip."
-              ],
-              [
-                "Reduce connector animation",
-                "Menonaktifkan cross-fade sehingga warna langsung mengikuti tepi terbaru."
+                "Dynamic Menu IPC",
+                "Membagikan daftar menu tray real-time melalui Named Pipe per pengguna (\\\\.\\pipe\\Raflyf.TransparentBar.Menu.v1) ke aplikasi pendamping seperti WallpaperLive."
               ]
             ]
           },
           {
             "kind": "p",
-            "text": "Konektor mengikuti pita tipis yang terlihat di tepi bawah jendela maximized dengan pengambilan sampel 16 ms saat aktif, 64 ms saat tenang, dan 250 ms saat statis disertai skip frame identik. Konektor mengambil sampel empat baris dan menghaluskan kolom di sekitarnya. Hasilnya merupakan pendekatan lembut, bukan tangkapan seluruh aplikasi. Piksel sampel tetap di memori dan tidak disimpan atau diunggah."
+            "text": "Saat aktif, konektor mengikuti pita tipis di tepi bawah jendela maximized dengan pengambilan sampel 16 ms saat aktif, 64 ms saat tenang, dan 250 ms saat statis disertai skip frame identik. Piksel sampel tetap berada di memori dan tidak disimpan atau diunggah."
           },
           {
             "kind": "note",
             "title": "Posisi yang didukung",
-            "text": "Taskbar utama dan sekunder harus berada di bawah dengan auto-hide nonaktif. Jendela fullscreen dan posisi yang tidak didukung menyembunyikan konektor. DPI monitor menentukan ukurannya; tinggi dibatasi 55% dari taskbar tipis dan lebar hingga 1920 px."
+            "text": "Taskbar utama dan sekunder harus berada di bawah dengan auto-hide nonaktif. Jendela fullscreen, monitor solid maximized, dan posisi tidak didukung menyembunyikan konektor. DPI monitor menentukan ukuran; tinggi dibatasi 55% dari taskbar tipis dan lebar hingga 1920 px."
           },
           {
             "kind": "p",
-            "text": "Pengambilan sampel berhenti sementara saat layar tidur atau sesi terkunci. Saat diam, jendela overlay tidak dialokasikan; menonaktifkan konektor menghentikan timer kelayakan dan melepaskan sumber daya overlay."
+            "text": "Pengambilan sampel berhenti saat layar tidur atau sesi terkunci. Saat diam, dijeda, atau nonaktif, jendela overlay tidak dialokasikan dan timer konektor berhenti."
           }
         ]
       },
@@ -1453,13 +1471,13 @@ export const docs: Record<'en' | 'id', DocContent> = {
           },
           {
             "kind": "p",
-            "text": "Check updates at launch mengatur pemeriksaan pembaruan otomatis saat aplikasi dimulai. Check for updates memulai pemeriksaan manual; Update available membuka halaman rilis terbaru. About / license menampilkan versi serta lisensi, dan Buy me a coffee / Support via Saweria terbuka hanya saat dipilih."
+            "text": "Check updates at launch mengatur pemeriksaan pembaruan otomatis saat aplikasi dimulai. Check for updates memulai pemeriksaan manual; Update available membuka halaman rilis terbaru. About / license menampilkan versi serta lisensi, dan Buy me a coffee terbuka hanya saat dipilih."
           },
           {
             "kind": "ol",
             "items": [
               "Pilih Exit untuk memulihkan tampilan taskbar yang tersimpan sebelum menutup atau menghapus aplikasi.",
-              "Untuk pembaruan melalui pemasang MSI, jalankan MSI baru (TransparentBar-setup-v0.2.7.msi). Pemasang menutup instance aktif, memulihkan tampilan tersimpan, mempertahankan DLL bridge berversi yang sedang dimuat agar Explorer tidak perlu restart, dan membersihkan DLL lama yang tidak terkunci saat aplikasi dimulai.",
+              `Untuk pembaruan melalui pemasang MSI, jalankan MSI baru (${releaseManifest.TransparentBar.installerName}). Pemasang menutup instance aktif, memulihkan tampilan tersimpan, mempertahankan DLL bridge berversi yang sedang dimuat agar Explorer tidak perlu restart, dan membersihkan DLL lama yang tidak terkunci saat aplikasi dimulai.`,
               "Untuk paket terpasang, gunakan entri uninstall standar saat menghapusnya. Tetap simpan file paket portable bersama selama masih digunakan."
             ]
           },
@@ -1483,11 +1501,11 @@ export const docs: Record<'en' | 'id', DocContent> = {
             ],
             "rows": [
               [
-                "Pemasang Windows (ferricsetup-v0.1.4.msi)",
+                `Pemasang Windows (${releaseManifest.Ferric.installerName})`,
                 "Pemasangan per pengguna, pintasan Start Menu (AppUserModelID), dan uninstall bersih hingga ke akar."
               ],
               [
-                "ZIP portable (Ferric-v0.1.4-windows-x86_64.zip)",
+                `ZIP portable (${releaseManifest.Ferric.portableName})`,
                 "Berjalan tanpa pemasangan. Ekstrak seluruh arsip ke folder permanen."
               ],
               [
@@ -1499,7 +1517,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
           {
             "kind": "ol",
             "items": [
-              "Buka Ferric Releases (rilis terpadu v0.1.4+), unduh pemasang MSI Windows x64 atau ZIP portable, lalu cocokkan digest SHA-256 dengan SHA256SUMS.txt.",
+              `Buka Ferric Releases (rilis terpadu ${releaseManifest.Ferric.tag}+), unduh pemasang MSI Windows x64 atau ZIP portable, lalu cocokkan digest SHA-256 dengan SHA256SUMS.txt.`,
               "Jalankan Setup sebagai pengguna Windows biasa tanpa hak administrator, atau ekstrak ZIP portable ke folder permanen.",
               "Buka Ferric. Masuk melalui Settings > Accounts menggunakan akun Spotify (Free & Premium) atau YouTube Music untuk sinkronisasi dua arah library dan playlist (atau hubungkan OpenSubsonic/Navidrome lengkap dengan tombol Disconnect), serta tambahkan folder musik lokal lewat Settings > Storage."
             ]
@@ -1637,12 +1655,12 @@ export const docs: Record<'en' | 'id', DocContent> = {
             ],
             "rows": [
               [
-                "APK arm64-v8a (ferric-v0.1.4-android-arm64-v8a.apk)",
-                "Build ringkas yang disarankan (29.5 MB) untuk mayoritas ponsel Android 64-bit modern pada Android 9+ (API 28+). Sudah 16 KB ELF page-aligned untuk Android 15+."
+                `APK arm64-v8a (${releaseManifest.FerricAndroid.installerName})`,
+                `Build ringkas yang disarankan (${releaseManifest.FerricAndroid.installerSizeMb}) untuk mayoritas ponsel Android 64-bit modern pada Android 9+ (API 28+). Sudah 16 KB ELF page-aligned untuk Android 15+.`
               ],
               [
-                "APK Universal (ferric-v0.1.4-android-universal.apk)",
-                "Build kompatibilitas luas (67.4 MB) yang memuat arm64-v8a, armeabi-v7a, dan x86_64."
+                `APK Universal (${releaseManifest.FerricAndroid.portableName})`,
+                `Build kompatibilitas luas (${releaseManifest.FerricAndroid.portableSizeMb}) yang memuat arm64-v8a, armeabi-v7a, dan x86_64.`
               ],
               [
                 "Manifes SHA-256 (SHA256SUMS.txt)",
@@ -1653,7 +1671,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
           {
             "kind": "ol",
             "items": [
-              "Unduh APK arm64-v8a atau Universal dari Download Hub LivelyDesk atau Ferric GitHub Releases (rilis terpadu v0.1.4+), lalu cocokkan SHA-256 dengan SHA256SUMS.txt.",
+              `Unduh APK arm64-v8a atau Universal dari Download Hub LivelyDesk atau Ferric GitHub Releases (rilis terpadu ${releaseManifest.FerricAndroid.tag}+), lalu cocokkan SHA-256 dengan SHA256SUMS.txt.`,
               "Buka berkas APK di ponsel Android Anda dan izinkan pemasangan dari browser atau file manager. Jika sebelumnya memakai build debug, uninstall versi debug sekali terlebih dahulu sebelum memasang APK rilis bertanda tangan keystore resmi.",
               "Berikan izin Notifikasi dan akses Audio (Scoped Storage via MediaStore atau Folder picker; tanpa perlu root).",
               "Buka tab You untuk login Spotify (Free & Premium), YouTube Music, atau OpenSubsonic/Navidrome, pilih folder musik lokal di Settings & Storage, dan tambahkan widget layar utama bila diinginkan."

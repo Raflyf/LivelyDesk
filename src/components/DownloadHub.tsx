@@ -86,6 +86,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
             {/* Direct dynamic download link to latest installer */}
             <a
               href={wl.downloadUrl ?? 'https://github.com/Raflyf/WallpaperLive/releases/latest'}
+              rel={wl.downloadUrl ? 'nofollow' : undefined}
               className="motion-button w-full min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-burnt text-ink font-semibold text-xs sm:text-sm hover:bg-burnt-hover shadow-md shadow-burnt/20"
             >
               <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -100,7 +101,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
                   : 'https://github.com/Raflyf/WallpaperLive/releases/latest')
               }
               target={wl.portableUrl ? undefined : '_blank'}
-              rel={wl.portableUrl ? undefined : 'noopener noreferrer'}
+              rel={wl.portableUrl ? 'nofollow' : (wl.version ? 'nofollow noopener noreferrer' : 'noopener noreferrer')}
               className="motion-button w-full min-h-11 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-fg/5 hover:bg-fg/10 text-fg border border-fg/15 font-semibold text-xs"
             >
               {wl.portableUrl ? (
@@ -200,6 +201,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
             {/* Direct dynamic download link to latest installer */}
             <a
               href={tb.downloadUrl ?? 'https://github.com/Raflyf/TransparentBar/releases/latest'}
+              rel={tb.downloadUrl ? 'nofollow' : undefined}
               className="motion-button w-full min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-burnt text-ink font-semibold text-xs sm:text-sm hover:bg-burnt-hover shadow-md shadow-burnt/20"
             >
               <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -208,6 +210,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
 
             <a
               href={tb.portableUrl ?? 'https://github.com/Raflyf/TransparentBar/releases/latest'}
+              rel={tb.portableUrl ? 'nofollow' : undefined}
               className="motion-button w-full min-h-11 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-fg/5 hover:bg-fg/10 text-fg border border-fg/15 font-semibold text-xs"
             >
               <Package className="w-4 h-4 text-accent-text shrink-0" aria-hidden="true" />
@@ -297,6 +300,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
             {/* Direct dynamic download link to latest MSI installer */}
             <a
               href={fr.downloadUrl ?? 'https://github.com/Raflyf/Ferric/releases/latest'}
+              rel={fr.downloadUrl ? 'nofollow' : undefined}
               className="motion-button w-full min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-burnt text-ink font-semibold text-xs sm:text-sm hover:bg-burnt-hover shadow-md shadow-burnt/20"
             >
               <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -305,6 +309,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
 
             <a
               href={fr.portableUrl ?? 'https://github.com/Raflyf/Ferric/releases/latest'}
+              rel={fr.portableUrl ? 'nofollow' : undefined}
               className="motion-button w-full min-h-11 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-fg/5 hover:bg-fg/10 text-fg border border-fg/15 font-semibold text-xs"
             >
               <Package className="w-4 h-4 text-accent-text shrink-0" aria-hidden="true" />
@@ -319,7 +324,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
                   <a
                     href={`https://github.com/Raflyf/Ferric/releases/download/${encodeURIComponent(fr.version)}/SHA256SUMS.txt`}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="nofollow noopener noreferrer"
                     className="text-accent-text underline underline-offset-2"
                     title="SHA256SUMS.txt"
                   >
@@ -402,6 +407,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
           <div className="space-y-4 pt-6 border-t border-fg/10">
             <a
               href={frA.downloadUrl ?? 'https://github.com/Raflyf/Ferric/releases/latest'}
+              rel={frA.downloadUrl ? 'nofollow' : undefined}
               className="motion-button w-full min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-burnt text-ink font-semibold text-xs sm:text-sm hover:bg-burnt-hover shadow-md shadow-burnt/20"
             >
               <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -410,6 +416,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
 
             <a
               href={frA.portableUrl ?? 'https://github.com/Raflyf/Ferric/releases/latest'}
+              rel={frA.portableUrl ? 'nofollow' : undefined}
               className="motion-button w-full min-h-11 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-fg/5 hover:bg-fg/10 text-fg border border-fg/15 font-semibold text-xs"
             >
               <Package className="w-4 h-4 text-accent-text shrink-0" aria-hidden="true" />
@@ -423,7 +430,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
                   <a
                     href={`https://github.com/Raflyf/Ferric/releases/download/${encodeURIComponent(frA.version)}/SHA256SUMS.txt`}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="nofollow noopener noreferrer"
                     className="text-accent-text underline underline-offset-2"
                     title="SHA256SUMS.txt"
                   >

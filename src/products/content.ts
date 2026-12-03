@@ -1,4 +1,5 @@
 import type { DocBlock } from '../docs/content.ts';
+import releaseManifest from '../release-manifest.json';
 
 export type ProductSlug = 'wallpaperlive' | 'transparentbar' | 'ferric' | 'ferric-android';
 interface ProductCopy {
@@ -21,30 +22,30 @@ interface Product {
 
 export const products: Record<ProductSlug, Product> = {
   wallpaperlive: {
-    name: 'WallpaperLive', version: '0.2.6', icon: '/icons/wallpaperlive.png', license: 'GPL-3.0-or-later', repository: 'https://github.com/Raflyf/WallpaperLive',
+    name: 'WallpaperLive', version: releaseManifest.WallpaperLive.version, icon: '/icons/wallpaperlive.png', license: 'GPL-3.0-or-later', repository: 'https://github.com/Raflyf/WallpaperLive',
     copy: {
       en: {
         title: 'WallpaperLive: Live Wallpaper App for Windows 11 & 10 | LivelyDesk',
         heading: 'Live wallpaper for Windows 11 and Windows 10',
-        description: 'Turn your own videos, GIFs, and images into Windows live wallpapers with WallpaperLive. GPU-accelerated 4K caching, smoked Ink Black Acrylic UI, Day Clock, and auto-pause.',
-        intro: 'WallpaperLive is a native Windows app for playing local media behind your desktop icons. Import files you already have, pick a GPU preference, and apply wallpapers per monitor without changing the other displays.',
+        description: 'Turn your own videos, GIFs, and images into Windows live wallpapers with WallpaperLive. GPU-accelerated 4K caching, Volume %, Slideshow rotation, smoked Ink Black Acrylic UI, Day Clock, and auto-pause.',
+        intro: 'WallpaperLive is a native Windows app for playing local media behind your desktop icons. Import files or watched folders, pick a GPU preference, set Volume % or Slideshow intervals, and apply wallpapers per monitor without changing other displays.',
         boundary: 'The download is the application, not a wallpaper collection. Wallpapers and the libmpv decoder are not bundled. Use files from creators you trust and respect their licenses.',
         guideSection: 'wallpaperlive-first-wallpaper',
         sections: [
           { id: 'features', title: 'Control your desktop wallpaper', blocks: [
             {kind:'ul',items:[
-              'Use videos, animated GIFs, or still images. The file picker accepts MP4, WebM, MKV, MOV, GIF, APNG, PNG, JPG, and other documented formats; decoding depends on libmpv and your GPU.',
-              'Import individual files or folders and browse nine thumbnails per page. Search filenames, filter by folder, and assign the same file to All displays or different files per monitor.',
-              'Choose Fill or Fit, cap playback at 24, 30, 45, or 60 FPS, pick a 5-tier Quality preset (Native, High, Optimize, Medium, Low), choose GPU preference (Auto, High Performance, Power Saving), and enable audio for at most one wallpaper.',
-              'Switch the control window between Smoked Ink Black Acrylic and crisp solid mode in Settings, enable the Desktop Day Clock widget (Anurati typography, HSV wheel and hex color picker with Confirm, behind-icons desktop layering), and launch TransparentBar directly.',
-              'Auto-pause independently for fullscreen or maximized apps per monitor using 2D occlusion checks. Battery power, session lock, and display sleep also pause playback.',
+              'Use videos, animated GIFs, or still images. The file picker accepts MP4, WebM, MKV, MOV, GIF, APNG, PNG, JPG, and other documented formats; still images skip FPS filtering with zero idle GPU wakeups.',
+              'Import individual files or auto-synced folders (discovering newly added files and pruning deleted ones when opening the panel) and browse nine thumbnails per page across up to 4096 entries.',
+              'Choose Fill or Fit, cap playback at 24, 30, 45, or 60 FPS, pick a 5-tier Quality preset (Native, High, Optimize, Medium, Low), choose GPU preference (Auto, High Performance, Power Saving), adjust Sound Volume (Off, 15%-100%), or enable auto-cycling Slideshows (Off / 5m / 15m / 30m / 1h).',
+              'Switch between Smoked Ink Black Acrylic and solid mode in Settings, enable the Desktop Day Clock widget (Anurati typography, HSV + Hex Confirm), and control TransparentBar live via its per-user Named Pipe menu IPC.',
+              'Auto-pause independently per monitor for fullscreen/maximized apps via 2D occlusion checks, choose Battery Saver only vs Always (on battery), and pause cleanly on session lock or display sleep.',
               'Keep playback in the system tray. Start with Windows is optional; in-app update notifications verify SHA-256 checksums before launching official MSI updates.'
             ]},
             {kind:'p',text:'WallpaperLive uses Rust and Win32 for its interface and libmpv for decoding. It is a separate project from Lively Wallpaper and does not supply an online wallpaper gallery.'}
           ]},
           { id:'setup',title:'How to set a video or GIF as your wallpaper',blocks:[
             {kind:'ol',items:[
-              'Open the official Releases page and choose the Windows x64 MSI installer (wallpaperlivesetup-v0.2.6.msi). Verify the hash against SHA256SUMS.txt on unsigned installers.',
+              `Open the official Releases page and choose the Windows x64 MSI installer (${releaseManifest.WallpaperLive.installerName}). Verify the hash against SHA256SUMS.txt on unsigned installers.`,
               'Run Setup for your user account without administrator privileges. When applying a video without libmpv-2.dll present, review the in-app Acrylic consent prompt to download and verify the pinned decoder (or run scripts\\Get-Decoder.ps1 / place mpv-dev.7z offline).',
               'Save a compatible video, GIF, or image on your PC. Choose Add wallpaper or Add folder in WallpaperLive.',
               'Select its thumbnail, choose the target display or All displays, then select Set wallpaper. Choosing a thumbnail alone only changes the preview.',
@@ -66,25 +67,25 @@ export const products: Record<ProductSlug, Product> = {
       id: {
         title: 'WallpaperLive: Aplikasi Wallpaper Bergerak Windows 11 & 10 | LivelyDesk',
         heading: 'Wallpaper bergerak untuk Windows 11 dan Windows 10',
-        description: 'Jadikan video, GIF, dan gambar milik Anda sebagai wallpaper bergerak di Windows. Caching 4K akselerasi GPU, UI Smoked Ink Black Acrylic, Day Clock, dan auto-pause.',
-        intro: 'WallpaperLive adalah aplikasi Windows untuk memutar media lokal di belakang ikon desktop. Impor berkas yang sudah Anda miliki, tentukan preferensi GPU, lalu terapkan wallpaper per monitor tanpa mengganggu monitor lain.',
+        description: 'Jadikan video, GIF, dan gambar milik Anda sebagai wallpaper bergerak di Windows. Cache 4K akselerasi GPU, kontrol Volume %, rotasi Slideshow, jeda Battery Saver, UI Smoked Ink Black Acrylic, dan Day Clock.',
+        intro: 'WallpaperLive adalah aplikasi Windows untuk memutar media lokal di belakang ikon desktop. Impor berkas atau folder tersinkron otomatis, tentukan preferensi GPU, Volume % atau Slideshow, lalu terapkan wallpaper per monitor tanpa mengganggu monitor lain.',
         boundary: 'Unduhan ini berisi aplikasi, bukan koleksi wallpaper. Media dan decoder libmpv tidak disertakan. Gunakan berkas dari kreator yang Anda percaya dan perhatikan lisensinya.',
         guideSection: 'wallpaperlive-first-wallpaper',
         sections: [
           {id:'features',title:'Atur wallpaper desktop Anda',blocks:[
             {kind:'ul',items:[
-              'Gunakan video, GIF animasi, atau gambar. Pemilih berkas menerima MP4, WebM, MKV, MOV, GIF, APNG, PNG, JPG, dan format lain dalam dokumentasi; dukungan codec bergantung pada libmpv dan GPU.',
-              'Impor berkas atau folder dan telusuri sembilan thumbnail per halaman. Cari nama berkas, filter folder, lalu pilih All displays atau berkas berbeda untuk setiap monitor.',
-              'Pilih Fill atau Fit, batasi pemutaran pada 24, 30, 45, atau 60 FPS, pilih 5 preset Quality (Native, High, Optimize, Medium, Low), atur preferensi GPU (Auto, High Performance, Power Saving), dan aktifkan suara untuk paling banyak satu wallpaper.',
-              'Pilih gaya panel Smoked Ink Black Acrylic atau mode solid di Settings, aktifkan widget Desktop Day Clock (tipografi Anurati, roda warna HSV beserta input hex Confirm, dan lapisan di belakang ikon desktop), serta pintasan Open TransparentBar.',
-              'Auto-pause bekerja terpisah per layar menggunakan deteksi oklusi 2D untuk aplikasi fullscreen atau maximized. Daya baterai, sesi terkunci, dan layar tidur juga menjeda pemutaran.',
+              'Gunakan video, GIF animasi, atau gambar statis. Pemilih berkas menerima MP4, WebM, MKV, MOV, GIF, APNG, PNG, JPG, dan format lain dalam dokumentasi; gambar statis melewati filter FPS dengan nol wakeup GPU saat diam.',
+              'Impor berkas atau folder tersinkron otomatis (mendeteksi berkas baru & membersihkan yang terhapus saat panel dibuka) serta telusuri sembilan thumbnail per halaman hingga 4096 entri.',
+              'Pilih Fill atau Fit, batasi 24-60 FPS, pilih 5 preset Quality (Native, High, Optimize, Medium, Low), atur preferensi GPU, kontrol Volume suara (Off, 15%-100%), atau aktifkan Slideshow otomatis (Off / 5m / 15m / 30m / 1h).',
+              'Pilih gaya panel Smoked Ink Black Acrylic atau mode solid di Settings, aktifkan widget Desktop Day Clock (tipografi Anurati, HSV + Hex Confirm), serta kendalikan TransparentBar langsung lewat Named Pipe menu IPC.',
+              'Auto-pause bekerja terpisah per layar menggunakan deteksi oklusi 2D untuk aplikasi fullscreen/maximized, mendukung mode Battery Saver only maupun Always (on battery), serta jeda otomatis saat kunci sesi atau layar tidur.',
               'Pemutaran tetap berjalan di system tray. Start with Windows bersifat opsional; notifikasi pembaruan di dalam aplikasi memverifikasi checksum SHA-256 sebelum menjalankan pembaruan MSI resmi.'
             ]},
             {kind:'p',text:'Antarmuka WallpaperLive memakai Rust dan Win32, sedangkan decoding ditangani libmpv. Proyek ini berbeda dari Lively Wallpaper dan tidak menyediakan galeri wallpaper online.'}
           ]},
           {id:'setup',title:'Cara memasang wallpaper bergerak di PC atau laptop',blocks:[
             {kind:'ol',items:[
-              'Buka halaman Releases resmi dan pilih pemasang MSI Windows x64 (wallpaperlivesetup-v0.2.6.msi). Verifikasi hash berkas dengan SHA256SUMS.txt sebelum memasang.',
+              `Buka halaman Releases resmi dan pilih pemasang MSI Windows x64 (${releaseManifest.WallpaperLive.installerName}). Verifikasi hash berkas dengan SHA256SUMS.txt sebelum memasang.`,
               'Jalankan Setup untuk akun Anda tanpa hak administrator. Saat menerapkan video tanpa libmpv-2.dll, tinjau dialog persetujuan Acrylic di dalam aplikasi untuk mengunduh serta memverifikasi decoder resmi (atau jalankan scripts\\Get-Decoder.ps1 / salin mpv-dev.7z secara offline).',
               'Simpan video, GIF, atau gambar yang kompatibel di PC. Pilih Add wallpaper atau Add folder di WallpaperLive.',
               'Pilih thumbnail, tentukan monitor atau All displays, lalu tekan Set wallpaper. Memilih thumbnail saja hanya mengganti pratinjau.',
@@ -106,41 +107,41 @@ export const products: Record<ProductSlug, Product> = {
     }
   },
   transparentbar: {
-    name:'TransparentBar',version:'0.2.7',icon:'/icons/transparentbar.png',license:'MIT',repository:'https://github.com/Raflyf/TransparentBar',
+    name:'TransparentBar',version:releaseManifest.TransparentBar.version,icon:'/icons/transparentbar.png',license:'MIT',repository:'https://github.com/Raflyf/TransparentBar',
     copy: {
       en: {
         title:'TransparentBar: Transparent Taskbar App for Windows 11 & 10 | LivelyDesk',
         heading:'A transparent taskbar for Windows 11 and Windows 10',
-        description:'Make your Windows taskbar transparent with TransparentBar, a free Rust app (0.2 MB host) with tray controls, optional startup, and a maximized-window connector.',
-        intro:'TransparentBar removes the taskbar background while keeping Windows icons and system controls in place. Your wallpaper stays visible behind pinned apps, with settings available from a native tray menu.',
+        description:'Make your Windows taskbar transparent with TransparentBar, a free Rust app (0.2 MB host) with per-monitor Solid on maximize, Pause transparency, tray controls, and a window connector.',
+        intro:'TransparentBar removes the taskbar background while keeping Windows icons and system controls in place. Control per-monitor Solid on maximized window, Pause transparency, and the maximized-window connector directly from the tray menu or WallpaperLive Named Pipe IPC.',
         boundary:'This is a Windows x64 application, not a registry-only tweak. It supports legacy and XAML taskbar paths. Windows updates and other shell tools can affect compatibility.',
         guideSection:'transparentbar-install',
         sections:[
           {id:'features',title:'Taskbar transparency with tray controls',blocks:[
             {kind:'ul',items:[
               'Apply a clear taskbar background without blur or color effects, while preserving the existing Windows icons and controls.',
-              'Optionally enable a connector strip along the visible bottom edge of a maximized window (16 ms active, 64 ms settled, 250 ms static backoff with raw-frame change skipping); fullscreen windows hide the strip.',
-              'Use Taskbar connector, Connector pattern, and Reduce connector animation in the tray to control the strip and its transitions. When idle or disabled, the overlay window is not allocated.',
-              'Enable Run at sign-in and Check updates at launch independently from the tray menu. Startup at sign-in is off by default.',
-              'Check GitHub Releases automatically or from the tray, then open the release page when an update is available. The app does not handle donation payments.'
+              'Enable Solid on maximized window to restore the normal solid taskbar independently per monitor whenever that display shows a maximized app window, or choose Pause transparency to pause effects cleanly without exiting.',
+              'Optionally enable a connector strip along the visible bottom edge of a maximized window (16 ms active, 64 ms settled, 250 ms static backoff with raw-frame change skipping); fullscreen windows and solid monitors hide the strip.',
+              'Share live tray options and check states via the secured per-user Named Pipe IPC (\\\\.\\pipe\\Raflyf.TransparentBar.Menu.v1) with companion apps like WallpaperLive.',
+              'Enable Run at sign-in (off by default) and Check updates at launch independently from the tray menu; Buy me a coffee opens only when selected.'
             ]},
             {kind:'p',text:'The interface is built with Rust and Windows APIs, without a browser engine. Screen samples for the connector stay in memory rather than being saved or uploaded.'}
           ]},
           {id:'setup',title:'How to make the Windows taskbar transparent',blocks:[
             {kind:'ol',items:[
-              'Choose the per-user MSI installer (TransparentBar-setup-v0.2.7.msi) or portable ZIP from the official Releases page. Normal use does not require administrator access.',
+              `Choose the per-user MSI installer (${releaseManifest.TransparentBar.installerName}) or portable ZIP from the official Releases page. Normal use does not require administrator access.`,
               'For portable use, extract the entire ZIP into a permanent folder and keep the executable and versioned bridge DLL together. MSI upgrades keep the loaded bridge DLL intact without restarting Explorer and clean up older unlocked DLLs on startup.',
               'Close other taskbar customization tools, then open TransparentBar. Find its tray icon near the clock or in the tray overflow menu.',
-              'Use Taskbar connector to enable or disable the maximized-window strip. Set Run at sign-in only if you want it.',
+              'Use Taskbar connector, Solid on maximized window, and Pause transparency from the tray menu (or WallpaperLive Settings). Set Run at sign-in only if you want it.',
               'Choose Exit from the tray to restore the saved taskbar appearance. If Windows rejects restoration, the app reports an error and retains its saved state.'
             ]}
           ]},
           {id:'requirements',title:'Compatibility and connector limits',blocks:[
-            {kind:'table',headings:['Item','Supported scope'],rows:[['Operating system','Windows 10 or Windows 11 on x64. ARM64 is not supported.'],['Taskbar','Separate legacy and XAML paths. Compatibility can change after Windows updates.'],['Connector','Primary and secondary bottom-docked taskbars with auto-hide off. Other placements and fullscreen windows hide it.'],['Screen sampling','A thin band above the overlay (16 ms active, 64 ms settled, 250 ms static), not a capture of the whole application. Display sleep and session lock pause sampling.'],['Portable updates','Keep EXE and versioned bridge DLL together. If you move the folder, disable and re-enable startup from the new location.']]},
+            {kind:'table',headings:['Item','Supported scope'],rows:[['Operating system','Windows 10 or Windows 11 on x64. ARM64 is not supported.'],['Taskbar','Separate legacy and XAML paths. Compatibility can change after Windows updates.'],['Solid on maximize','Restores the solid taskbar per monitor when an uncloaked maximized window is present and hides the connector there.'],['Connector','Primary and secondary bottom-docked taskbars with auto-hide off. Other placements and fullscreen windows hide it.'],['Screen sampling','A thin band above the overlay (16 ms active, 64 ms settled, 250 ms static), not a capture of the whole application. Display sleep and session lock pause sampling.'],['Portable updates','Keep EXE and versioned bridge DLL together. If you move the folder, disable and re-enable startup from the new location.']]},
             {kind:'p',text:'The v0.2.7 Task Manager capture showed 0.2 MB for the host and 0% rounded CPU, excluding the bridge inside Explorer. It is one snapshot, not a fixed memory budget or a guarantee for other Windows setups.'}
           ]},
           {id:'questions',title:'Common taskbar questions',blocks:[
-            {kind:'note',title:'Why is the taskbar still opaque?',text:'Close other taskbar tools and check whether a Windows update or shell modification changed the taskbar. The guide includes startup logs and the --diagnose command for a bug report.'},
+            {kind:'note',title:'Why is the taskbar still opaque?',text:'Close other taskbar tools and check whether Pause transparency or Solid on maximized window is active (or if a Windows update changed the taskbar). The guide covers startup logs and the --diagnose command.'},
             {kind:'note',title:'Can I use this without installing an app?',text:'TransparentBar must run to manage transparency. The portable ZIP avoids an installer but still runs the application and its bridge.'},
             {kind:'note',title:'What happens when I exit?',text:'Exit attempts to restore the saved appearance. The XAML bridge also watches for the host process to exit. A restoration failure is reported rather than discarded.'}
           ]}
@@ -149,36 +150,36 @@ export const products: Record<ProductSlug, Product> = {
       id: {
         title:'TransparentBar: Aplikasi Taskbar Transparan Windows 11 & 10 | LivelyDesk',
         heading:'Taskbar transparan untuk Windows 11 dan Windows 10',
-        description:'Buat taskbar Windows transparan dengan TransparentBar. Aplikasi Rust gratis (host 0.2 MB) dengan menu tray, startup opsional, dan konektor untuk jendela yang dimaksimalkan.',
-        intro:'TransparentBar menghapus latar taskbar tanpa menghilangkan ikon dan kontrol Windows. Wallpaper tetap terlihat di belakang aplikasi yang disematkan, dengan pengaturan melalui menu tray native.',
+        description:'Buat taskbar Windows transparan dengan TransparentBar. Aplikasi Rust gratis (host 0.2 MB) dengan Solid on maximize per monitor, Pause transparency, menu tray, dan konektor jendela.',
+        intro:'TransparentBar menghapus latar taskbar tanpa menghilangkan ikon dan kontrol Windows. Atur Solid on maximized window per monitor, Pause transparency, dan konektor jendela langsung lewat menu tray maupun Named Pipe IPC dari WallpaperLive.',
         boundary:'Ini aplikasi Windows x64, bukan perubahan registry tanpa aplikasi. TransparentBar mendukung taskbar legacy dan XAML. Pembaruan Windows serta alat shell lain dapat memengaruhi kompatibilitas.',
         guideSection:'transparentbar-install',
         sections:[
           {id:'features',title:'Taskbar transparan dengan pengaturan tray',blocks:[
             {kind:'ul',items:[
               'Terapkan latar taskbar bening tanpa blur atau efek warna, dengan ikon dan kontrol Windows tetap di tempatnya.',
-              'Aktifkan strip konektor opsional pada tepi bawah jendela yang dimaksimalkan (16 ms aktif, 64 ms tenang, 250 ms saat statis dengan skip frame identik); jendela fullscreen menyembunyikan strip.',
-              'Gunakan Taskbar connector, Connector pattern, dan Reduce connector animation di tray untuk mengatur strip dan transisinya. Saat tidak aktif atau dimatikan, jendela overlay tidak dialokasikan.',
-              'Atur Run at sign-in dan Check updates at launch secara terpisah dari menu tray. Startup saat sign-in mati secara default.',
-              'Periksa GitHub Releases secara otomatis atau dari tray, lalu buka halaman rilis saat pembaruan tersedia. Aplikasi tidak memproses pembayaran dukungan.'
+              'Aktifkan Solid on maximized window untuk mengembalikan taskbar solid per monitor secara independen saat ada jendela maximized aktif, atau pilih Pause transparency untuk menjeda transparansi tanpa keluar aplikasi.',
+              'Aktifkan strip konektor opsional pada tepi bawah jendela yang dimaksimalkan (16 ms aktif, 64 ms tenang, 250 ms saat statis dengan skip frame identik); jendela fullscreen dan monitor solid menyembunyikan strip.',
+              'Bagikan item menu tray real-time melalui Named Pipe IPC aman per pengguna (\\\\.\\pipe\\Raflyf.TransparentBar.Menu.v1) untuk aplikasi pendamping seperti WallpaperLive.',
+              'Atur Run at sign-in (mati default) dan Check updates at launch secara terpisah dari menu tray; tautan Buy me a coffee hanya terbuka saat dipilih.'
             ]},
             {kind:'p',text:'Antarmuka memakai Rust dan API Windows tanpa mesin browser. Sampel layar untuk konektor berada di memori, tidak disimpan atau diunggah.'}
           ]},
           {id:'setup',title:'Cara membuat taskbar transparan di Windows',blocks:[
             {kind:'ol',items:[
-              'Pilih pemasang MSI per pengguna (TransparentBar-setup-v0.2.7.msi) atau ZIP portable dari halaman Releases resmi. Pemakaian normal tidak memerlukan hak administrator.',
+              `Pilih pemasang MSI per pengguna (${releaseManifest.TransparentBar.installerName}) atau ZIP portable dari halaman Releases resmi. Pemakaian normal tidak memerlukan hak administrator.`,
               'Untuk versi portable, ekstrak seluruh ZIP ke folder permanen lalu simpan EXE dan DLL bridge berversi bersama. Pembaruan MSI mempertahankan DLL bridge yang sedang dimuat agar Explorer tidak perlu restart dan otomatis membersihkan DLL lama yang tidak terkunci saat aplikasi dimulai.',
               'Tutup alat kustomisasi taskbar lain, lalu buka TransparentBar. Cari ikon tray di dekat jam atau pada menu ikon tersembunyi.',
-              'Gunakan Taskbar connector untuk mengaktifkan atau mematikan strip jendela. Pilih Run at sign-in hanya jika diperlukan.',
+              'Atur Taskbar connector, Solid on maximized window, dan Pause transparency dari tray (atau Settings WallpaperLive). Pilih Run at sign-in hanya jika diperlukan.',
               'Pilih Exit dari tray untuk memulihkan tampilan taskbar yang tersimpan. Jika Windows menolak pemulihan, aplikasi menampilkan error dan mempertahankan status tersimpan.'
             ]}
           ]},
           {id:'requirements',title:'Kompatibilitas dan batas konektor',blocks:[
-            {kind:'table',headings:['Bagian','Cakupan dukungan'],rows:[['Sistem operasi','Windows 10 atau Windows 11 x64. ARM64 tidak didukung.'],['Taskbar','Jalur legacy dan XAML terpisah. Kompatibilitas dapat berubah setelah pembaruan Windows.'],['Konektor','Taskbar bawah pada monitor utama dan sekunder, dengan auto-hide dimatikan. Posisi lain dan fullscreen menyembunyikan konektor.'],['Sampling layar','Pita tipis di atas overlay (16 ms aktif, 64 ms tenang, 250 ms statis), bukan tangkapan seluruh aplikasi. Layar tidur dan sesi terkunci menjeda sampling.'],['Pembaruan portable','Simpan EXE dan DLL bridge berversi bersama. Jika folder dipindah, matikan lalu aktifkan startup dari lokasi baru.']]},
+            {kind:'table',headings:['Bagian','Cakupan dukungan'],rows:[['Sistem operasi','Windows 10 atau Windows 11 x64. ARM64 tidak didukung.'],['Taskbar','Jalur legacy dan XAML terpisah. Kompatibilitas dapat berubah setelah pembaruan Windows.'],['Solid on maximize','Mengembalikan taskbar solid khusus pada monitor yang memiliki jendela maximized aktif dan menyembunyikan konektornya.'],['Konektor','Taskbar bawah pada monitor utama dan sekunder, dengan auto-hide dimatikan. Posisi lain dan fullscreen menyembunyikan konektor.'],['Sampling layar','Pita tipis di atas overlay (16 ms aktif, 64 ms tenang, 250 ms statis), bukan tangkapan seluruh aplikasi. Layar tidur dan sesi terkunci menjeda sampling.'],['Pembaruan portable','Simpan EXE dan DLL bridge berversi bersama. Jika folder dipindah, matikan lalu aktifkan startup dari lokasi baru.']]},
             {kind:'p',text:'Cuplikan Task Manager v0.2.7 menunjukkan host sebesar 0.2 MB dan CPU dibulatkan 0%, tanpa bridge di dalam Explorer. Ini satu cuplikan, bukan anggaran memori tetap atau jaminan untuk sistem Windows lain.'}
           ]},
           {id:'questions',title:'Pertanyaan tentang taskbar',blocks:[
-            {kind:'note',title:'Kenapa taskbar belum transparan?',text:'Tutup alat taskbar lain dan periksa apakah pembaruan Windows atau modifikasi shell mengubah taskbar. Panduan menjelaskan log startup dan perintah --diagnose untuk laporan masalah.'},
+            {kind:'note',title:'Kenapa taskbar belum transparan?',text:'Tutup alat taskbar lain dan cek apakah Pause transparency atau Solid on maximized window sedang aktif (atau pembaruan Windows mengubah taskbar). Panduan menjelaskan log startup dan perintah --diagnose.'},
             {kind:'note',title:'Bisa dipakai tanpa memasang aplikasi?',text:'TransparentBar harus berjalan untuk mengatur transparansi. ZIP portable tidak membutuhkan installer, tetapi tetap menjalankan aplikasi beserta bridge-nya.'},
             {kind:'note',title:'Apa yang terjadi saat keluar?',text:'Exit mencoba memulihkan tampilan tersimpan. Bridge XAML juga memantau keluarnya proses host. Kegagalan pemulihan ditampilkan, bukan diabaikan.'}
           ]}
@@ -188,7 +189,7 @@ export const products: Record<ProductSlug, Product> = {
   },
   ferric: {
     name: 'Ferric',
-    version: '0.1.4',
+    version: releaseManifest.Ferric.version,
     icon: '/icons/ferric.png',
     license: 'MIT',
     repository: 'https://github.com/Raflyf/Ferric',
@@ -230,7 +231,7 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'ol',
                 items: [
-                  'Download the per-user Windows x64 MSI installer (ferricsetup-v0.1.4.msi) or portable ZIP (Ferric-v0.1.4-windows-x86_64.zip) from the official GitHub Release and verify its SHA-256 digest against SHA256SUMS.txt.',
+                  `Download the per-user Windows x64 MSI installer (${releaseManifest.Ferric.installerName}) or portable ZIP (${releaseManifest.Ferric.portableName}) from the official GitHub Release and verify its SHA-256 digest against SHA256SUMS.txt.`,
                   'Run Setup for your user account without administrator privileges, or extract the portable ZIP into a permanent folder.',
                   'Open Settings > Accounts and sign in through the unified Spotify Account (Free & Premium) card to sync your Spotify playlists and library, or connect YouTube Music / OpenSubsonic. Add local music folders under Settings > Storage.',
                   'Open Settings > Appearance to switch between AMOLED Black, Native Acrylic, Obsidian Studio, and Warm Cream Light, or adjust UI zoom (Ctrl - / Ctrl + / Ctrl 0).',
@@ -322,7 +323,7 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'ol',
                 items: [
-                  'Unduh pemasang MSI per pengguna Windows x64 (ferricsetup-v0.1.4.msi) atau ZIP portable (Ferric-v0.1.4-windows-x86_64.zip) dari GitHub Release resmi, lalu cocokkan hash SHA-256 dengan SHA256SUMS.txt.',
+                  `Unduh pemasang MSI per pengguna Windows x64 (${releaseManifest.Ferric.installerName}) atau ZIP portable (${releaseManifest.Ferric.portableName}) dari GitHub Release resmi, lalu cocokkan hash SHA-256 dengan SHA256SUMS.txt.`,
                   'Jalankan Setup untuk akun pengguna Anda tanpa hak administrator, atau ekstrak ZIP portable ke folder permanen.',
                   'Buka Settings > Accounts lalu login melalui kartu terpadu Spotify Account (Free & Premium) untuk menyinkronkan playlist dan library Spotify Anda, atau hubungkan YouTube Music / OpenSubsonic. Tambahkan folder musik lokal lewat Settings > Storage.',
                   'Buka Settings > Appearance untuk beralih antara AMOLED Black, Native Acrylic, Obsidian Studio, dan Warm Cream Light, atau atur zoom UI (Ctrl - / Ctrl + / Ctrl 0).',
@@ -381,7 +382,7 @@ export const products: Record<ProductSlug, Product> = {
   },
   'ferric-android': {
     name: 'Ferric Android',
-    version: '0.1.4',
+    version: releaseManifest.FerricAndroid.version,
     icon: '/icons/ferric.png',
     license: 'MIT',
     repository: 'https://github.com/Raflyf/Ferric',
@@ -422,7 +423,7 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'ol',
                 items: [
-                  'Open the latest v0.1.4 unified Ferric release and pick ferric-v0.1.4-android-arm64-v8a.apk (29.5 MB) for modern 64-bit Android phones (Android 9+ / API 28+), or ferric-v0.1.4-android-universal.apk (67.4 MB) if your device needs armeabi-v7a or x86_64.',
+                  `Open the latest ${releaseManifest.FerricAndroid.tag} unified Ferric release and pick ${releaseManifest.FerricAndroid.installerName} (${releaseManifest.FerricAndroid.installerSizeMb}) for modern 64-bit Android phones (Android 9+ / API 28+), or ${releaseManifest.FerricAndroid.portableName} (${releaseManifest.FerricAndroid.portableSizeMb}) if your device needs armeabi-v7a or x86_64.`,
                   'Compare your downloaded APK SHA-256 checksum against SHA256SUMS.txt on the release page (future releases can also update and verify SHA-256 right inside Ferric About).',
                   'Open the APK on your phone, approve installation from your browser/file manager if prompted, and grant Notification + Audio access (Scoped Storage via MediaStore or Folder picker). Note: upgrading from debug builds requires uninstalling the debug app once before installing a release-signed APK.',
                   'Open the You Hub tab to sign in and sync Spotify or YouTube Music, open Studio Equalizer or Theme Studio, use Share from any playing track for Photo/Video/Poster export, or pair Ferric Connect via QR code.',
@@ -440,15 +441,15 @@ export const products: Record<ProductSlug, Product> = {
                 headings: ['Item', 'Specification'],
                 rows: [
                   ['Minimum / Target OS', 'Android 9.0 (API 28) minimum; compiled against SDK 36, targeting Android 15 (targetSdk 35). AGSL Liquid Glass optics active on Android 13+; LegacyFrostBlur on Android 9-12.'],
-                  ['arm64-v8a APK', 'ferric-v0.1.4-android-arm64-v8a.apk (29.5 MB / 28.18 MiB, SHA-256 03339b49...61465e4). Recommended for modern 64-bit phones.'],
-                  ['Universal APK', 'ferric-v0.1.4-android-universal.apk (67.4 MB / 64.24 MiB, SHA-256 f9d5e392...36793cc). Bundles arm64-v8a, armeabi-v7a, and x86_64.'],
+                  ['arm64-v8a APK', `${releaseManifest.FerricAndroid.installerName} (${releaseManifest.FerricAndroid.installerSizeMb}; verify digest against SHA256SUMS.txt). Recommended for modern 64-bit phones.`],
+                  ['Universal APK', `${releaseManifest.FerricAndroid.portableName} (${releaseManifest.FerricAndroid.portableSizeMb}; verify digest against SHA256SUMS.txt). Bundles arm64-v8a, armeabi-v7a, and x86_64.`],
                   ['16 KB Page Size', 'libferric_mobile_ffi.so verified 16 KB ELF aligned for Android 15+ devices on arm64-v8a and x86_64.'],
                   ['Keystore Certificate', 'Signed official release APK (CN=Rafly Firmansyah, OU=Ferric, O=LivelyDesk, C=ID · Cert SHA-256 04c02b35...7fc5d).']
                 ]
               },
               {
                 kind: 'p',
-                text: 'Ferric Android v0.1.4 is verified across the unified release.yml workflow and actual Android device captures shown above. No fabricated RAM or battery benchmark numbers are claimed.'
+                text: `Ferric Android ${releaseManifest.FerricAndroid.tag} is verified across the unified release.yml workflow and actual Android device captures shown above. No fabricated RAM or battery benchmark numbers are claimed.`
               }
             ]
           },
@@ -511,7 +512,7 @@ export const products: Record<ProductSlug, Product> = {
               {
                 kind: 'ol',
                 items: [
-                  'Buka rilis terpadu terbaru v0.1.4 dan pilih ferric-v0.1.4-android-arm64-v8a.apk (29.5 MB) untuk mayoritas ponsel Android 64-bit modern (minimal Android 9 / API 28+), atau ferric-v0.1.4-android-universal.apk (67.4 MB) bila perangkat membutuhkan armeabi-v7a atau x86_64.',
+                  `Buka rilis terpadu terbaru ${releaseManifest.FerricAndroid.tag} dan pilih ${releaseManifest.FerricAndroid.installerName} (${releaseManifest.FerricAndroid.installerSizeMb}) untuk mayoritas ponsel Android 64-bit modern (minimal Android 9 / API 28+), atau ${releaseManifest.FerricAndroid.portableName} (${releaseManifest.FerricAndroid.portableSizeMb}) bila perangkat membutuhkan armeabi-v7a atau x86_64.`,
                   'Verifikasi hash SHA-256 APK yang Anda unduh terhadap SHA256SUMS.txt pada halaman rilis (mulai v0.1.4 pembaruan APK dapat diunduh & diverifikasi SHA-256 langsung dari menu About).',
                   'Buka berkas APK di ponsel, izinkan pemasangan aplikasi dari sumber browser/file manager jika diminta, lalu berikan izin Notifikasi serta akses Audio (Scoped Storage via MediaStore atau Folder picker). Catatan: upgrade dari build debug mengharuskan uninstall versi debug sekali sebelum memasang APK rilis bertanda tangan.',
                   'Buka tab You untuk login dan sinkronisasi Spotify atau YouTube Music, buka Studio Equalizer atau Theme Studio, akses Share dari lagu aktif untuk membuat Video MP4 / Poster 3D, atau pasangkan Ferric Connect via QR.',
@@ -529,15 +530,15 @@ export const products: Record<ProductSlug, Product> = {
                 headings: ['Bagian', 'Spesifikasi'],
                 rows: [
                   ['OS Minimum / Target', 'Minimum Android 9.0 (API 28); dikompilasi dengan SDK 36, target Android 15 (targetSdk 35). Optik AGSL Liquid Glass aktif di Android 13+; LegacyFrostBlur di Android 9-12.'],
-                  ['APK arm64-v8a', 'ferric-v0.1.4-android-arm64-v8a.apk (29.5 MB / 28.18 MiB, SHA-256 03339b49...61465e4). Disarankan untuk mayoritas HP 64-bit.'],
-                  ['APK Universal', 'ferric-v0.1.4-android-universal.apk (67.4 MB / 64.24 MiB, SHA-256 f9d5e392...36793cc). Memuat arm64-v8a, armeabi-v7a, dan x86_64.'],
+                  ['APK arm64-v8a', `${releaseManifest.FerricAndroid.installerName} (${releaseManifest.FerricAndroid.installerSizeMb}; verifikasi digest di SHA256SUMS.txt). Disarankan untuk mayoritas HP 64-bit.`],
+                  ['APK Universal', `${releaseManifest.FerricAndroid.portableName} (${releaseManifest.FerricAndroid.portableSizeMb}; verifikasi digest di SHA256SUMS.txt). Memuat arm64-v8a, armeabi-v7a, dan x86_64.`],
                   ['Page Alignment 16 KB', 'libferric_mobile_ffi.so terverifikasi selaras halaman ELF 16 KB untuk Android 15+ pada arm64-v8a dan x86_64.'],
                   ['Sertifikat Keystore', 'APK rilis resmi bertanda tangan digital (CN=Rafly Firmansyah, OU=Ferric, O=LivelyDesk, C=ID · SHA-256 04c02b35...7fc5d).']
                 ]
               },
               {
                 kind: 'p',
-                text: 'Spesifikasi Ferric Android v0.1.4 diverifikasi langsung dari repositori, alur build terpadu release.yml, serta tangkapan layar asli perangkat di atas tanpa angka benchmark sintetis.'
+                text: `Spesifikasi Ferric Android ${releaseManifest.FerricAndroid.tag} diverifikasi langsung dari repositori, alur build terpadu release.yml, serta tangkapan layar asli perangkat di atas tanpa angka benchmark sintetis.`
               }
             ]
           },

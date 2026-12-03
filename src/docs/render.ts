@@ -1,5 +1,6 @@
 import { docs, docSources, type DocBlock, type DocGroup } from './content.ts';
 import { renderPageMetadata, siteOrigin } from '../seo.ts';
+import releaseManifest from '../release-manifest.json';
 
 export const escapeHtml = (value: string) => value.replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -73,7 +74,7 @@ export function renderDocumentation(lang: 'en' | 'id') {
     url: canonical,
     author: { '@type': 'Person', name: 'Rafly Firmansyah', url: 'https://github.com/Raflyf' },
     image: siteOrigin + '/images/og-livelydesk-v7.jpg',
-    dateModified: '2026-12-02',
+    dateModified: releaseManifest.latestPublishedDate,
     isPartOf: { '@type': 'WebSite', name: 'LivelyDesk', url: siteOrigin + '/' },
     citation: docSources.map(source => source.url),
   };

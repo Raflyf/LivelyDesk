@@ -6,6 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "sync:releases": "node scripts/sync-releases.mjs",
+    "prebuild": "node scripts/sync-releases.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview"
   },

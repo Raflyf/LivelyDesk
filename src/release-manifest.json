@@ -1,0 +1,39 @@
+{
+  "latestPublishedDate": "2026-12-02",
+  "WallpaperLive": {
+    "version": "0.2.7",
+    "tag": "v0.2.7",
+    "publishedAt": "2026-12-02T14:34:41Z",
+    "installerName": "wallpaperlivesetup-v0.2.7.msi",
+    "installerSizeMb": "1.8 MB",
+    "portableName": null,
+    "portableSizeMb": null
+  },
+  "TransparentBar": {
+    "version": "0.2.8",
+    "tag": "v0.2.8",
+    "publishedAt": "2026-12-02T14:33:54Z",
+    "installerName": "TransparentBar-setup-v0.2.8.msi",
+    "installerSizeMb": "2.4 MB",
+    "portableName": "TransparentBar-windows-x64-v0.2.8.zip",
+    "portableSizeMb": "0.6 MB"
+  },
+  "Ferric": {
+    "version": "0.1.4",
+    "tag": "v0.1.4",
+    "publishedAt": "2026-12-02T06:36:07Z",
+    "installerName": "ferricsetup-v0.1.4.msi",
+    "installerSizeMb": "8.7 MB",
+    "portableName": "Ferric-v0.1.4-windows-x86_64.zip",
+    "portableSizeMb": "10.8 MB"
+  },
+  "FerricAndroid": {
+    "version": "0.1.4",
+    "tag": "v0.1.4",
+    "publishedAt": "2026-12-02T06:36:07Z",
+    "installerName": "ferric-v0.1.4-android-arm64-v8a.apk",
+    "installerSizeMb": "29.5 MB",
+    "portableName": "ferric-v0.1.4-android-universal.apk",
+    "portableSizeMb": "67.4 MB"
+  }
+}

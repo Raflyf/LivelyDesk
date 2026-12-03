@@ -3,6 +3,7 @@ import { Translation } from '../types/content';
 import { Download, Heart, ArrowRight, Layers, Zap, Music, Smartphone } from 'lucide-react';
 import { scrollToSection } from '../utils/scroll';
 import type { ProductReleases } from '../releases';
+import releaseManifest from '../release-manifest.json';
 
 interface HeroProps {
   t: Translation;
@@ -15,7 +16,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
     releases.TransparentBar.status === 'unavailable' ||
     releases.Ferric.status === 'unavailable' ||
     releases.FerricAndroid.status === 'unavailable';
-  const androidVer = releases.FerricAndroid.version?.replace(/^android-/, '') ?? 'v0.1.4';
+  const androidVer = releases.FerricAndroid.version?.replace(/^android-/, '') ?? releaseManifest.FerricAndroid.tag.replace(/^android-/, '');
 
   return (
     <section className="relative pt-12 pb-16 md:pt-20 md:pb-24 px-4 sm:px-6 max-w-6xl mx-auto">
@@ -63,7 +64,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases }) => {
         </div>
 
         <p className="text-xs font-mono text-fg/75 pt-1">
-          WallpaperLive {releases.WallpaperLive.version ?? 'v0.2.6'} · TransparentBar {releases.TransparentBar.version ?? 'v0.2.7'} · Ferric {releases.Ferric.version ?? 'v0.1.4'} · Ferric Android {androidVer} · {t.hero.metaInfo}
+          WallpaperLive {releases.WallpaperLive.version ?? releaseManifest.WallpaperLive.tag} · TransparentBar {releases.TransparentBar.version ?? releaseManifest.TransparentBar.tag} · Ferric {releases.Ferric.version ?? releaseManifest.Ferric.tag} · Ferric Android {androidVer} · {t.hero.metaInfo}
           {anyUnavailable && (
             <span className="block mt-1">
               {t.download.releaseUnavailable}{' '}

@@ -18,6 +18,7 @@ if (downloadBtn && repoAttr && ALLOWED_DOWNLOAD_REPOS.has(repoAttr)) {
     .then(release => {
       if (release.downloadUrl) {
         downloadBtn.href = release.downloadUrl;
+        downloadBtn.rel = 'nofollow';
       }
     })
     .catch(() => {
