@@ -1,21 +1,21 @@
 {
-  "latestPublishedDate": "2026-12-02",
+  "latestPublishedDate": "2026-12-04",
   "WallpaperLive": {
-    "version": "0.2.7",
-    "tag": "v0.2.7",
-    "publishedAt": "2026-12-02T14:34:41Z",
-    "installerName": "wallpaperlivesetup-v0.2.7.msi",
+    "version": "0.2.8",
+    "tag": "v0.2.8",
+    "publishedAt": "2026-12-04T03:54:43Z",
+    "installerName": "wallpaperlivesetup-v0.2.8.msi",
     "installerSizeMb": "1.8 MB",
     "portableName": null,
     "portableSizeMb": null
   },
   "TransparentBar": {
-    "version": "0.2.8",
-    "tag": "v0.2.8",
-    "publishedAt": "2026-12-02T14:33:54Z",
-    "installerName": "TransparentBar-setup-v0.2.8.msi",
+    "version": "0.2.9",
+    "tag": "v0.2.9",
+    "publishedAt": "2026-12-04T04:02:35Z",
+    "installerName": "TransparentBar-setup-v0.2.9.msi",
     "installerSizeMb": "2.4 MB",
-    "portableName": "TransparentBar-windows-x64-v0.2.8.zip",
+    "portableName": "TransparentBar-windows-x64-v0.2.9.zip",
     "portableSizeMb": "0.6 MB"
   },
   "Ferric": {
