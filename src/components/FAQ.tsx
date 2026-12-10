@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Translation } from '../types/content';
-import { Plus, HelpCircle } from 'lucide-react';
+import { ChevronDown, HelpCircle } from 'lucide-react';
 
 interface FAQProps {
   t: Translation;
@@ -50,17 +50,18 @@ export const FAQ: React.FC<FAQProps> = ({ t }) => {
                 onClick={() => setOpenIdx(openIdx === idx ? null : idx)}
                 className="w-full p-5 text-left flex items-center justify-between gap-4 font-display font-bold text-base text-fg hover:text-accent-text transition-colors cursor-pointer"
               >
-                <span>{item.q}</span>
-                <span
-                  aria-hidden="true"
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                    openIdx === idx
-                      ? 'rotate-45 border-transparent bg-burnt text-ink'
-                      : 'border-fg/15 text-fg/70'
-                  }`}
-                >
-                  <Plus className="w-4 h-4" />
+                <span className="flex items-baseline gap-3 min-w-0">
+                  <span className="font-mono text-xs text-accent-text font-semibold shrink-0 tabular-nums">
+                    0{idx + 1}
+                  </span>
+                  <span>{item.q}</span>
                 </span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={`faq-chevron w-4 h-4 shrink-0 transition-transform duration-300 ${
+                    openIdx === idx ? 'rotate-180 text-burnt' : 'text-fg/55'
+                  }`}
+                />
               </button>
             </h3>
 

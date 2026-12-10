@@ -179,146 +179,87 @@ h1, h2, h3, .font-display {
   }
 }
 
-@keyframes curtain-rise {
+@keyframes hero-headline-rise {
   from {
-    opacity: .15;
-    clip-path: inset(0 0 100% 0);
-    transform: translate3d(0, 22px, 0);
+    opacity: .25;
+    transform: translate3d(0, 18px, 0);
   }
   to {
     opacity: 1;
-    clip-path: inset(0 0 0% 0);
     transform: translate3d(0, 0, 0);
   }
 }
 
-.curtain-rise {
-  animation: curtain-rise 760ms var(--motion-ease) backwards;
+.hero-headline-rise {
+  animation: hero-headline-rise 680ms var(--motion-ease) backwards;
 }
 
-/* Hero deck 8s CSS progress bar */
-.deck-progress-track {
-  height: 3px;
-  border-radius: 9999px;
-  background: color-mix(in srgb, var(--fg) 14%, transparent);
+/* LivelyDesk Live Desktop Wallpaper Mood Canvas (zero continuous idle repaint) */
+.desktop-scene-canvas {
+  background-color: #141210;
+  background-image:
+    radial-gradient(120% 90% at 15% 15%, rgba(217, 84, 30, 0.34), transparent 55%),
+    radial-gradient(90% 80% at 88% 22%, rgba(243, 238, 227, 0.10), transparent 55%),
+    linear-gradient(155deg, #161311 0%, #1d1511 48%, #0f0d0c 100%);
+  transition: background-image 360ms ease, opacity 240ms ease;
+}
+
+.desktop-scene-canvas[data-scene="horizon"] {
+  background-color: #1b1714;
+  background-image:
+    radial-gradient(110% 85% at 78% 18%, rgba(217, 84, 30, 0.44), transparent 58%),
+    radial-gradient(100% 70% at 20% 85%, rgba(243, 238, 227, 0.16), transparent 60%),
+    linear-gradient(145deg, #211914 0%, #2a1810 46%, #14110f 100%);
+}
+
+.desktop-scene-canvas[data-scene="paused"] {
+  background-color: #121212;
+  background-image:
+    radial-gradient(70% 60% at 50% 45%, rgba(243, 238, 227, 0.05), transparent 65%),
+    linear-gradient(180deg, #131313 0%, #0d0d0d 100%);
+}
+
+/* Live Ferric Equalizer Bars (GPU scaleY only; paused when inactive or reduced motion) */
+@keyframes eq-pulse {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+.eq-bar {
+  transform-origin: bottom center;
+  transform: scaleY(0.32);
+  animation: eq-pulse 920ms ease-in-out infinite;
+  animation-delay: var(--eq-delay, 0ms);
+}
+
+[data-eq-playing="false"] .eq-bar {
+  animation-play-state: paused;
+  transform: scaleY(0.22);
+  transition: transform 220ms ease;
+}
+
+/* Un-rotated Architectural Pipeline Rail */
+.arch-rail {
+  border-block: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  background: color-mix(in srgb, var(--surface) 88%, var(--canvas));
+}
+
+.arch-ticker-mask {
   overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
 
-.deck-progress-fill {
-  height: 100%;
-  background: var(--color-burnt);
-  transform-origin: left center;
-  animation: deck-progress-run 8s linear forwards;
-}
-
-@keyframes deck-progress-run {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-/* Editorial angled velocity marquee band (scroll-scrubbed via single transform) */
-.editorial-marquee-wrap {
-  position: relative;
-  overflow-x: clip;
-  padding-block: 1.15rem;
-}
-
-.editorial-marquee-band {
-  position: relative;
-  width: calc(100% + 4rem);
-  margin-inline: -2rem;
-  transform: rotate(-1.15deg);
-  background: var(--color-burnt);
-  color: var(--color-ink);
-  overflow: hidden;
-  border-block: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
-}
-
-.editorial-marquee-track {
+.arch-ticker-track {
   display: flex;
   width: max-content;
   transform: translate3d(0, 0, 0);
 }
 
-.editorial-marquee-list {
+.arch-ticker-group {
   display: flex;
   align-items: center;
-  gap: 2.25rem;
-  margin: 0;
-  padding: 0.78rem 2.25rem 0.78rem 0;
-  list-style: none;
-  white-space: nowrap;
-}
-
-.editorial-marquee-list li {
-  display: flex;
-  align-items: center;
-  gap: 2.25rem;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(0.9rem, 1.6vw, 1.15rem);
-  letter-spacing: 0.025em;
-  text-transform: uppercase;
-}
-
-.editorial-marquee-list li::after {
-  content: '';
-  width: 0.42rem;
-  height: 0.42rem;
-  border-radius: 9999px;
-  background: currentColor;
-  opacity: .55;
-  flex: none;
-}
-
-/* Scroll-linked Benchmark vertical telemetry beam */
-.scroll-beam {
-  position: absolute;
-  top: 0.5rem;
-  bottom: 0.5rem;
-  left: 11px;
-  width: 2px;
-  background: color-mix(in srgb, var(--fg) 14%, transparent);
-}
-
-@media (min-width: 768px) {
-  .scroll-beam {
-    left: 15px;
-  }
-}
-
-.scroll-beam-fill {
-  position: absolute;
-  inset: 0;
-  background: var(--color-burnt);
-  transform: scaleY(0);
-  transform-origin: top center;
-  transition: transform 220ms var(--motion-ease);
-}
-
-.scroll-beam-node {
-  transition: transform 340ms var(--motion-ease), box-shadow 340ms var(--motion-ease), border-color 280ms ease;
-}
-
-[data-lit="true"] .scroll-beam-node {
-  transform: scale(1.2);
-  border-color: var(--color-burnt);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-burnt) 22%, transparent);
-}
-
-.showcase-watermark {
-  position: absolute;
-  right: 1.5rem;
-  bottom: -0.65rem;
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
-  font-family: var(--font-display);
-  font-size: clamp(4.5rem, 9vw, 7.5rem);
-  font-weight: 800;
-  line-height: .85;
-  letter-spacing: -.05em;
-  color: color-mix(in srgb, var(--color-burnt) 8%, transparent);
+  gap: 0.75rem;
+  padding-right: 0.75rem;
 }
 
 /* Interactive Workbench Tab Indicator */
@@ -442,8 +383,7 @@ h1, h2, h3, .font-display {
   .support-card-art,
   .showcase-tab-indicator,
   .telemetry-bar-fill,
-  .scroll-beam-fill,
-  .scroll-beam-node {
+  .desktop-scene-canvas {
     transition: none;
   }
   .telemetry-bar-fill {
@@ -452,9 +392,12 @@ h1, h2, h3, .font-display {
   .motion-swap,
   .motion-swap-next,
   .motion-swap-prev,
-  .curtain-rise,
-  .deck-progress-fill {
+  .hero-headline-rise,
+  .eq-bar {
     animation: none;
+  }
+  .eq-bar {
+    transform: scaleY(0.55);
   }
   .support-platform:hover .support-card-art {
     rotate: -12deg;

@@ -199,10 +199,6 @@ export const Features: React.FC<FeaturesProps> = ({ t, lang, onSelectShowcaseTab
                   data-tilt="true"
                   className={`motion-card ${showF2 ? 'lg:col-span-7' : 'lg:col-span-12'} bg-surface p-7 sm:p-8 rounded-3xl border border-fg/10 hover:border-burnt/40 shadow-xs flex flex-col justify-between gap-6`}
                 >
-                  <span aria-hidden="true" className="corner-tick corner-tick-tl" />
-                  <span aria-hidden="true" className="corner-tick corner-tick-tr" />
-                  <span aria-hidden="true" className="corner-tick corner-tick-bl" />
-                  <span aria-hidden="true" className="corner-tick corner-tick-br" />
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-5">
                     <div className="w-11 h-11 rounded-2xl bg-fg/5 flex items-center justify-center">
@@ -254,10 +250,6 @@ export const Features: React.FC<FeaturesProps> = ({ t, lang, onSelectShowcaseTab
                   data-tilt="true"
                   className={`motion-card ${showF1 ? 'lg:col-span-5' : 'lg:col-span-12'} bg-surface p-7 sm:p-8 rounded-3xl border border-fg/10 hover:border-burnt/40 shadow-xs flex flex-col justify-between gap-6`}
                 >
-                  <span aria-hidden="true" className="corner-tick corner-tick-tl" />
-                  <span aria-hidden="true" className="corner-tick corner-tick-tr" />
-                  <span aria-hidden="true" className="corner-tick corner-tick-bl" />
-                  <span aria-hidden="true" className="corner-tick corner-tick-br" />
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-5">
                     <div className="w-11 h-11 rounded-2xl bg-fg/5 flex items-center justify-center">
@@ -305,36 +297,42 @@ export const Features: React.FC<FeaturesProps> = ({ t, lang, onSelectShowcaseTab
           </div>
         )}
 
-          {/* Supporting Cards */}
-          <div className={`motion-sequence grid grid-cols-1 ${visibleSecondary.length <= 2 ? 'md:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-4'} auto-rows-fr gap-5`}>
+          {/* Structured Engineering Specification Ledger (anti-uniform card layout) */}
+          <div className="rounded-3xl border border-fg/12 bg-surface divide-y divide-fg/10 overflow-hidden shadow-xs">
             {visibleSecondary.map(card => (
-              <article
+              <div
                 key={card.title}
                 data-spotlight
-                className="motion-card bg-surface p-6 rounded-3xl border border-fg/10 hover:border-burnt/40 shadow-xs flex flex-col justify-between gap-4"
+                className="p-5 sm:p-6 md:px-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-start md:items-center hover:bg-fg/[0.02] transition-colors"
               >
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-fg/5 flex items-center justify-center mb-4">
-                  {card.icon}
+                <div className="md:col-span-4 flex items-center gap-3.5 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-fg/5 border border-fg/10 flex items-center justify-center shrink-0">
+                    {card.icon}
+                  </div>
+                  <div className="min-w-0">
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-accent-text block">
+                      {card.spec}
+                    </span>
+                    <h3 className="font-display text-base font-bold text-fg leading-snug">
+                      {card.title}
+                    </h3>
+                  </div>
                 </div>
-                <h3 className="font-display text-base font-bold text-fg mb-2">
-                  {card.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-fg/75 leading-relaxed">
+
+                <p className="md:col-span-6 text-xs sm:text-sm text-fg/75 leading-relaxed">
                   {card.desc}
                 </p>
+
+                <div className="md:col-span-2 flex md:justify-end">
+                  <a
+                    href={card.productHref}
+                    className="min-h-11 sm:min-h-9 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-fg/12 bg-canvas/70 hover:border-burnt text-xs font-mono font-semibold text-fg hover:text-accent-text transition-colors"
+                  >
+                    <span>{isId ? 'Detail' : 'Specs'}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
-              <div className="pt-3 border-t border-fg/10 flex items-center justify-between gap-2 text-[11px] font-mono">
-                <span className="text-accent-text font-semibold">{card.spec}</span>
-                <a
-                  href={card.productHref}
-                  className="min-h-11 sm:min-h-8 inline-flex items-center gap-1 text-fg/80 hover:text-accent-text"
-                >
-                  <span>{isId ? 'Detail' : 'Details'}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
-              </div>
-              </article>
             ))}
           </div>
         </div>

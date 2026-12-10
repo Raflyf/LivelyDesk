@@ -18,26 +18,47 @@ export function renderBlock(block: DocBlock, title: string): string {
     case 'ol':
     case 'ul': return '<' + block.kind + '>' + block.items.map(item => '<li>' + escapeHtml(item) + '</li>').join('') + '</' + block.kind + '>';
     case 'code': return '<pre class="docs-code" tabindex="0"><code class="language-' + escapeHtml(block.language) + '">' + escapeHtml(block.text) + '</code></pre>';
-    case 'note': return '<div role="note" class="docs-note"><strong>' + escapeHtml(block.title) + '</strong><p>' + escapeHtml(block.text) + '</p></div>';
+    case 'note': return '<div role="note" data-spotlight class="docs-note"><strong>' + escapeHtml(block.title) + '</strong><p>' + escapeHtml(block.text) + '</p></div>';
     case 'links': return '<div class="docs-links">' + block.items.map(link => externalLink(link.label, link.url)).join('') + '</div>';
     case 'table': return '<div class="docs-table-wrap" role="region" tabindex="0" aria-label="' + escapeHtml(title) + '"><table class="docs-table"><thead><tr>' + block.headings.map(heading => '<th scope="col">' + escapeHtml(heading) + '</th>').join('') + '</tr></thead><tbody>' + block.rows.map(row => '<tr>' + row.map(cell => '<td>' + escapeHtml(cell) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
   }
 }
 
-export function renderSiteHeader(lang: 'en' | 'id', paths: Record<'en' | 'id', string>) {
+export function renderSiteHeader(
+  lang: 'en' | 'id',
+  paths: Record<'en' | 'id', string>,
+  activeSlug?: 'doc' | 'wallpaperlive' | 'transparentbar' | 'ferric' | 'ferric-android',
+) {
   const id = lang === 'id';
   const home = id ? '/id' : '/';
+  const suffix = id ? '/id' : '';
   const labels = id
-    ? { home: 'Beranda', docs: 'Navigasi', language: 'Bahasa', theme: 'Mode gelap', download: 'Unduh' }
-    : { home: 'Home', docs: 'Navigation', language: 'Language', theme: 'Dark mode', download: 'Download' };
+    ? { home: 'Beranda', docs: 'Navigasi', guide: 'Panduan', language: 'Bahasa', theme: 'Mode gelap', download: 'Unduh' }
+    : { home: 'Home', docs: 'Navigation', guide: 'Docs', language: 'Language', theme: 'Dark mode', download: 'Download' };
+  const navItems: { slug: NonNullable<typeof activeSlug>; href: string; label: string }[] = [
+    { slug: 'wallpaperlive', href: '/wallpaperlive' + suffix, label: 'WallpaperLive' },
+    { slug: 'transparentbar', href: '/transparentbar' + suffix, label: 'TransparentBar' },
+    { slug: 'ferric', href: '/ferric' + suffix, label: 'Ferric' },
+    { slug: 'ferric-android', href: '/ferric-android' + suffix, label: 'Ferric Android' },
+    { slug: 'doc', href: '/doc' + suffix, label: labels.guide },
+  ];
+  const suiteLinks = navItems.map(item =>
+    '<a class="docs-suite-link desktop-nav-btn" href="' + escapeHtml(item.href) + '"' +
+    (activeSlug === item.slug ? ' aria-current="page" data-active="true"' : '') +
+    '>' + escapeHtml(item.label) + '</a>'
+  ).join('');
+
   return '<header class="docs-topbar"><div class="docs-topbar-inner"><a href="' + escapeHtml(home) + '" class="docs-brand" aria-label="' + escapeHtml('LivelyDesk: ' + labels.home) + '"><img src="/favicon.svg" alt="" width="36" height="36" /><span>LivelyDesk</span></a>' +
-    '<nav class="docs-controls" aria-label="' + escapeHtml(labels.docs) + '"><a class="docs-home-link" href="' + escapeHtml(home) + '">' + escapeHtml(labels.home) + '</a><div class="docs-language" role="group" aria-label="' + escapeHtml(labels.language) + '">' +
+    '<nav class="docs-suite-nav" aria-label="' + escapeHtml(labels.docs) + '">' + suiteLinks + '</nav>' +
+    '<div class="docs-controls"><a class="docs-home-link" href="' + escapeHtml(home) + '">' + escapeHtml(labels.home) + '</a><div class="docs-language" role="group" aria-label="' + escapeHtml(labels.language) + '">' +
     '<a href="' + escapeHtml(paths.id) + '" hreflang="id" lang="id" data-docs-language' + (id ? ' aria-current="page"' : '') + '>ID</a>' +
     '<a href="' + escapeHtml(paths.en) + '" hreflang="en" lang="en" data-docs-language' + (!id ? ' aria-current="page"' : '') + '>EN</a></div>' +
-    '<button type="button" role="switch" aria-checked="true" aria-label="' + escapeHtml(labels.theme) + '" data-docs-theme disabled>' +
-    '<svg class="docs-theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.7 13.2A9 9 0 0 1 10.8 3.3a9 9 0 1 0 9.9 9.9Z"/></svg>' +
-    '<svg class="docs-theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>' +
-    '<a class="docs-download" href="' + escapeHtml(home) + '#download">' + escapeHtml(labels.download) + '</a></nav></div>' +
+    '<button type="button" role="switch" aria-checked="true" aria-label="' + escapeHtml(labels.theme) + '" class="docs-theme-switch" data-docs-theme disabled>' +
+    '<span aria-hidden="true" class="docs-theme-track"><span class="docs-theme-thumb theme-switch-thumb">' +
+    '<svg class="docs-theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.7 13.2A9 9 0 0 1 10.8 3.3a9 9 0 1 0 9.9 9.9Z"/></svg>' +
+    '<svg class="docs-theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>' +
+    '</span></span></button>' +
+    '<a class="docs-download motion-button" href="' + escapeHtml(home) + '#download">' + escapeHtml(labels.download) + '</a></div></div>' +
     '<div aria-hidden="true" class="reading-progress-track"><div class="reading-progress-fill" data-reading-progress></div></div></header>';
 }
 
@@ -92,12 +113,19 @@ export function renderDocumentation(lang: 'en' | 'id') {
     '<div data-reveal class="docs-toc-group"><p class="docs-toc-title">' + escapeHtml(name) + '</p><ul>' + content.sections.filter(section => section.group === group).map(section => '<li><a href="#' + escapeHtml(section.id) + '">' + escapeHtml(section.title) + '</a></li>').join('') + '</ul></div>'
   ).join('');
   const sections = content.sections.map(section => '<section data-reveal id="' + escapeHtml(section.id) + '" class="docs-section"><h2>' + escapeHtml(section.title) + '<a class="docs-heading-link" href="#' + escapeHtml(section.id) + '" aria-label="' + escapeHtml(labels.section + ' ' + section.title) + '">#</a></h2>' + section.blocks.map(block => renderBlock(block, section.title)).join('') + '</section>').join('\n');
+  const firstGroupAnchors = (Object.entries(content.groups) as [DocGroup, string][])
+    .map(([group, name]) => {
+      const firstSec = content.sections.find(s => s.group === group);
+      return firstSec ? '<a class="docs-jump-pill" href="#' + escapeHtml(firstSec.id) + '">' + escapeHtml(name) + '</a>' : '';
+    })
+    .join('');
+
   const body =
     '<a class="docs-skip" href="#docs-main">' + escapeHtml(labels.skip) + '</a>' +
-    renderSiteHeader(lang, { en: '/doc', id: '/doc/id' }) +
+    renderSiteHeader(lang, { en: '/doc', id: '/doc/id' }, 'doc') +
     '<div class="docs-layout"><aside class="docs-sidebar" data-lenis-prevent-wheel><details class="docs-contents" open><summary>' + escapeHtml(labels.contents) + '</summary><nav aria-label="' + escapeHtml(labels.contents) + '">' + toc + '</nav></details></aside>' +
     '<main id="docs-main" tabindex="-1" class="docs-main"><nav class="docs-breadcrumbs" aria-label="' + escapeHtml(labels.breadcrumb) + '"><a href="' + escapeHtml(id ? '/id' : '/') + '">' + escapeHtml(labels.home) + '</a><span aria-hidden="true">/</span><span aria-current="page">' + escapeHtml(labels.docs) + '</span></nav>' +
-    '<div class="docs-intro hero-line"><h1>' + escapeHtml(content.title) + '</h1><p>' + escapeHtml(content.summary) + '</p><div class="docs-source-list"><span>' + escapeHtml(labels.source) + ':</span>' + docSources.map(source => externalLink(source.name + ' README', source.url)).join('') + '</div></div>' +
+    '<div data-spotlight class="docs-intro docs-hero-card"><h1 class="hero-headline-rise">' + escapeHtml(content.title) + '</h1><p>' + escapeHtml(content.summary) + '</p><div class="docs-jump-strip">' + firstGroupAnchors + '</div><div class="docs-source-list"><span>' + escapeHtml(labels.source) + ':</span>' + docSources.map(source => externalLink(source.name + ' README', source.url)).join('') + '</div></div>' +
     sections + '</main></div>' +
     renderSiteFooter(lang);
   return { head, body };

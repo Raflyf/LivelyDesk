@@ -141,27 +141,12 @@ body {
   transform: scaleX(0);
 }
 
-/* RaflyfPorto-inspired cursor spotlight (2px top terracotta highlight beam + subtle specular wash) */
+/* Cursor proximity ambient light (radial sheen, zero heavy blur or cloned chrome) */
 [data-spotlight] {
   position: relative;
   overflow: hidden;
   --mx: 50%;
   --my: 0%;
-}
-
-[data-spotlight]::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 1.25rem;
-  right: 1.25rem;
-  height: 2px;
-  z-index: 3;
-  background: linear-gradient(90deg, transparent, var(--color-burnt), color-mix(in srgb, var(--color-burnt) 55%, var(--fg)), transparent);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 380ms var(--motion-ease);
-  pointer-events: none;
 }
 
 [data-spotlight]::after {
@@ -170,9 +155,9 @@ body {
   inset: 0;
   z-index: 0;
   background: radial-gradient(
-    360px circle at var(--mx) var(--my),
-    color-mix(in srgb, var(--color-burnt) 11%, transparent),
-    transparent 66%
+    420px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--color-burnt) 9%, transparent),
+    transparent 65%
   );
   opacity: 0;
   transition: opacity 280ms var(--motion-ease);
@@ -188,28 +173,8 @@ body {
   transition: transform 340ms var(--motion-ease), background-color var(--motion-fast) ease, color var(--motion-fast) ease;
 }
 
-/* Instrument corner crosshairs */
-.corner-tick {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  pointer-events: none;
-  z-index: 4;
-  opacity: .3;
-  transition: opacity 260ms var(--motion-ease);
-}
-
-[data-spotlight]:hover .corner-tick {
-  opacity: .78;
-}
-
-.corner-tick-tl { top: 8px; left: 8px; border-top: 1.5px solid var(--color-burnt); border-left: 1.5px solid var(--color-burnt); }
-.corner-tick-tr { top: 8px; right: 8px; border-top: 1.5px solid var(--color-burnt); border-right: 1.5px solid var(--color-burnt); }
-.corner-tick-bl { bottom: 8px; left: 8px; border-bottom: 1.5px solid var(--color-burnt); border-left: 1.5px solid var(--color-burnt); }
-.corner-tick-br { bottom: 8px; right: 8px; border-bottom: 1.5px solid var(--color-burnt); border-right: 1.5px solid var(--color-burnt); }
-
 .motion-card {
-  transition: border-color 260ms var(--motion-ease), transform 300ms var(--motion-ease);
+  transition: border-color 240ms var(--motion-ease), transform 300ms var(--motion-ease), background-color 200ms ease;
 }
 
 .motion-card:focus-within {
@@ -230,14 +195,11 @@ body {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  [data-spotlight]:hover::before {
-    transform: scaleX(1);
-  }
   [data-spotlight]:hover::after {
     opacity: 1;
   }
   .motion-card:hover {
-    border-color: color-mix(in srgb, var(--color-burnt) 65%, var(--fg));
+    border-color: color-mix(in srgb, var(--color-burnt) 55%, var(--fg));
   }
   .motion-card:hover .product-icon {
     scale: 1.05;
@@ -274,7 +236,6 @@ body {
     transform: none;
     transition: none;
   }
-  [data-spotlight]::before,
   [data-spotlight]::after {
     display: none;
   }

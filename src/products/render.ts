@@ -338,6 +338,12 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
       ? '/icons/ferric-256-v2.webp'
       : '/icons/transparentbar-256-v2.webp';
 
+  const fullViewLabel = id ? 'Layar penuh' : 'Full view';
+  const stageChromeBar = '<div class="product-stage-bar"><div class="product-stage-id"><span class="product-stage-dot" aria-hidden="true"></span><span>' +
+    escapeHtml(product.name + ' v' + product.version) +
+    '</span></div><button type="button" class="product-lightbox-open" aria-label="' + escapeHtml(fullViewLabel + ': ' + product.name) + '">' +
+    escapeHtml(fullViewLabel) + '</button></div>';
+
   let previewBlock: string;
   if (slug === 'wallpaperlive') {
     const gallery = getWallpaperLiveGallery(id);
@@ -356,7 +362,8 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
         '</button>';
     }).join('');
 
-    previewBlock = '<figure data-reveal class="product-preview" data-product-gallery>' +
+    previewBlock = '<figure data-reveal data-spotlight class="product-preview product-stage-shell" data-product-gallery>' +
+      stageChromeBar +
       '<picture>' +
       '<source type="image/webp" data-gallery-source srcSet="' + escapeHtml('/images/opt/' + primary.base + '-640-v2.webp 640w, /images/opt/' + primary.base + '-1280-v2.webp 1280w') + '" sizes="(max-width: 768px) 92vw, 1040px" />' +
       '<img class="motion-card" data-gallery-img src="' + escapeHtml('/images/opt/' + primary.base + '-1280-v2.webp') + '" alt="' + escapeHtml(primary.alt) + '" width="1280" height="720" fetchpriority="high" decoding="async" />' +
@@ -383,7 +390,8 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
     }).join('');
 
     const primaryVer = primary.version ?? 'v3';
-    previewBlock = '<figure data-reveal class="product-preview" data-product-gallery>' +
+    previewBlock = '<figure data-reveal data-spotlight class="product-preview product-stage-shell" data-product-gallery>' +
+      stageChromeBar +
       '<picture>' +
       '<source type="image/webp" data-gallery-source srcSet="' + escapeHtml('/images/opt/' + primary.base + '-640-' + primaryVer + '.webp 640w, /images/opt/' + primary.base + '-1280-' + primaryVer + '.webp 1024w') + '" sizes="(max-width: 768px) 92vw, 1040px" />' +
       '<img class="motion-card" data-gallery-img src="' + escapeHtml('/images/opt/' + primary.base + '-1280-' + primaryVer + '.webp') + '" alt="' + escapeHtml(primary.alt) + '" width="1024" height="558" fetchpriority="high" decoding="async" />' +
@@ -410,7 +418,8 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
     }).join('');
 
     const primaryVer = primary.version ?? 'v3';
-    previewBlock = '<figure data-reveal class="product-preview" data-product-gallery>' +
+    previewBlock = '<figure data-reveal data-spotlight class="product-preview product-stage-shell" data-product-gallery>' +
+      stageChromeBar +
       '<picture>' +
       '<source type="image/webp" data-gallery-source srcSet="' + escapeHtml('/images/opt/' + primary.base + '-640-' + primaryVer + '.webp 640w, /images/opt/' + primary.base + '-1280-' + primaryVer + '.webp 1280w') + '" sizes="(max-width: 768px) 92vw, 1040px" />' +
       '<img class="motion-card" data-gallery-img src="' + escapeHtml('/images/opt/' + primary.base + '-1280-' + primaryVer + '.webp') + '" alt="' + escapeHtml(primary.alt) + '" width="1280" height="720" fetchpriority="high" decoding="async" />' +
@@ -419,7 +428,9 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
       '<div class="product-gallery-thumbs" role="group" aria-label="' + escapeHtml(id ? 'Galeri cuplikan Ferric Android' : 'Ferric Android screenshot gallery') + '">' + buttons + '</div>' +
       '</figure>';
   } else {
-    previewBlock = '<figure data-reveal class="product-preview"><picture><source type="image/webp" srcSet="/images/opt/desktop-preview-640-v3.webp 640w, /images/opt/desktop-preview-1200-v3.webp 1200w" sizes="(max-width: 768px) 92vw, 1040px" /><img class="motion-card" src="/images/opt/desktop-preview-1200-v3.webp" alt="' + escapeHtml(id ? 'Pratinjau desktop mode gelap Windows 11 TransparentBar v0.2.7 dengan detail taskbar transparan.' : 'TransparentBar v0.2.7 dark-mode Windows 11 desktop preview with transparent taskbar detail.') + '" width="1200" height="925" fetchpriority="high" decoding="async" /></picture><figcaption>' + escapeHtml(id ? 'Pratinjau desktop mode gelap Windows 11 (v0.2.7, 27 November 2026) dengan detail taskbar transparan. Artwork bukan bagian unduhan aplikasi.' : 'Dark-mode Windows 11 desktop preview (v0.2.7, 27 November 2026) with transparent taskbar detail. Artwork is not included in the app download.') + '</figcaption></figure>';
+    previewBlock = '<figure data-reveal data-spotlight class="product-preview product-stage-shell" data-product-gallery>' +
+      stageChromeBar +
+      '<picture><source type="image/webp" data-gallery-source srcSet="/images/opt/desktop-preview-640-v3.webp 640w, /images/opt/desktop-preview-1200-v3.webp 1200w" sizes="(max-width: 768px) 92vw, 1040px" /><img class="motion-card" data-gallery-img src="/images/opt/desktop-preview-1200-v3.webp" alt="' + escapeHtml(id ? 'Pratinjau desktop mode gelap Windows 11 TransparentBar v0.2.7 dengan detail taskbar transparan.' : 'TransparentBar v0.2.7 dark-mode Windows 11 desktop preview with transparent taskbar detail.') + '" width="1200" height="925" fetchpriority="high" decoding="async" /></picture><figcaption data-gallery-caption>' + escapeHtml(id ? 'Pratinjau desktop mode gelap Windows 11 (v0.2.7, 27 November 2026) dengan detail taskbar transparan. Artwork bukan bagian unduhan aplikasi.' : 'Dark-mode Windows 11 desktop preview (v0.2.7, 27 November 2026) with transparent taskbar detail. Artwork is not included in the app download.') + '</figcaption></figure>';
   }
 
   const signingPolicy = slug === 'ferric-android'
@@ -489,13 +500,46 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
   };
   const fallbackDownloadHref = home + '#download';
 
-  const body = '<a class="docs-skip" href="#docs-main">' + escapeHtml(id ? 'Langsung ke isi' : 'Skip to content') + '</a>' + renderSiteHeader(lang, paths) +
+  const telemetryBySlug: Record<ProductSlug, { key: string; value: string; note: string }[]> = {
+    wallpaperlive: [
+      { key: id ? 'Memori Tray' : 'Tray Memory', value: '24.3 MB', note: id ? '449.8 MB saat cache 4K · 2.1 MB jeda' : '449.8 MB during 4K cache · 2.1 MB paused' },
+      { key: id ? 'Pipeline Video' : 'Video Pipeline', value: 'D3D11VA + libmpv', note: id ? 'Cache H.264 native & Day Clock Anurati' : 'Screen-native H.264 cache & Day Clock' },
+      { key: id ? 'Versi & Lisensi' : 'Release & License', value: 'v' + product.version + ' · ' + product.license, note: platformSummary },
+    ],
+    transparentbar: [
+      { key: id ? 'Memori Host' : 'Host Memory', value: '0.2 MB', note: id ? '0% CPU & 0% GPU saat idle' : '0% CPU & 0% GPU idle footprint' },
+      { key: id ? 'Integrasi OS' : 'OS Integration', value: 'Win32 DWM & XAML', note: id ? 'Mode Bening, Acrylic, & Named Pipe IPC' : 'Clear, Blur, & Named Pipe IPC' },
+      { key: id ? 'Versi & Lisensi' : 'Release & License', value: 'v' + product.version + ' · ' + product.license, note: platformSummary },
+    ],
+    ferric: [
+      { key: id ? 'Memori Idle / Tray' : 'Idle / Tray RAM', value: '6.0 MB / 13.3 MB', note: id ? '51.6 MB Lirik Layar Penuh · 0% GPU tray' : '51.6 MB Fullscreen Lyrics · 0% GPU tray' },
+      { key: id ? 'Mesin Audio' : 'Audio Engine', value: 'Rust WASAPI + Spotify', note: id ? '10-Band EQ, Automix & Lirik LRCLIB' : '10-Band EQ, Automix & LRCLIB Lyrics' },
+      { key: id ? 'Versi & Lisensi' : 'Release & License', value: 'v' + product.version + ' · ' + product.license, note: platformSummary },
+    ],
+    'ferric-android': [
+      { key: id ? 'Ukuran APK Resmi' : 'Release APK', value: '29.5 MB', note: id ? 'arm64-v8a & universal · perataan 16 KB' : 'arm64-v8a & universal · 16 KB aligned' },
+      { key: id ? 'Mesin & Optik' : 'Engine & UI', value: '64-Bit Oboe + AGSL', note: id ? 'Liquid Glass, Share MP4 & TOFU X25519' : 'Liquid Glass, Share MP4 & TOFU X25519' },
+      { key: id ? 'Versi & Sertifikat' : 'Release & Keystore', value: 'v' + product.version + ' · ' + product.license, note: id ? 'Signed Release Keystore · ' + platformSummary : 'Signed Release Keystore · ' + platformSummary },
+    ],
+  };
+
+  const telemetryCells = telemetryBySlug[slug].map(cell =>
+    '<div class="product-telemetry-cell">' +
+    '<span class="product-telemetry-label">' + escapeHtml(cell.key) + '</span>' +
+    '<strong class="product-telemetry-value">' + escapeHtml(cell.value) + '</strong>' +
+    '<span class="product-telemetry-note">' + escapeHtml(cell.note) + '</span>' +
+    '</div>'
+  ).join('');
+
+  const body = '<a class="docs-skip" href="#docs-main">' + escapeHtml(id ? 'Langsung ke isi' : 'Skip to content') + '</a>' + renderSiteHeader(lang, paths, slug) +
     '<main id="docs-main" tabindex="-1" class="product-page">' +
     '<nav class="docs-breadcrumbs" aria-label="' + escapeHtml(id ? 'Jejak navigasi' : 'Breadcrumb') + '"><a href="' + escapeHtml(home) + '">LivelyDesk</a><span aria-hidden="true">/</span><span aria-current="page">' + escapeHtml(product.name) + '</span></nav>' +
-    '<div class="product-intro hero-line"><div><p class="product-name">' + escapeHtml(product.name) + '</p><h1>' + escapeHtml(copy.heading) + '</h1><p>' + escapeHtml(copy.intro) + '</p></div><img class="product-page-icon" src="' + escapeHtml(iconWebp) + '" alt="" width="128" height="128" decoding="async" /></div>' +
-    '<p class="product-license">' + escapeHtml(platformSummary) + ' · ' + escapeHtml(id ? 'Gratis' : 'Free') + ' · ' + escapeHtml(product.license) + '</p>' +
-    '<div class="product-actions"><a class="product-download motion-button" href="' + escapeHtml(fallbackDownloadHref) + '" data-download-repo="' + escapeHtml(downloadRepoMap[slug]) + '">' + escapeHtml((id ? 'Unduh ' : 'Download ') + product.name) + '</a><a href="' + escapeHtml(guideHref) + '">' + escapeHtml(guideActionLabel) + '</a><a href="' + escapeHtml(slug === 'ferric-android' ? product.repository + '/tree/main/apps/ferric-android' : product.repository) + '">GitHub</a></div>' +
-    '<div data-reveal role="note" class="docs-note"><p>' + escapeHtml(copy.boundary) + '</p><p>' + escapeHtml(noteSecurity) + ' <a href="#code-signing-policy">' + escapeHtml(codeSigningLabel) + '</a>.</p></div>' +
+    '<section data-spotlight class="product-hero-shell">' +
+    '<div class="product-intro"><div><p class="product-name">' + escapeHtml(product.name) + ' · v' + escapeHtml(product.version) + '</p><h1 class="hero-headline-rise">' + escapeHtml(copy.heading) + '</h1><p>' + escapeHtml(copy.intro) + '</p></div><img class="product-page-icon product-icon" src="' + escapeHtml(iconWebp) + '" alt="" width="128" height="128" decoding="async" /></div>' +
+    '<div class="product-actions"><a class="product-download motion-button" data-magnetic="true" href="' + escapeHtml(fallbackDownloadHref) + '" data-download-repo="' + escapeHtml(downloadRepoMap[slug]) + '">' + escapeHtml((id ? 'Unduh ' : 'Download ') + product.name) + '</a><a href="' + escapeHtml(guideHref) + '">' + escapeHtml(guideActionLabel) + '</a><a href="' + escapeHtml(slug === 'ferric-android' ? product.repository + '/tree/main/apps/ferric-android' : product.repository) + '">GitHub</a></div>' +
+    '<div class="product-telemetry-strip">' + telemetryCells + '</div>' +
+    '</section>' +
+    '<div data-reveal data-spotlight role="note" class="docs-note"><p>' + escapeHtml(copy.boundary) + '</p><p>' + escapeHtml(noteSecurity) + ' <a href="#code-signing-policy">' + escapeHtml(codeSigningLabel) + '</a>.</p></div>' +
     '<nav data-reveal class="product-contents" aria-label="' + escapeHtml(id ? 'Pada halaman ini' : 'On this page') + '">' + copy.sections.map(section => '<a href="#' + escapeHtml(section.id) + '">' + escapeHtml(section.title) + '</a>').join('') + '<a href="#code-signing-policy">' + escapeHtml(codeSigningLabel) + '</a><a href="#privacy-policy">' + escapeHtml(privacyHeading) + '</a></nav>' +
     previewBlock +
     '<div class="product-copy">' + sections + signingPolicy + privacyPolicy +

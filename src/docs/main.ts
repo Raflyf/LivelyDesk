@@ -93,3 +93,30 @@ document.addEventListener('click', event => {
     window.dispatchEvent(new HashChangeEvent('hashchange'));
   }
 });
+
+// Progressive copy-code controls for command/config snippets on documentation pages
+const copyLabel = isIndonesian ? 'Salin' : 'Copy';
+const copiedLabel = isIndonesian ? 'Disalin' : 'Copied';
+for (const pre of document.querySelectorAll<HTMLPreElement>('pre.docs-code')) {
+  const code = pre.querySelector('code');
+  if (!code || pre.querySelector('.docs-code-copy')) continue;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'docs-code-copy';
+  btn.textContent = copyLabel;
+  btn.setAttribute('aria-label', isIndonesian ? 'Salin kode' : 'Copy code snippet');
+  let resetTimer = 0;
+  btn.addEventListener('click', () => {
+    const raw = code.textContent ?? '';
+    navigator.clipboard?.writeText(raw).then(() => {
+      btn.textContent = copiedLabel;
+      btn.dataset.copied = 'true';
+      if (resetTimer) window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        btn.textContent = copyLabel;
+        delete btn.dataset.copied;
+      }, 1800);
+    }).catch(() => {});
+  });
+  pre.appendChild(btn);
+}

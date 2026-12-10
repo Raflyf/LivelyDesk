@@ -276,7 +276,14 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t, lang, activeTab,
     };
   }
 
-  const tabNumber = `0${TAB_KEYS.indexOf(activeTab) + 1}`;
+  const runtimeChipMap: Record<SimulatorTabKey, string> = {
+    desktop: '24.3 MB · D3D11VA',
+    library: '35.4 MB · H.264',
+    taskbar: '0.2 MB · DWM',
+    ferric: '13.3 MB · WASAPI',
+    ferricAndroid: '29.5 MB · Oboe AGSL',
+  };
+  const runtimeChip = runtimeChipMap[activeTab];
   const swapClass = tabDir > 0 ? 'motion-swap-next' : 'motion-swap-prev';
   const lightboxMeta = lightboxKey ? IMAGE_MEDIA_MAP[lightboxKey] : null;
   const lightboxCaption = lightboxKey ? t.simulator.captions[lightboxKey].desc : '';
@@ -355,17 +362,14 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t, lang, activeTab,
         aria-labelledby={`showcase-tab-${activeTab}`}
         className="relative overflow-x-hidden rounded-3xl p-3 sm:p-5 bg-surface text-fg border border-fg/10"
       >
-        <span aria-hidden="true" className="corner-tick corner-tick-tl" />
-        <span aria-hidden="true" className="corner-tick corner-tick-tr" />
-        <span aria-hidden="true" className="corner-tick corner-tick-bl" />
-        <span aria-hidden="true" className="corner-tick corner-tick-br" />
-        <span aria-hidden="true" className="showcase-watermark">{tabNumber}</span>
-
         {/* Frame Top Window Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-fg/75 text-xs font-mono border-b border-fg/10 mb-3">
           <div className="flex min-w-0 items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-burnt shrink-0" aria-hidden="true" />
             <span className="text-fg/85 font-semibold truncate">{frameTag}</span>
+            <span className="hidden md:inline-flex px-2 py-0.5 rounded-md bg-fg/5 border border-fg/10 text-[10px] font-mono text-accent-text tabular-nums shrink-0">
+              {runtimeChip}
+            </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 max-w-full">
