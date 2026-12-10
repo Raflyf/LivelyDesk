@@ -35,8 +35,8 @@ jobs:
             echo "No release changes detected."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Raflyf"
+          git config user.email "raflyf@users.noreply.github.com"
           git add src/release-manifest.json
           git commit -m "chore(releases): sync latest release manifest"
           git push
