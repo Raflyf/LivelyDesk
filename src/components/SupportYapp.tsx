@@ -31,7 +31,8 @@ export const SupportYapp: React.FC<SupportYappProps> = ({ t }) => {
         <div className="motion-sequence grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           <article
             data-reveal="left"
-            data-spotlight="tilt"
+            data-spotlight
+            data-tilt="true"
             className="support-platform support-platform-yapp motion-card group relative isolate min-w-0 flex flex-col overflow-hidden rounded-3xl border border-ink/15 p-6 sm:p-8"
           >
             <div className="support-card-art" aria-hidden="true">
@@ -56,7 +57,8 @@ export const SupportYapp: React.FC<SupportYappProps> = ({ t }) => {
 
           <article
             data-reveal="right"
-            data-spotlight="tilt"
+            data-spotlight
+            data-tilt="true"
             className="support-platform support-platform-saweria motion-card group relative isolate min-w-0 flex flex-col overflow-hidden rounded-3xl border border-burnt/40 p-6 sm:p-8"
           >
             <div className="support-card-art" aria-hidden="true">

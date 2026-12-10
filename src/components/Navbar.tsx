@@ -149,7 +149,7 @@ export const Navbar: React.FC<NavbarProps> = ({ t, lang, onToggleLang, isDark, o
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-fg/10 transition-colors">
+    <header className="sticky top-0 z-50 bg-canvas/98 border-b border-fg/10 transition-colors">
       <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
         {/* Brand */}
         <button

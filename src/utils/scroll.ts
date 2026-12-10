@@ -16,7 +16,6 @@ export interface ScrollSpyState {
 }
 
 let scroller: Lenis | undefined;
-let wakeScroll = () => {};
 let pauseScrollHook = () => {};
 let resumeScrollHook = () => {};
 let lenisModulePromise: Promise<typeof import('lenis')> | undefined;
@@ -24,8 +23,8 @@ let lenisModulePromise: Promise<typeof import('lenis')> | undefined;
 const progressSubscribers = new Set<(state: ScrollProgressState) => void>();
 let stopProgressMonitor: (() => void) | null = null;
 let lastProgressState: ScrollProgressState = { scrollY: 0, progress: 0, velocity: 0, direction: 1 };
-let latestLenisMetrics: { velocity: number; direction: number } | null = null;
-let emitProgressFromLenis: ((y: number, limit: number, velocity: number, direction: number) => void) | null = null;
+let lenisScrollInfo: { velocity: number; direction: number } | null = null;
+let onLenisScrollTick: ((y: number, limit: number, velocity: number, direction: number) => void) | null = null;
 
 function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
@@ -36,7 +35,7 @@ function getScrollOffset(el: HTMLElement): number {
   if (Number.isFinite(marginTop) && marginTop > 0) return -marginTop;
   const header = document.querySelector<HTMLElement>('header');
   const headerHeight = header ? header.getBoundingClientRect().height : 64;
-  return -(Math.round(headerHeight) + 16);
+  return -(Math.round(headerHeight) + 12);
 }
 
 function startProgressMonitor(): () => void {
@@ -52,43 +51,41 @@ function startProgressMonitor(): () => void {
     maxScroll = Math.max(1, document.documentElement.scrollHeight - winH);
   };
 
-  const publish = (scrollY: number, limit: number, velocity: number, direction: number) => {
-    const progress = limit > 0 ? Math.min(1, Math.max(0, scrollY / limit)) : 0;
+  const emit = () => {
+    rafId = 0;
+    if (document.hidden) return;
+    const dy = pendingY - lastY;
+    lastY = pendingY;
+    const velocity = lenisScrollInfo?.velocity ?? dy;
+    const direction = lenisScrollInfo?.direction ?? (dy < 0 ? -1 : 1);
+    lenisScrollInfo = null;
+    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, pendingY / maxScroll)) : 0;
+
     if (
-      Math.abs(lastProgressState.scrollY - scrollY) < 0.25 &&
-      Math.abs(lastProgressState.progress - progress) < 0.0002 &&
+      Math.abs(lastProgressState.scrollY - pendingY) < 0.4 &&
+      Math.abs(lastProgressState.progress - progress) < 0.0003 &&
       Math.abs(lastProgressState.velocity - velocity) < 0.05
     ) {
       return;
     }
-    lastProgressState = { scrollY, progress, velocity, direction };
+
+    lastProgressState = { scrollY: pendingY, progress, velocity, direction };
     for (const fn of progressSubscribers) fn(lastProgressState);
   };
 
-  const flush = () => {
-    rafId = 0;
-    const dy = pendingY - lastY;
-    lastY = pendingY;
-    const velocity = latestLenisMetrics?.velocity ?? dy;
-    const direction = latestLenisMetrics?.direction ?? (dy < 0 ? -1 : 1);
-    latestLenisMetrics = null;
-    publish(pendingY, maxScroll, velocity, direction);
-  };
-
   const schedule = () => {
-    if (!rafId) rafId = requestAnimationFrame(flush);
+    if (!rafId && !document.hidden) rafId = requestAnimationFrame(emit);
   };
 
-  emitProgressFromLenis = (y: number, limit: number, velocity: number, direction: number) => {
+  onLenisScrollTick = (y: number, limit: number, velocity: number, direction: number) => {
     pendingY = y;
     if (limit > 0) maxScroll = limit;
-    latestLenisMetrics = { velocity, direction };
+    lenisScrollInfo = { velocity, direction };
     schedule();
   };
 
   const onScroll = () => {
     pendingY = window.scrollY || 0;
-    if (maxScroll <= 1) updateBounds();
     schedule();
   };
 
@@ -112,10 +109,10 @@ function startProgressMonitor(): () => void {
   window.addEventListener('resize', onResize, { passive: true });
 
   updateBounds();
-  publish(window.scrollY || 0, maxScroll, 0, 1);
+  emit();
 
   return () => {
-    emitProgressFromLenis = null;
+    onLenisScrollTick = null;
     if (rafId) cancelAnimationFrame(rafId);
     if (resizeRaf) cancelAnimationFrame(resizeRaf);
     observer?.disconnect();
@@ -188,10 +185,6 @@ export function subscribeScrollSpy(
   measure();
   const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scheduleMeasure) : null;
   observer?.observe(document.body);
-  for (const id of sectionIds) {
-    const el = document.getElementById(id);
-    if (el) observer?.observe(el);
-  }
   window.addEventListener('resize', scheduleMeasure, { passive: true });
   document.fonts?.addEventListener('loadingdone', scheduleMeasure);
 
@@ -220,47 +213,40 @@ export function setupSmoothScroll() {
   let disposed = false;
   let frame = 0;
   let lenisInstance: Lenis | undefined;
-  let rafId = 0;
-  let idleId: number | undefined;
   let timerId: ReturnType<typeof setTimeout> | undefined;
   let manuallyPaused = false;
 
-  const tick = (time: number) => {
-    frame = 0;
-    if (disposed || document.hidden || manuallyPaused || !lenisInstance) return;
-    lenisInstance.raf(time);
-    if (lenisInstance.isScrolling === 'smooth') frame = requestAnimationFrame(tick);
+  const stopLoop = () => {
+    if (frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
   };
 
-  const wake = () => {
-    if (!disposed && !document.hidden && !manuallyPaused && !frame && lenisInstance) {
-      // Reset the clock after idle so a new wheel gesture does not jump to its destination.
-      lenisInstance.raf(performance.now());
+  const startLoop = () => {
+    if (frame || disposed || document.hidden || manuallyPaused || !lenisInstance) return;
+    const tick = (time: number) => {
+      if (disposed || document.hidden || manuallyPaused || !lenisInstance) {
+        frame = 0;
+        return;
+      }
+      lenisInstance.raf(time);
       frame = requestAnimationFrame(tick);
-    }
+    };
+    frame = requestAnimationFrame(tick);
   };
 
-  const visibility = () => {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    if (lenisInstance) lenisInstance.scrollTo(lenisInstance.actualScroll, { immediate: true });
-  };
-
-  const interrupt = (event: KeyboardEvent) => {
-    if (lenisInstance && ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
-      lenisInstance.scrollTo(lenisInstance.actualScroll, { immediate: true });
-    }
+  const onVisibility = () => {
+    if (document.hidden) stopLoop();
+    else startLoop();
   };
 
   const destroyLenis = () => {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    document.removeEventListener('visibilitychange', visibility);
-    window.removeEventListener('keydown', interrupt);
+    stopLoop();
+    document.removeEventListener('visibilitychange', onVisibility);
     lenisInstance?.destroy();
     if (scroller === lenisInstance) {
       scroller = undefined;
-      wakeScroll = () => {};
       pauseScrollHook = () => {};
       resumeScrollHook = () => {};
     }
@@ -273,32 +259,33 @@ export function setupSmoothScroll() {
     lenisModulePromise.then(({ default: LenisCtor }) => {
       if (disposed || lenisInstance || prefersReducedMotion()) return;
       const lenis = new LenisCtor({
+        lerp: 0.11,
+        wheelMultiplier: 1,
         smoothWheel: true,
         syncTouch: false,
-        lerp: 0.1,
         autoRaf: false,
         respectReducedMotion: true,
       });
       lenisInstance = lenis;
       scroller = lenis;
-      lenis.on('virtual-scroll', wake);
       lenis.on('scroll', ({ scroll, limit, velocity, direction }) => {
-        emitProgressFromLenis?.(scroll, limit, velocity, direction);
+        onLenisScrollTick?.(scroll, limit, velocity, direction);
       });
-      document.addEventListener('visibilitychange', visibility);
-      window.addEventListener('keydown', interrupt);
-      wakeScroll = wake;
+      document.addEventListener('visibilitychange', onVisibility);
       pauseScrollHook = () => {
         manuallyPaused = true;
-        cancelAnimationFrame(frame);
-        frame = 0;
+        stopLoop();
         lenis.stop();
       };
       resumeScrollHook = () => {
         manuallyPaused = false;
-        if (!prefersReducedMotion()) lenis.start();
+        if (!prefersReducedMotion()) {
+          lenis.start();
+          startLoop();
+        }
       };
       if (manuallyPaused) lenis.stop();
+      else startLoop();
     });
   };
 
@@ -307,37 +294,23 @@ export function setupSmoothScroll() {
     : null;
 
   const onReducedMotionChange = (event: MediaQueryListEvent) => {
-    if (event.matches) {
-      destroyLenis();
-    } else {
-      initLenis();
-    }
+    if (event.matches) destroyLenis();
+    else initLenis();
   };
   reducedMotionQuery?.addEventListener('change', onReducedMotionChange);
 
   const onFirstInput = () => initLenis();
   if (!prefersReducedMotion()) {
     window.addEventListener('wheel', onFirstInput, { passive: true, once: true });
-    window.addEventListener('pointerdown', onFirstInput, { passive: true, once: true });
-
-    // Defer Lenis construction past first paint to avoid synchronous mount reflow on mobile.
-    rafId = requestAnimationFrame(() => {
-      if (disposed || prefersReducedMotion()) return;
-      if ('requestIdleCallback' in window) {
-        idleId = window.requestIdleCallback(() => initLenis(), { timeout: 500 });
-      } else {
-        timerId = setTimeout(initLenis, 50);
-      }
-    });
+    window.addEventListener('keydown', onFirstInput, { passive: true, once: true });
+    timerId = setTimeout(initLenis, 280);
   }
 
   return () => {
     disposed = true;
-    cancelAnimationFrame(rafId);
-    if (idleId !== undefined && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
     if (timerId !== undefined) clearTimeout(timerId);
     window.removeEventListener('wheel', onFirstInput);
-    window.removeEventListener('pointerdown', onFirstInput);
+    window.removeEventListener('keydown', onFirstInput);
     reducedMotionQuery?.removeEventListener('change', onReducedMotionChange);
     destroyLenis();
   };
@@ -350,8 +323,11 @@ export const scrollToSection = (id: string, keepHash = false) => (e?: React.Mous
     const reduced = prefersReducedMotion();
     if (scroller && !reduced) {
       scroller.resize();
-      scroller.scrollTo(el, { offset: getScrollOffset(el) });
-      wakeScroll();
+      scroller.scrollTo(el, {
+        offset: getScrollOffset(el),
+        duration: 0.85,
+        easing: t => 1 - Math.pow(1 - t, 4),
+      });
     } else {
       el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     }

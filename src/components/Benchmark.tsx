@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Translation } from '../types/content';
 import { Zap, AlertCircle, MoveHorizontal } from 'lucide-react';
+import { subscribeScrollProgress } from '../utils/scroll';
 
 interface BenchmarkProps {
   t: Translation;
@@ -9,8 +10,63 @@ interface BenchmarkProps {
 export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
   const [split, setSplit] = useState<number>(50);
   const stageRef = useRef<HTMLDivElement>(null);
+  const beamTrackRef = useRef<HTMLDivElement>(null);
+  const beamFillRef = useRef<HTMLDivElement>(null);
   const tweenRafRef = useRef<number>(0);
   const touchStateRef = useRef<{ pointerId: number; startX: number; startY: number; dragging: boolean } | null>(null);
+
+  // Scroll-linked vertical telemetry beam + milestone node ignition (visibility-gated)
+  useEffect(() => {
+    const track = beamTrackRef.current;
+    const fill = beamFillRef.current;
+    if (!track || !fill) return undefined;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      fill.style.transform = 'scaleY(1)';
+      track.querySelectorAll<HTMLElement>('[data-beam-node]').forEach(el => { el.dataset.lit = 'true'; });
+      return undefined;
+    }
+
+    let inView = false;
+    const nodes = [...track.querySelectorAll<HTMLElement>('[data-beam-node]')];
+
+    const syncBeam = () => {
+      const vh = window.innerHeight || 800;
+      const line = vh * 0.72;
+      const rect = track.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, (line - rect.top) / Math.max(1, rect.height)));
+      fill.style.transform = `scaleY(${progress.toFixed(3)})`;
+      for (const node of nodes) {
+        const lit = node.getBoundingClientRect().top <= line;
+        if (node.dataset.lit !== String(lit)) node.dataset.lit = String(lit);
+      }
+    };
+
+    const updateBeam = () => {
+      if (!inView && typeof IntersectionObserver !== 'undefined') return;
+      syncBeam();
+    };
+
+    const io = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver(
+          entries => {
+            const nextInView = entries.some(e => e.isIntersecting);
+            if (nextInView !== inView) {
+              inView = nextInView;
+              syncBeam();
+            }
+          },
+          { rootMargin: '160px 0px' },
+        )
+      : null;
+    io?.observe(track);
+
+    const unsub = subscribeScrollProgress(updateBeam);
+    syncBeam();
+    return () => {
+      unsub();
+      io?.disconnect();
+    };
+  }, []);
 
   const stopTween = () => {
     if (tweenRafRef.current) {
@@ -282,16 +338,26 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
           </div>
         </div>
 
-        {/* Per-Application Performance Cards */}
-        <div className="space-y-5 mb-10">
+        {/* Per-Application Performance Cards with Vertical Telemetry Beam */}
+        <div ref={beamTrackRef} className="relative pl-9 md:pl-12 space-y-5 mb-10">
+          <div className="scroll-beam" aria-hidden="true">
+            <div ref={beamFillRef} className="scroll-beam-fill" />
+          </div>
+
           {t.benchmark.groups.slice(0, 1).map(group => (
-            <section
-              key={group.id}
-              data-reveal
-              data-spotlight
-              aria-label={group.name}
-              className="rounded-2xl border border-fg/10 bg-canvas/55 p-4 sm:p-6"
-            >
+            <div key={group.id} data-beam-node className="relative">
+              <span
+                aria-hidden="true"
+                className="scroll-beam-node absolute -left-9 md:-left-12 top-6 z-10 flex h-6 w-6 md:h-8 md:w-8 items-center justify-center rounded-full border-2 border-fg/25 bg-surface"
+              >
+                <span className="h-2 w-2 rounded-full bg-burnt" />
+              </span>
+              <section
+                data-reveal
+                data-spotlight
+                aria-label={group.name}
+                className="relative rounded-2xl border border-fg/10 bg-canvas/55 p-4 sm:p-6"
+              >
               <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-2 sm:gap-3 pb-4 mb-4 border-b border-fg/10">
                 <div className="flex items-start gap-3 min-w-0">
                   <img src={group.icon} alt="" width="32" height="32" loading="lazy" decoding="async" className="h-8 w-8 object-contain shrink-0 mt-0.5" />
@@ -368,16 +434,23 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
                   </tbody>
                 </table>
               </div>
-            </section>
+              </section>
+            </div>
           ))}
 
           {/* Side-by-side cards for Ferric & TransparentBar */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div data-beam-node className="relative grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <span
+              aria-hidden="true"
+              className="scroll-beam-node absolute -left-9 md:-left-12 top-6 flex h-6 w-6 md:h-8 md:w-8 items-center justify-center rounded-full border-2 border-fg/25 bg-surface"
+            >
+              <span className="h-2 w-2 rounded-full bg-burnt" />
+            </span>
             {t.benchmark.groups.slice(1).map((group, groupIdx) => (
               <section
                 key={group.id}
                 data-reveal={groupIdx === 0 ? 'left' : 'right'}
-                data-spotlight="tilt"
+                data-spotlight
                 aria-label={group.name}
                 className="motion-card rounded-2xl border border-fg/10 bg-canvas/55 p-4 sm:p-6 flex flex-col justify-between"
               >

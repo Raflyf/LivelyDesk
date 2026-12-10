@@ -195,9 +195,14 @@ export const Features: React.FC<FeaturesProps> = ({ t, lang, onSelectShowcaseTab
             <div className="motion-sequence grid grid-cols-1 lg:grid-cols-12 gap-5">
               {showF1 && (
                 <article
-                  data-spotlight="tilt"
+                  data-spotlight
+                  data-tilt="true"
                   className={`motion-card ${showF2 ? 'lg:col-span-7' : 'lg:col-span-12'} bg-surface p-7 sm:p-8 rounded-3xl border border-fg/10 hover:border-burnt/40 shadow-xs flex flex-col justify-between gap-6`}
                 >
+                  <span aria-hidden="true" className="corner-tick corner-tick-tl" />
+                  <span aria-hidden="true" className="corner-tick corner-tick-tr" />
+                  <span aria-hidden="true" className="corner-tick corner-tick-bl" />
+                  <span aria-hidden="true" className="corner-tick corner-tick-br" />
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-5">
                     <div className="w-11 h-11 rounded-2xl bg-fg/5 flex items-center justify-center">
@@ -245,9 +250,14 @@ export const Features: React.FC<FeaturesProps> = ({ t, lang, onSelectShowcaseTab
 
               {showF2 && (
                 <article
-                  data-spotlight="tilt"
+                  data-spotlight
+                  data-tilt="true"
                   className={`motion-card ${showF1 ? 'lg:col-span-5' : 'lg:col-span-12'} bg-surface p-7 sm:p-8 rounded-3xl border border-fg/10 hover:border-burnt/40 shadow-xs flex flex-col justify-between gap-6`}
                 >
+                  <span aria-hidden="true" className="corner-tick corner-tick-tl" />
+                  <span aria-hidden="true" className="corner-tick corner-tick-tr" />
+                  <span aria-hidden="true" className="corner-tick corner-tick-bl" />
+                  <span aria-hidden="true" className="corner-tick corner-tick-br" />
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-5">
                     <div className="w-11 h-11 rounded-2xl bg-fg/5 flex items-center justify-center">
@@ -300,7 +310,7 @@ export const Features: React.FC<FeaturesProps> = ({ t, lang, onSelectShowcaseTab
             {visibleSecondary.map(card => (
               <article
                 key={card.title}
-                data-spotlight="tilt"
+                data-spotlight
                 className="motion-card bg-surface p-6 rounded-3xl border border-fg/10 hover:border-burnt/40 shadow-xs flex flex-col justify-between gap-4"
               >
               <div>

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { setupVideoVisibility } from '../motion';
-import { pauseSmoothScroll, resumeSmoothScroll, subscribeScrollProgress } from '../utils/scroll';
+import { pauseSmoothScroll, resumeSmoothScroll } from '../utils/scroll';
 import { Translation, type Language } from '../types/content';
 import type { SimulatorTabKey } from '../types/schema';
 import {
@@ -83,7 +83,6 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t, lang, activeTab,
   });
 
   const videoRef = useRef<HTMLVideoElement>(null);
-  const stagePanelRef = useRef<HTMLDivElement>(null);
   const tabListRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
@@ -141,40 +140,6 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t, lang, activeTab,
 
   useEffect(() => {
     if (videoRef.current) return setupVideoVisibility(videoRef.current);
-  }, []);
-
-  // Scroll-scrubbed entrance scale on the main Workbench container (compositor transform only)
-  useEffect(() => {
-    const panel = stagePanelRef.current;
-    if (!panel || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-
-    let panelTop = 0;
-    let winH = window.innerHeight || 800;
-
-    const measure = () => {
-      winH = window.innerHeight || 800;
-      panelTop = panel.getBoundingClientRect().top + (window.scrollY || 0);
-    };
-
-    measure();
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
-    ro?.observe(document.body);
-    window.addEventListener('resize', measure, { passive: true });
-
-    const unsub = subscribeScrollProgress(({ scrollY }) => {
-      const distIntoView = (scrollY + winH) - panelTop;
-      const raw = distIntoView / (winH * 0.55);
-      const p = Math.min(1, Math.max(0, raw));
-      const scale = 0.96 + p * 0.04;
-      panel.style.transform = p >= 0.999 ? '' : `scale(${scale.toFixed(4)})`;
-    });
-
-    return () => {
-      unsub();
-      ro?.disconnect();
-      window.removeEventListener('resize', measure);
-      panel.style.transform = '';
-    };
   }, []);
 
   const syncIndicator = useCallback(() => {
@@ -311,6 +276,7 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t, lang, activeTab,
     };
   }
 
+  const tabNumber = `0${TAB_KEYS.indexOf(activeTab) + 1}`;
   const swapClass = tabDir > 0 ? 'motion-swap-next' : 'motion-swap-prev';
   const lightboxMeta = lightboxKey ? IMAGE_MEDIA_MAP[lightboxKey] : null;
   const lightboxCaption = lightboxKey ? t.simulator.captions[lightboxKey].desc : '';
@@ -379,15 +345,21 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t, lang, activeTab,
         })}
       </div>
 
-      {/* Scroll-scrubbed Container */}
+      {/* Zero-lag Instrument Stage Container */}
       <div
-        ref={stagePanelRef}
+        data-reveal="glide"
+        data-reveal-once
         data-spotlight
         role="tabpanel"
         id="showcase-panel"
         aria-labelledby={`showcase-tab-${activeTab}`}
-        className="overflow-x-hidden rounded-3xl p-3 sm:p-5 bg-surface text-fg shadow-xs border border-fg/10 will-change-transform"
+        className="relative overflow-x-hidden rounded-3xl p-3 sm:p-5 bg-surface text-fg border border-fg/10"
       >
+        <span aria-hidden="true" className="corner-tick corner-tick-tl" />
+        <span aria-hidden="true" className="corner-tick corner-tick-tr" />
+        <span aria-hidden="true" className="corner-tick corner-tick-bl" />
+        <span aria-hidden="true" className="corner-tick corner-tick-br" />
+        <span aria-hidden="true" className="showcase-watermark">{tabNumber}</span>
 
         {/* Frame Top Window Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-fg/75 text-xs font-mono border-b border-fg/10 mb-3">

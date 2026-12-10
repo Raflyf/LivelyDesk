@@ -6,6 +6,12 @@ function supportsFineHover(): boolean {
   return typeof window !== 'undefined' && Boolean(window.matchMedia?.('(hover: hover) and (pointer: fine)').matches);
 }
 
+/**
+ * Dual-Observer Hysteresis Bidirectional Reveal + Single-rAF Pointer FX Engine
+ * - Never hides sections with opacity: 0 on reset; settles with transitionend -> .reveal-settled
+ *   so resting elements drop GPU layer overhead completely.
+ * - Coalesces pointermove to a single rAF frame for spotlight, subtle tilt, and magnets.
+ */
 export function setupMotion() {
   const targets = [...document.querySelectorAll<HTMLElement>('[data-reveal]')]
     .filter(target => !target.parentElement?.closest('[data-reveal]'));
@@ -13,48 +19,87 @@ export function setupMotion() {
   pause();
   document.addEventListener('visibilitychange', pause);
 
-  const settleTimers = new WeakMap<HTMLElement, number>();
+  const reduced = prefersReducedMotion();
+  const settleTimers = new WeakMap<HTMLElement, { timer: number; onDone: (e: TransitionEvent) => void }>();
+  const pendingWrites = new Map<HTMLElement, { reveal: boolean; fromTop: boolean }>();
+  let flushRaf = 0;
+
   const clearSettle = (el: HTMLElement) => {
-    const timer = settleTimers.get(el);
-    if (timer !== undefined) {
-      window.clearTimeout(timer);
-      settleTimers.delete(el);
-    }
+    const prev = settleTimers.get(el);
+    if (!prev) return;
+    if (prev.timer) window.clearTimeout(prev.timer);
+    el.removeEventListener('transitionend', prev.onDone);
+    settleTimers.delete(el);
+  };
+
+  const markSettledOnFinish = (el: HTMLElement) => {
+    if (el.classList.contains('reveal-settled')) return;
+    clearSettle(el);
+    const onDone = (event: TransitionEvent) => {
+      if (event.target !== el) return;
+      clearSettle(el);
+      if (el.classList.contains('is-revealed')) el.classList.add('reveal-settled');
+    };
+    el.addEventListener('transitionend', onDone);
+    const timer = window.setTimeout(() => {
+      if (!el.isConnected) return;
+      clearSettle(el);
+      if (el.classList.contains('is-revealed')) el.classList.add('reveal-settled');
+    }, 800);
+    settleTimers.set(el, { timer, onDone });
+  };
+
+  const flushWrites = () => {
+    flushRaf = 0;
+    pendingWrites.forEach(({ reveal, fromTop }, el) => {
+      if (!el.isConnected) return;
+      if (reveal) {
+        if (!el.classList.contains('is-revealed')) {
+          el.classList.remove('reveal-settled');
+          el.classList.add('is-revealed');
+          markSettledOnFinish(el);
+        }
+      } else {
+        clearSettle(el);
+        el.classList.remove('is-revealed', 'reveal-settled');
+        el.classList.toggle('reveal-from-top', fromTop);
+      }
+    });
+    pendingWrites.clear();
+  };
+
+  const scheduleWrite = (el: HTMLElement, state: { reveal: boolean; fromTop: boolean }) => {
+    pendingWrites.set(el, state);
+    if (!flushRaf) flushRaf = requestAnimationFrame(flushWrites);
   };
 
   let enterObserver: IntersectionObserver | undefined;
   let resetObserver: IntersectionObserver | undefined;
-  const reduced = prefersReducedMotion();
 
   if ('IntersectionObserver' in window && !reduced) {
     enterObserver = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
+        if (!entry.isIntersecting && entry.intersectionRatio <= 0) continue;
         const target = entry.target as HTMLElement;
-        if (!target.classList.contains('is-revealed')) {
-          const fromTop = entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0);
-          target.style.setProperty('--reveal-direction', fromTop ? '-1' : '1');
-          target.classList.remove('reveal-settled');
-          target.classList.add('is-revealed');
-          clearSettle(target);
-          const delayMs = parseFloat(getComputedStyle(target).getPropertyValue('--reveal-delay')) || 0;
-          settleTimers.set(target, window.setTimeout(() => {
-            if (target.isConnected && target.classList.contains('is-revealed')) {
-              target.classList.add('reveal-settled');
-            }
-          }, 820 + delayMs));
+        const vh = entry.rootBounds ? entry.rootBounds.height : 800;
+        const visiblePx = entry.intersectionRect ? entry.intersectionRect.height : 0;
+        if (
+          target.closest('footer') ||
+          entry.intersectionRatio >= 0.04 ||
+          visiblePx >= 24 ||
+          entry.boundingClientRect.height > vh * 0.42
+        ) {
+          scheduleWrite(target, { reveal: true, fromTop: false });
         }
       }
-    }, { threshold: [0, 0.04], rootMargin: '0px 0px -36px 0px' });
+    }, { threshold: [0, 0.04, 0.12], rootMargin: '0px 0px -32px 0px' });
 
     resetObserver = new IntersectionObserver(entries => {
       for (const entry of entries) {
         const target = entry.target as HTMLElement;
         if (target.closest('footer') || target.hasAttribute('data-reveal-once')) continue;
-        if (!entry.isIntersecting && entry.intersectionRatio <= 0 && target.classList.contains('is-revealed')) {
-          clearSettle(target);
-          target.classList.remove('is-revealed', 'reveal-settled');
-          target.style.setProperty('--reveal-direction', entry.boundingClientRect.top < 0 ? '-1' : '1');
+        if (!entry.isIntersecting && entry.intersectionRatio <= 0) {
+          scheduleWrite(target, { reveal: false, fromTop: entry.boundingClientRect.top < 0 });
         }
       }
     }, { threshold: 0, rootMargin: '180px 0px 180px 0px' });
@@ -68,80 +113,101 @@ export function setupMotion() {
     targets.forEach(target => target.classList.add('is-revealed', 'reveal-settled'));
   }
 
-  // Delegated interactive pointer sheen & delicate 3D micro-tilt on [data-spotlight] surfaces
-  let activeSpotEl: HTMLElement | null = null;
-  let spotRaf = 0;
-  let nextSpotX = 50;
-  let nextSpotY = 50;
-  let nextTiltX = 0;
-  let nextTiltY = 0;
+  // Coalesced single-rAF interactive spotlight, subtle 3D tilt, and magnetic CTA pull
+  let pointerRaf = 0;
+  let tiltedEl: HTMLElement | null = null;
+  let magnetEl: HTMLElement | null = null;
+  let pendingPointer: { x: number; y: number; target: Element | null } | null = null;
 
-  const flushSpot = () => {
-    spotRaf = 0;
-    if (!activeSpotEl || !activeSpotEl.isConnected) return;
-    activeSpotEl.style.setProperty('--spot-x', `${nextSpotX.toFixed(1)}%`);
-    activeSpotEl.style.setProperty('--spot-y', `${nextSpotY.toFixed(1)}%`);
-    activeSpotEl.style.setProperty('--tilt-rx', `${nextTiltX.toFixed(2)}deg`);
-    activeSpotEl.style.setProperty('--tilt-ry', `${nextTiltY.toFixed(2)}deg`);
+  const resetTilt = () => {
+    if (tiltedEl) {
+      tiltedEl.style.transform = '';
+      tiltedEl = null;
+    }
   };
 
-  const resetSpot = (el: HTMLElement | null) => {
-    if (!el) return;
-    el.classList.remove('is-tilting');
-    el.style.removeProperty('--tilt-rx');
-    el.style.removeProperty('--tilt-ry');
+  const resetMagnet = () => {
+    if (magnetEl) {
+      magnetEl.style.transform = '';
+      magnetEl = null;
+    }
   };
 
-  const onPointerMove = (event: PointerEvent) => {
-    if (reduced || event.pointerType !== 'mouse' || !supportsFineHover()) return;
-    const hit = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-spotlight]') : null;
-    if (activeSpotEl && activeSpotEl !== hit) resetSpot(activeSpotEl);
-    activeSpotEl = hit;
-    if (!hit) return;
+  const flushPointer = () => {
+    pointerRaf = 0;
+    const sample = pendingPointer;
+    pendingPointer = null;
+    if (!sample || !sample.target || document.hidden) return;
+    const { x, y, target } = sample;
 
-    const rect = hit.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return;
-    const relX = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-    const relY = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
-    nextSpotX = relX * 100;
-    nextSpotY = relY * 100;
+    const spot = target.closest<HTMLElement>('[data-spotlight]');
+    if (spot) {
+      const sr = spot.getBoundingClientRect();
+      if (sr.width > 0 && sr.height > 0) {
+        spot.style.setProperty('--mx', `${(x - sr.left).toFixed(1)}px`);
+        spot.style.setProperty('--my', `${(y - sr.top).toFixed(1)}px`);
+      }
+    }
 
-    if (hit.dataset.spotlight === 'tilt') {
-      nextTiltY = (relX - 0.5) * 4.5;
-      nextTiltX = (0.5 - relY) * 4.5;
-      hit.classList.add('is-tilting');
+    const tiltCard = target.closest<HTMLElement>('[data-tilt="true"]');
+    if (tiltCard) {
+      if (tiltedEl && tiltedEl !== tiltCard) resetTilt();
+      const tr = tiltCard.getBoundingClientRect();
+      const px = (x - tr.left) / Math.max(1, tr.width) - 0.5;
+      const py = (y - tr.top) / Math.max(1, tr.height) - 0.5;
+      tiltCard.style.transform = `perspective(1100px) rotateX(${(-py * 3.0).toFixed(2)}deg) rotateY(${(px * 3.4).toFixed(2)}deg) translate3d(0, -2px, 0)`;
+      tiltedEl = tiltCard;
     } else {
-      nextTiltX = 0;
-      nextTiltY = 0;
+      resetTilt();
     }
 
-    if (!spotRaf) spotRaf = requestAnimationFrame(flushSpot);
+    const mag = target.closest<HTMLElement>('[data-magnetic="true"]');
+    if (mag) {
+      if (magnetEl && magnetEl !== mag) resetMagnet();
+      const mr = mag.getBoundingClientRect();
+      const dx = x - (mr.left + mr.width / 2);
+      const dy = y - (mr.top + mr.height / 2);
+      magnetEl = mag;
+      mag.style.transform = `translate3d(${(dx * 0.16).toFixed(1)}px, ${(dy * 0.2).toFixed(1)}px, 0)`;
+    } else {
+      resetMagnet();
+    }
   };
 
-  const onPointerLeaveWindow = () => {
-    if (spotRaf) {
-      cancelAnimationFrame(spotRaf);
-      spotRaf = 0;
-    }
-    resetSpot(activeSpotEl);
-    activeSpotEl = null;
+  const onPointerMove = (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    pendingPointer = {
+      x: e.clientX,
+      y: e.clientY,
+      target: e.target instanceof Element ? e.target : null,
+    };
+    if (!pointerRaf && !document.hidden) pointerRaf = requestAnimationFrame(flushPointer);
+  };
+
+  const onPointerOut = (e: PointerEvent) => {
+    const related = e.relatedTarget instanceof Element ? e.relatedTarget : null;
+    if (tiltedEl && !(related && tiltedEl.contains(related))) resetTilt();
+    if (magnetEl && !(related && magnetEl.contains(related))) resetMagnet();
   };
 
   if (!reduced && supportsFineHover()) {
     document.addEventListener('pointermove', onPointerMove, { passive: true });
-    document.addEventListener('pointerleave', onPointerLeaveWindow, { passive: true });
+    document.addEventListener('pointerout', onPointerOut, { passive: true });
   }
 
   return () => {
     enterObserver?.disconnect();
     resetObserver?.disconnect();
-    if (spotRaf) cancelAnimationFrame(spotRaf);
+    if (flushRaf) cancelAnimationFrame(flushRaf);
+    if (pointerRaf) cancelAnimationFrame(pointerRaf);
     document.removeEventListener('pointermove', onPointerMove);
-    document.removeEventListener('pointerleave', onPointerLeaveWindow);
-    resetSpot(activeSpotEl);
+    document.removeEventListener('pointerout', onPointerOut);
+    resetTilt();
+    resetMagnet();
+    pendingWrites.clear();
     targets.forEach(target => {
       clearSettle(target);
-      target.classList.remove('reveal-ready', 'is-revealed', 'reveal-settled');
+      target.classList.remove('reveal-ready', 'is-revealed', 'reveal-settled', 'reveal-from-top');
     });
     document.removeEventListener('visibilitychange', pause);
     delete document.documentElement.dataset.motionPaused;
