@@ -36,7 +36,10 @@ export const FAQ: React.FC<FAQProps> = ({ t }) => {
           <div
             key={idx}
             data-reveal
-            className="bg-surface rounded-2xl border border-fg/8 overflow-hidden transition-colors shadow-xs"
+            data-spotlight
+            className={`bg-surface rounded-2xl border overflow-hidden transition-colors shadow-xs ${
+              openIdx === idx ? 'border-burnt/45' : 'border-fg/10 hover:border-fg/25'
+            }`}
           >
             <h3 className="m-0">
               <button

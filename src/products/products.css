@@ -13,6 +13,13 @@
 .product-contents a { text-decoration: underline; text-underline-offset: .25rem; }
 .product-preview { margin: 2rem 0; }
 .product-preview img { width: 100%; height: auto; border-radius: .8rem; border: 1px solid color-mix(in srgb, var(--fg) 18%, transparent); background: var(--color-ink); }
+.product-preview [data-gallery-img].is-swapping {
+  animation: product-shot-swap 340ms var(--motion-ease) backwards;
+}
+@keyframes product-shot-swap {
+  from { opacity: .35; transform: scale(.985); }
+  to { opacity: 1; transform: scale(1); }
+}
 .product-preview figcaption { margin-top: .75rem; color: color-mix(in srgb, var(--fg) 72%, transparent); font-size: .82rem; }
 .product-gallery-thumbs {
   margin-top: 1rem;
@@ -64,5 +71,8 @@
 @media (prefers-reduced-motion: reduce) {
   .product-gallery-btn {
     transition: none;
+  }
+  .product-preview [data-gallery-img].is-swapping {
+    animation: none;
   }
 }

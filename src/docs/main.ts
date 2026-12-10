@@ -2,7 +2,7 @@ import { inject } from '@vercel/analytics';
 import '../tokens.css';
 import './docs.css';
 import { setupMotion } from '../motion';
-import { setupSmoothScroll, scrollToSection } from '../utils/scroll';
+import { setupSmoothScroll, scrollToSection, subscribeScrollProgress, subscribeScrollSpy } from '../utils/scroll';
 
 inject();
 const isIndonesian = document.documentElement.lang === 'id';
@@ -33,12 +33,40 @@ const desktop = window.matchMedia('(min-width: 960px)');
 const syncContents = () => { if (contents) contents.open = desktop.matches; };
 syncContents();
 desktop.addEventListener('change', syncContents);
+
+const progressFill = document.querySelector<HTMLElement>('[data-reading-progress]');
+const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>('.docs-sidebar a[href^="#"]')];
+const tocSectionIds = tocLinks
+  .map(a => a.hash.slice(1))
+  .filter((id, idx, arr) => id.length > 0 && arr.indexOf(id) === idx);
+
 let cleanup = () => {};
 const start = () => {
   cleanup();
   const stopScroll = setupSmoothScroll();
   const stopMotion = setupMotion();
-  cleanup = () => { stopMotion(); stopScroll(); cleanup = () => {}; };
+  const stopProgress = subscribeScrollProgress(({ progress }) => {
+    if (progressFill) {
+      progressFill.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+  });
+  const stopSpy = tocSectionIds.length > 0
+    ? subscribeScrollSpy(tocSectionIds, ({ activeSection }) => {
+        for (const tocLink of tocLinks) {
+          const active = tocLink.hash.slice(1) === activeSection;
+          tocLink.classList.toggle('is-active', active);
+          if (active) tocLink.setAttribute('aria-current', 'location');
+          else tocLink.removeAttribute('aria-current');
+        }
+      })
+    : () => {};
+  cleanup = () => {
+    stopSpy();
+    stopProgress();
+    stopMotion();
+    stopScroll();
+    cleanup = () => {};
+  };
 };
 start();
 window.addEventListener('pagehide', () => cleanup());

@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import type { Language, Translation } from './types/content';
+import type { SimulatorTabKey } from './types/schema';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { TechMarquee } from './components/TechMarquee';
 import { DesktopSimulator } from './components/DesktopSimulator';
 import { Features } from './components/Features';
 import { Benchmark } from './components/Benchmark';
@@ -9,6 +11,7 @@ import { DownloadHub } from './components/DownloadHub';
 import { SupportYapp } from './components/SupportYapp';
 import { FAQ } from './components/FAQ';
 import { Footer } from './components/Footer';
+import { ScrollStoryline } from './components/ScrollStoryline';
 import { emptyRelease, loadRelease, type ProductReleases, type ProductRepo } from './releases';
 import { setupMotion } from './motion';
 import { setupSmoothScroll, scrollToSection } from './utils/scroll';
@@ -17,6 +20,7 @@ export default function App({ initialLang = 'en', t }: { initialLang?: Language;
   const lang = initialLang;
   const [theme, setTheme] = useState<'light' | 'dark'>('dark');
   const [themeReady, setThemeReady] = useState(false);
+  const [activeShowcaseTab, setActiveShowcaseTab] = useState<SimulatorTabKey>('desktop');
   useEffect(() => {
     setTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
     setThemeReady(true);
@@ -97,10 +101,17 @@ export default function App({ initialLang = 'en', t }: { initialLang?: Language;
           try { localStorage.setItem('lang', l); } catch { /* Keep the choice in this tab. */ }
         }}
       />
+      <ScrollStoryline t={t} lang={lang} />
       <main id="main" tabIndex={-1} className="flex-1">
-        <Hero t={t} releases={releases} />
-        <DesktopSimulator t={t} />
-        <Features t={t} />
+        <Hero t={t} releases={releases} lang={lang} onSelectShowcaseTab={setActiveShowcaseTab} />
+        <TechMarquee lang={lang} />
+        <DesktopSimulator
+          t={t}
+          lang={lang}
+          activeTab={activeShowcaseTab}
+          onSelectTab={setActiveShowcaseTab}
+        />
+        <Features t={t} lang={lang} onSelectShowcaseTab={setActiveShowcaseTab} />
         <Benchmark t={t} />
         <DownloadHub t={t} releases={releases} lang={lang} />
         <SupportYapp t={t} />

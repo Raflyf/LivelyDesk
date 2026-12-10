@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Translation } from '../types/content';
 import { Zap, AlertCircle, MoveHorizontal } from 'lucide-react';
 
@@ -9,9 +9,46 @@ interface BenchmarkProps {
 export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
   const [split, setSplit] = useState<number>(50);
   const stageRef = useRef<HTMLDivElement>(null);
+  const tweenRafRef = useRef<number>(0);
   const touchStateRef = useRef<{ pointerId: number; startX: number; startY: number; dragging: boolean } | null>(null);
 
+  const stopTween = () => {
+    if (tweenRafRef.current) {
+      cancelAnimationFrame(tweenRafRef.current);
+      tweenRafRef.current = 0;
+    }
+  };
+
+  useEffect(() => () => stopTween(), []);
+
+  const animateSplitTo = (target: number) => {
+    stopTween();
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      setSplit(target);
+      return;
+    }
+    const startVal = split;
+    if (Math.abs(target - startVal) < 1) {
+      setSplit(target);
+      return;
+    }
+    const duration = 340;
+    const startTime = performance.now();
+    const step = (now: number) => {
+      const p = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setSplit(Math.round(startVal + (target - startVal) * eased));
+      if (p < 1) {
+        tweenRafRef.current = requestAnimationFrame(step);
+      } else {
+        tweenRafRef.current = 0;
+      }
+    };
+    tweenRafRef.current = requestAnimationFrame(step);
+  };
+
   const updateSplitFromPointer = (clientX: number) => {
+    stopTween();
     const stage = stageRef.current;
     if (!stage) return;
     const rect = stage.getBoundingClientRect();
@@ -72,7 +109,6 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
   return (
     <section id="benchmark" className="py-16 md:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
 
-      {/* Semantic Theme Card Surface (consistent across Light and Dark modes) */}
       <div className="bg-surface text-fg rounded-3xl p-5 sm:p-10 md:p-12 border border-fg/10 shadow-xs">
 
         <div data-reveal className="max-w-3xl mb-10">
@@ -89,7 +125,7 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
         </div>
 
         {/* Interactive 4K GPU Cache Before / After Comparison Scrubber */}
-        <div data-reveal className="mb-12 rounded-2xl border border-fg/10 bg-canvas/70 p-4 sm:p-6">
+        <div data-reveal="scale" data-spotlight className="mb-12 rounded-2xl border border-fg/10 bg-canvas/70 p-4 sm:p-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
             <div className="max-w-2xl">
               <p className="text-[11px] font-mono uppercase tracking-wider text-accent-text font-semibold mb-1.5">
@@ -116,7 +152,7 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
             style={{ '--split': `${split}%` } as React.CSSProperties}
             className="compare-stage rounded-2xl border border-fg/15 bg-ink aspect-video cursor-ew-resize"
           >
-            {/* Base Layer: Cache Ready (~16s later, 35.4 MB / 1.8% CPU) */}
+            {/* Base Layer: Cache Ready */}
             <picture className="block w-full h-full">
               <source
                 type="image/webp"
@@ -135,7 +171,7 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
               />
             </picture>
 
-            {/* Clipped Layer: During 4K GPU Cache (449.8 MB / 12.8% CPU) */}
+            {/* Clipped Layer: During 4K GPU Cache */}
             <div className="compare-before" aria-hidden="true">
               <picture className="block w-full h-full">
                 <source
@@ -156,7 +192,6 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
               </picture>
             </div>
 
-            {/* Corner Metric Labels (opaque dark pill with high-contrast accent) */}
             <div className="hidden sm:block pointer-events-none absolute bottom-3 left-3 z-10 max-w-[44%] rounded-lg bg-ink border border-cream/25 px-2.5 py-1.5 font-mono text-xs">
               <span className="block text-[#F28C5E] font-bold">{t.benchmark.compare.beforeLabel}</span>
               <span className="block text-cream tabular-nums truncate">{t.benchmark.compare.beforeMetric}</span>
@@ -167,7 +202,6 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
               <span className="block text-cream tabular-nums truncate">{t.benchmark.compare.afterMetric}</span>
             </div>
 
-            {/* Vertical Divider & Grabber Handle */}
             <div className="compare-divider" aria-hidden="true">
               <div className="compare-handle">
                 <MoveHorizontal className="w-4 h-4 text-burnt" />
@@ -186,7 +220,7 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
             </div>
           </div>
 
-          {/* Accessible Range Scrubber & Preset Controls */}
+          {/* Smooth Scrubber Controls */}
           <div className="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <label htmlFor="cache-compare-range" className="sr-only">
               {t.benchmark.compare.sliderAriaLabel}
@@ -194,23 +228,31 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
             <p id="cache-compare-desc" className="sr-only">
               {t.benchmark.compare.beforeAlt}. {t.benchmark.compare.afterAlt}.
             </p>
-            <input
-              id="cache-compare-range"
-              type="range"
-              min={4}
-              max={96}
-              value={split}
-              onChange={event => setSplit(Number(event.target.value))}
-              aria-describedby="cache-compare-desc"
-              aria-valuetext={`${split}% ${t.benchmark.compare.beforeLabel}, ${100 - split}% ${t.benchmark.compare.afterLabel}`}
-              className="compare-range flex-1 min-h-11"
-            />
+            <div className="flex items-center gap-2.5 flex-1">
+              <input
+                id="cache-compare-range"
+                type="range"
+                min={4}
+                max={96}
+                value={split}
+                onChange={event => {
+                  stopTween();
+                  setSplit(Number(event.target.value));
+                }}
+                aria-describedby="cache-compare-desc"
+                aria-valuetext={`${split}% ${t.benchmark.compare.beforeLabel}, ${100 - split}% ${t.benchmark.compare.afterLabel}`}
+                className="compare-range flex-1 min-h-11"
+              />
+              <span className="shrink-0 rounded-lg bg-fg/5 border border-fg/10 px-2.5 py-1.5 font-mono text-[11px] font-bold text-fg tabular-nums">
+                {split}% / {100 - split}%
+              </span>
+            </div>
             <div className="flex flex-wrap gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => setSplit(88)}
+                onClick={() => animateSplitTo(88)}
                 aria-pressed={split >= 75}
-                className={`min-h-11 px-3 py-2 rounded-xl font-mono text-xs transition-colors cursor-pointer ${
+                className={`motion-button min-h-11 px-3 py-2 rounded-xl font-mono text-xs cursor-pointer ${
                   split >= 75 ? 'bg-burnt text-ink font-bold' : 'bg-fg/5 hover:bg-fg/10 text-fg border border-fg/15'
                 }`}
               >
@@ -218,9 +260,9 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
               </button>
               <button
                 type="button"
-                onClick={() => setSplit(50)}
+                onClick={() => animateSplitTo(50)}
                 aria-pressed={split > 25 && split < 75}
-                className={`min-h-11 px-3 py-2 rounded-xl font-mono text-xs transition-colors cursor-pointer ${
+                className={`motion-button min-h-11 px-3 py-2 rounded-xl font-mono text-xs cursor-pointer ${
                   split > 25 && split < 75 ? 'bg-inverse text-on-inverse font-bold' : 'bg-fg/5 hover:bg-fg/10 text-fg border border-fg/15'
                 }`}
               >
@@ -228,9 +270,9 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
               </button>
               <button
                 type="button"
-                onClick={() => setSplit(12)}
+                onClick={() => animateSplitTo(12)}
                 aria-pressed={split <= 25}
-                className={`min-h-11 px-3 py-2 rounded-xl font-mono text-xs transition-colors cursor-pointer ${
+                className={`motion-button min-h-11 px-3 py-2 rounded-xl font-mono text-xs cursor-pointer ${
                   split <= 25 ? 'bg-burnt text-ink font-bold' : 'bg-fg/5 hover:bg-fg/10 text-fg border border-fg/15'
                 }`}
               >
@@ -240,12 +282,13 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
           </div>
         </div>
 
-        {/* Per-Application Performance Cards (Clean, Scannable Separation) */}
+        {/* Per-Application Performance Cards */}
         <div className="space-y-5 mb-10">
           {t.benchmark.groups.slice(0, 1).map(group => (
             <section
               key={group.id}
               data-reveal
+              data-spotlight
               aria-label={group.name}
               className="rounded-2xl border border-fg/10 bg-canvas/55 p-4 sm:p-6"
             >
@@ -280,7 +323,7 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
                         <span className="font-mono text-xs font-bold text-fg tabular-nums shrink-0">{row.ram}</span>
                       </div>
                       <div className="telemetry-bar-track mb-2" aria-hidden="true">
-                        <div className="telemetry-bar-fill" style={{ width: `${pct}%` }} />
+                        <div className="telemetry-bar-fill" style={{ width: `${pct}%`, '--bar-delay': `${idx * 70}ms` } as React.CSSProperties} />
                       </div>
                       <div className="flex items-center justify-between gap-3 font-mono text-[11px] text-fg/75">
                         <span>{row.notes}</span>
@@ -314,7 +357,7 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
                           <td className="py-3 px-3 min-w-[10.5rem]">
                             <div className="tabular-nums font-bold text-fg mb-1">{row.ram}</div>
                             <div className="telemetry-bar-track" aria-hidden="true">
-                              <div className="telemetry-bar-fill" style={{ width: `${pct}%` }} />
+                              <div className="telemetry-bar-fill" style={{ width: `${pct}%`, '--bar-delay': `${idx * 70}ms` } as React.CSSProperties} />
                             </div>
                           </td>
                           <td className="py-3 px-3 tabular-nums whitespace-nowrap font-bold text-fg">{row.cpu}</td>
@@ -330,12 +373,13 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
 
           {/* Side-by-side cards for Ferric & TransparentBar */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            {t.benchmark.groups.slice(1).map(group => (
+            {t.benchmark.groups.slice(1).map((group, groupIdx) => (
               <section
                 key={group.id}
-                data-reveal
+                data-reveal={groupIdx === 0 ? 'left' : 'right'}
+                data-spotlight="tilt"
                 aria-label={group.name}
-                className="rounded-2xl border border-fg/10 bg-canvas/55 p-4 sm:p-6 flex flex-col justify-between"
+                className="motion-card rounded-2xl border border-fg/10 bg-canvas/55 p-4 sm:p-6 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3 pb-4 mb-4 border-b border-fg/10">
@@ -371,7 +415,7 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
                             </div>
                           </div>
                           <div className="telemetry-bar-track mb-2" aria-hidden="true">
-                            <div className="telemetry-bar-fill" style={{ width: `${pct}%` }} />
+                            <div className="telemetry-bar-fill" style={{ width: `${pct}%`, '--bar-delay': `${idx * 75}ms` } as React.CSSProperties} />
                           </div>
                           <div className="flex items-baseline justify-between gap-3 font-mono text-[11px] text-fg/75 leading-relaxed">
                             <span>{row.notes}</span>
@@ -387,7 +431,7 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
           </div>
         </div>
 
-        {/* Disclaimer / Context Box directly echoing author's note */}
+        {/* Context Box */}
         <div data-reveal className="bg-fg/5 border border-fg/10 rounded-2xl p-5 flex items-start gap-3.5 text-xs font-mono text-fg/75 leading-relaxed">
           <AlertCircle className="w-5 h-5 text-accent-text shrink-0 mt-0.5" aria-hidden="true" />
           <div>

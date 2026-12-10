@@ -44,7 +44,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
       <div className="motion-sequence grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
 
         {/* Card 1: WallpaperLive */}
-        <div data-reveal className="motion-card bg-surface p-6 sm:p-7 lg:p-8 rounded-3xl border border-fg/10 flex flex-col justify-between shadow-xs hover:border-burnt/40">
+        <div data-reveal data-spotlight="tilt" className="motion-card bg-surface p-6 sm:p-7 lg:p-8 rounded-3xl border border-fg/10 flex flex-col justify-between shadow-xs hover:border-burnt/40">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span className="px-3 py-1 rounded-full bg-inverse text-on-inverse text-xs font-mono font-semibold">
@@ -153,7 +153,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
         </div>
 
         {/* Card 2: TransparentBar */}
-        <div data-reveal className="motion-card bg-surface p-6 sm:p-7 lg:p-8 rounded-3xl border border-fg/10 flex flex-col justify-between shadow-xs hover:border-burnt/40">
+        <div data-reveal data-spotlight="tilt" className="motion-card bg-surface p-6 sm:p-7 lg:p-8 rounded-3xl border border-fg/10 flex flex-col justify-between shadow-xs hover:border-burnt/40">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span className="px-3 py-1 rounded-full bg-inverse text-on-inverse text-xs font-mono font-semibold">
@@ -258,7 +258,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
         </div>
 
         {/* Card 3: Ferric Desktop */}
-        <div data-reveal className="motion-card bg-surface p-6 sm:p-7 lg:p-8 rounded-3xl border border-fg/10 flex flex-col justify-between shadow-xs hover:border-burnt/40">
+        <div data-reveal data-spotlight="tilt" className="motion-card bg-surface p-6 sm:p-7 lg:p-8 rounded-3xl border border-fg/10 flex flex-col justify-between shadow-xs hover:border-burnt/40">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span className="px-3 py-1 rounded-full bg-inverse text-on-inverse text-xs font-mono font-semibold">
@@ -366,7 +366,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
         </div>
 
         {/* Card 4: Ferric Android */}
-        <div data-reveal className="motion-card bg-surface p-6 sm:p-7 lg:p-8 rounded-3xl border border-fg/10 flex flex-col justify-between shadow-xs hover:border-burnt/40">
+        <div data-reveal data-spotlight="tilt" className="motion-card bg-surface p-6 sm:p-7 lg:p-8 rounded-3xl border border-fg/10 flex flex-col justify-between shadow-xs hover:border-burnt/40">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span className="px-3 py-1 rounded-full bg-inverse text-on-inverse text-xs font-mono font-semibold">

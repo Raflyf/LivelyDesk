@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Translation, Language } from '../types/content';
 import { Heart, Download, Moon, Sun, BookOpen, Menu, X } from 'lucide-react';
-import { scrollToSection } from '../utils/scroll';
+import { scrollToSection, subscribeScrollProgress, subscribeScrollSpy } from '../utils/scroll';
+
+const NAV_SECTIONS = ['top', 'simulator', 'features', 'benchmark', 'download', 'support', 'faq'] as const;
 
 interface NavbarProps {
   t: Translation;
@@ -88,7 +90,7 @@ const MobileNavMenu: React.FC<{ t: Translation; lang: Language }> = ({ t, lang }
         <nav
           id="mobile-nav-menu"
           aria-label={t.nav.mobileNavLabel}
-          className="absolute left-0 right-0 top-16 z-40 border-b border-fg/15 bg-canvas px-4 py-3 shadow-lg"
+          className="motion-swap absolute left-0 right-0 top-16 z-40 border-b border-fg/15 bg-canvas px-4 py-3 shadow-lg"
         >
           <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm font-medium">
             <button type="button" onClick={navigate('simulator')} className="min-h-11 px-3 rounded-lg text-left text-fg hover:bg-fg/5 hover:text-accent-text cursor-pointer">
@@ -119,6 +121,33 @@ const MobileNavMenu: React.FC<{ t: Translation; lang: Language }> = ({ t, lang }
 };
 
 export const Navbar: React.FC<NavbarProps> = ({ t, lang, onToggleLang, isDark, onToggleTheme }) => {
+  const progressRef = useRef<HTMLDivElement>(null);
+  const [activeSection, setActiveSection] = useState<string>('top');
+
+  useEffect(() => {
+    const unsubProgress = subscribeScrollProgress(({ progress }) => {
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
+      }
+    });
+    const unsubSpy = subscribeScrollSpy(NAV_SECTIONS, ({ activeSection: section, scrollY, width }) => {
+      if (width < 1280) return;
+      const resolved = scrollY < 100 ? 'top' : section;
+      setActiveSection(prev => (prev !== resolved ? resolved : prev));
+    });
+    return () => {
+      unsubProgress();
+      unsubSpy();
+    };
+  }, []);
+
+  const navItems: { id: 'simulator' | 'features' | 'benchmark' | 'download'; label: string }[] = [
+    { id: 'simulator', label: t.nav.simulator },
+    { id: 'features', label: t.nav.features },
+    { id: 'benchmark', label: t.nav.benchmark },
+    { id: 'download', label: t.nav.download },
+  ];
+
   return (
     <header className="sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-fg/10 transition-colors">
       <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
@@ -136,34 +165,22 @@ export const Navbar: React.FC<NavbarProps> = ({ t, lang, onToggleLang, isDark, o
 
         {/* Nav Links */}
         <nav aria-label={t.nav.sectionNavLabel} className="hidden xl:flex items-center gap-4 text-sm font-medium text-fg/80">
-          <button
-            type="button"
-            onClick={scrollToSection('simulator')}
-            className="desktop-nav-btn min-h-11 inline-flex items-center hover:text-accent-text transition-colors cursor-pointer"
-          >
-            {t.nav.simulator}
-          </button>
-          <button
-            type="button"
-            onClick={scrollToSection('features')}
-            className="desktop-nav-btn min-h-11 inline-flex items-center hover:text-accent-text transition-colors cursor-pointer"
-          >
-            {t.nav.features}
-          </button>
-          <button
-            type="button"
-            onClick={scrollToSection('benchmark')}
-            className="desktop-nav-btn min-h-11 inline-flex items-center hover:text-accent-text transition-colors cursor-pointer"
-          >
-            {t.nav.benchmark}
-          </button>
-          <button
-            type="button"
-            onClick={scrollToSection('download')}
-            className="desktop-nav-btn min-h-11 inline-flex items-center hover:text-accent-text transition-colors cursor-pointer"
-          >
-            {t.nav.download}
-          </button>
+          {navItems.map(item => {
+            const active = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                data-active={active}
+                onClick={scrollToSection(item.id)}
+                className={`desktop-nav-btn min-h-11 inline-flex items-center transition-colors cursor-pointer ${
+                  active ? 'text-accent-text font-semibold' : 'hover:text-accent-text'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </nav>
 
         {/* Action Controls */}
@@ -254,6 +271,10 @@ export const Navbar: React.FC<NavbarProps> = ({ t, lang, onToggleLang, isDark, o
 
           <MobileNavMenu t={t} lang={lang} />
         </div>
+      </div>
+
+      <div aria-hidden="true" className="reading-progress-track">
+        <div ref={progressRef} className="reading-progress-fill" />
       </div>
     </header>
   );

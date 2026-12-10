@@ -41,14 +41,29 @@ if (gallery) {
     const srcset = btn.dataset.gallerySrcset;
     const alt = btn.dataset.galleryAlt;
     const caption = btn.dataset.galleryCaption;
-    if (img && src) img.src = src;
-    if (img && alt !== undefined) img.alt = alt;
+    if (img) {
+      img.classList.remove('is-swapping');
+      void img.offsetWidth;
+      if (src) img.src = src;
+      if (alt !== undefined) img.alt = alt;
+      img.classList.add('is-swapping');
+    }
     if (source && srcset) source.srcset = srcset;
     if (captionEl && caption) captionEl.textContent = caption + suffix;
     for (const candidate of buttons) {
       candidate.setAttribute('aria-pressed', candidate === btn ? 'true' : 'false');
     }
   };
+
+  if (img && buttons.length > 1) {
+    img.style.cursor = 'pointer';
+    img.title = document.documentElement.lang === 'id' ? 'Klik untuk cuplikan berikutnya' : 'Click for next capture';
+    img.addEventListener('click', () => {
+      const currentIdx = buttons.findIndex(b => b.getAttribute('aria-pressed') === 'true');
+      const next = buttons[(Math.max(0, currentIdx) + 1) % buttons.length];
+      activate(next);
+    });
+  }
 
   for (const [index, btn] of buttons.entries()) {
     btn.addEventListener('click', () => activate(btn));

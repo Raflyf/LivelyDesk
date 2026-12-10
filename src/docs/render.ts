@@ -37,7 +37,8 @@ export function renderSiteHeader(lang: 'en' | 'id', paths: Record<'en' | 'id', s
     '<button type="button" role="switch" aria-checked="true" aria-label="' + escapeHtml(labels.theme) + '" data-docs-theme disabled>' +
     '<svg class="docs-theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.7 13.2A9 9 0 0 1 10.8 3.3a9 9 0 1 0 9.9 9.9Z"/></svg>' +
     '<svg class="docs-theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>' +
-    '<a class="docs-download" href="' + escapeHtml(home) + '#download">' + escapeHtml(labels.download) + '</a></nav></div></header>';
+    '<a class="docs-download" href="' + escapeHtml(home) + '#download">' + escapeHtml(labels.download) + '</a></nav></div>' +
+    '<div aria-hidden="true" class="reading-progress-track"><div class="reading-progress-fill" data-reading-progress></div></div></header>';
 }
 
 export function renderSiteFooter(lang: 'en' | 'id') {
