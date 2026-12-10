@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import type { Language, Translation } from './types/content';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -81,32 +82,35 @@ export default function App({ initialLang = 'en', t }: { initialLang?: Language;
   }, []);
 
   return (
-    <div id="top" className="min-h-screen bg-canvas text-fg flex flex-col font-sans selection:bg-burnt selection:text-ink">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-[60] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-inverse focus:text-on-inverse focus:text-sm focus:font-semibold focus:shadow-lg"
-      >
-        {t.nav.skipToContent}
-      </a>
-      <Navbar
-        t={t}
-        lang={lang}
-        isDark={theme === 'dark'}
-        onToggleTheme={() => setTheme(current => current === 'dark' ? 'light' : 'dark')}
-        onToggleLang={l => {
-          try { localStorage.setItem('lang', l); } catch { /* Keep the choice in this tab. */ }
-        }}
-      />
-      <main id="main" tabIndex={-1} className="flex-1">
-        <Hero t={t} releases={releases} />
-        <DesktopSimulator t={t} />
-        <Features t={t} />
-        <Benchmark t={t} />
-        <DownloadHub t={t} releases={releases} lang={lang} />
-        <SupportYapp t={t} />
-        <FAQ t={t} />
-      </main>
-      <Footer t={t} lang={lang} />
-    </div>
+    <>
+      <div id="top" className="min-h-screen bg-canvas text-fg flex flex-col font-sans selection:bg-burnt selection:text-ink">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-[60] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-inverse focus:text-on-inverse focus:text-sm focus:font-semibold focus:shadow-lg"
+        >
+          {t.nav.skipToContent}
+        </a>
+        <Navbar
+          t={t}
+          lang={lang}
+          isDark={theme === 'dark'}
+          onToggleTheme={() => setTheme(current => current === 'dark' ? 'light' : 'dark')}
+          onToggleLang={l => {
+            try { localStorage.setItem('lang', l); } catch { /* Keep the choice in this tab. */ }
+          }}
+        />
+        <main id="main" tabIndex={-1} className="flex-1">
+          <Hero t={t} releases={releases} />
+          <DesktopSimulator t={t} />
+          <Features t={t} />
+          <Benchmark t={t} />
+          <DownloadHub t={t} releases={releases} lang={lang} />
+          <SupportYapp t={t} />
+          <FAQ t={t} />
+        </main>
+        <Footer t={t} lang={lang} />
+      </div>
+      <Analytics />
+    </>
   );
 }
