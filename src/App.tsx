@@ -11,7 +11,6 @@ import { DownloadHub } from './components/DownloadHub';
 import { SupportYapp } from './components/SupportYapp';
 import { FAQ } from './components/FAQ';
 import { Footer } from './components/Footer';
-import { ScrollStoryline } from './components/ScrollStoryline';
 import { emptyRelease, loadRelease, type ProductReleases, type ProductRepo } from './releases';
 import { setupMotion } from './motion';
 import { setupSmoothScroll, scrollToSection } from './utils/scroll';
@@ -101,7 +100,6 @@ export default function App({ initialLang = 'en', t }: { initialLang?: Language;
           try { localStorage.setItem('lang', l); } catch { /* Keep the choice in this tab. */ }
         }}
       />
-      <ScrollStoryline t={t} lang={lang} />
       <main id="main" tabIndex={-1} className="flex-1">
         <Hero t={t} releases={releases} lang={lang} onSelectShowcaseTab={setActiveShowcaseTab} />
         <TechMarquee lang={lang} />
