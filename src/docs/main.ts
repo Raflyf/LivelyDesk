@@ -1,8 +1,10 @@
+import { inject } from '@vercel/analytics';
 import '../tokens.css';
 import './docs.css';
 import { setupMotion } from '../motion';
 import { setupSmoothScroll, scrollToSection } from '../utils/scroll';
 
+inject();
 const isIndonesian = document.documentElement.lang === 'id';
 const switcher = document.querySelector<HTMLButtonElement>('[data-docs-theme]');
 const syncTheme = () => {
