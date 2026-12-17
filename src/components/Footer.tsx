@@ -70,14 +70,6 @@ export const Footer: React.FC<FooterProps> = ({ t, lang }) => {
                 <span>Ferric</span>
               </a>
             </li>
-            <li>
-              <a
-                href={isId ? '/ferric-android/id' : '/ferric-android'}
-                className="min-h-11 sm:min-h-8 pointer-coarse:min-h-11 hover:text-accent-text transition-colors inline-flex items-center gap-2"
-              >
-                <span>Ferric Android</span>
-              </a>
-            </li>
           </ul>
         </div>
 
@@ -140,7 +132,7 @@ export const Footer: React.FC<FooterProps> = ({ t, lang }) => {
 
       <div data-reveal className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 mt-10 pt-6 border-t border-fg/10 text-[11px] font-mono text-fg/75">
         <span>{t.footer.rights}</span>
-        <span>WallpaperLive · TransparentBar · Ferric · Ferric Android</span>
+        <span>WallpaperLive · TransparentBar · Ferric</span>
       </div>
     </footer>
   );
