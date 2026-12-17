@@ -18,6 +18,9 @@ export interface Translation {
     menuClose: string;
     mobileNavLabel: string;
     sectionNavLabel: string;
+    darkModeLabel: string;
+    switchToLight: string;
+    switchToDark: string;
   };
   hero: {
     badge: string;
@@ -25,8 +28,19 @@ export interface Translation {
     titlePart2: string;
     subtitle: string;
     ctaPrimary: string;
+    ctaWatch: string;
     ctaSecondary: string;
     metaInfo: string;
+    quickAccessLabel: string;
+    quickDownload: string;
+    quickPreview: string;
+    quickDetails: string;
+    roles: {
+      wallpaperlive: string;
+      transparentbar: string;
+      ferric: string;
+      ferricAndroid: string;
+    };
     stat1: string;
     stat1Sub: string;
     stat2: string;
@@ -35,6 +49,14 @@ export interface Translation {
     stat3Sub: string;
     stat4: string;
     stat4Sub: string;
+  };
+  pillars: {
+    sectionLabel: string;
+    items: {
+      metric: string;
+      label: string;
+      desc: string;
+    }[];
   };
   simulator: {
     title: string;
@@ -48,6 +70,12 @@ export interface Translation {
     closeLightbox: string;
     soundOff: string;
     soundOn: string;
+    prevTab: string;
+    nextTab: string;
+    prevCapture: string;
+    nextCapture: string;
+    zoomIn: string;
+    zoomReset: string;
     tabs: Record<SimulatorTabKey, string>;
     tags: Record<SimulatorTabKey, string>;
     alts: Record<SimulatorTabKey, string>;
@@ -59,6 +87,12 @@ export interface Translation {
     subtitle: string;
     featuredBadge: string;
     featuredBadge2: string;
+    filterLabel: string;
+    filterAll: string;
+    inspectInWorkbench: string;
+    wlSpecs: string;
+    frSpecs: string;
+    readMore: string;
     items: {
       f1Title: string;
       f1Desc: string;
@@ -191,6 +225,10 @@ export interface Translation {
     tbPrivacyLink: string;
     frPrivacyLink: string;
     frAPrivacyLink: string;
+    wpFeaturesLink: string;
+    tbFeaturesLink: string;
+    frFeaturesLink: string;
+    frAFeaturesLink: string;
   };
   support: {
     badge: string;

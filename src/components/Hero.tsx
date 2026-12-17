@@ -54,7 +54,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases, lang, onSelectShowcaseT
     {
       id: 'wallpaperlive',
       name: 'WallpaperLive',
-      role: isId ? 'Wallpaper video & GIF 4K + Day Clock' : '4K live video & GIF wallpapers + Day Clock',
+      role: t.hero.roles.wallpaperlive,
       platform: 'Windows 10/11',
       footprint: t.hero.stat1,
       version: releases.WallpaperLive.version ?? releaseManifest.WallpaperLive.tag,
@@ -66,7 +66,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases, lang, onSelectShowcaseT
     {
       id: 'transparentbar',
       name: 'TransparentBar',
-      role: isId ? 'Taskbar bening & blur native Win32' : 'Crystal-clear & blurred Windows taskbar',
+      role: t.hero.roles.transparentbar,
       platform: 'Windows 10/11',
       footprint: t.hero.stat2,
       version: releases.TransparentBar.version ?? releaseManifest.TransparentBar.tag,
@@ -78,7 +78,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases, lang, onSelectShowcaseT
     {
       id: 'ferric',
       name: 'Ferric Desktop',
-      role: isId ? 'Pemutar musik lossless & sinkron Spotify' : 'Lossless music player & Spotify sync',
+      role: t.hero.roles.ferric,
       platform: 'Windows 10/11',
       footprint: t.hero.stat3,
       version: releases.Ferric.version ?? releaseManifest.Ferric.tag,
@@ -90,7 +90,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases, lang, onSelectShowcaseT
     {
       id: 'ferricAndroid',
       name: 'Ferric Android',
-      role: isId ? 'Oboe 64-bit, Liquid Glass & Share MP4' : '64-bit Oboe audio, Liquid Glass & MP4 Share',
+      role: t.hero.roles.ferricAndroid,
       platform: 'Android 9+',
       footprint: t.hero.stat4,
       version: androidVer,
@@ -108,6 +108,11 @@ export const Hero: React.FC<HeroProps> = ({ t, releases, lang, onSelectShowcaseT
 
           {/* Left Column: Clear Product Statement & Direct Actions */}
           <div className="lg:col-span-7 text-center lg:text-left space-y-6">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-fg/12 text-xs font-mono text-fg/85">
+              <span className="hero-status-dot h-2 w-2 rounded-full bg-burnt shrink-0" aria-hidden="true" />
+              <span>{t.hero.badge}</span>
+            </div>
+
             <h1 className="hero-headline-rise font-display text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] font-extrabold tracking-tight text-fg leading-[1.03]">
               <span className="block">{t.hero.titlePart1}</span>
               <span className="block text-burnt italic font-normal">
@@ -138,7 +143,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases, lang, onSelectShowcaseT
                 className="motion-button w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-surface text-fg border border-fg/20 font-semibold text-sm hover:border-burnt cursor-pointer"
               >
                 <Monitor className="w-4 h-4 text-accent-text" aria-hidden="true" />
-                <span>{isId ? 'Lihat Demo Langsung' : 'Watch Live Captures'}</span>
+                <span>{t.hero.ctaWatch}</span>
               </button>
             </div>
 
@@ -190,8 +195,8 @@ export const Hero: React.FC<HeroProps> = ({ t, releases, lang, onSelectShowcaseT
           {/* Right Column: Functional 4-App Quick-Access Launcher */}
           <div className="lg:col-span-5">
             <div
-              className="rounded-3xl border border-fg/12 bg-surface divide-y divide-fg/10 overflow-hidden shadow-xs"
-              aria-label={isId ? 'Akses cepat empat aplikasi LivelyDesk' : 'Quick access to all four LivelyDesk apps'}
+              className="rounded-3xl border border-fg/12 border-t-2 border-t-burnt/70 bg-surface divide-y divide-fg/10 overflow-hidden shadow-xs"
+              aria-label={t.hero.quickAccessLabel}
             >
               {quickApps.map(app => {
                 const isOpen = activeAppId === app.id;
@@ -200,7 +205,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases, lang, onSelectShowcaseT
                   <div
                     key={app.id}
                     data-spotlight
-                    className={`transition-colors ${isOpen ? 'bg-fg/[0.03]' : 'hover:bg-fg/[0.02]'}`}
+                    className={`transition-colors border-l-2 ${isOpen ? 'bg-fg/[0.035] border-l-burnt' : 'border-l-transparent hover:bg-fg/[0.02]'}`}
                   >
                     <button
                       type="button"
@@ -239,7 +244,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases, lang, onSelectShowcaseT
                         </span>
                         <ChevronDown
                           aria-hidden="true"
-                          className={`w-4 h-4 text-fg/50 transition-transform duration-200 ${
+                          className={`w-4 h-4 text-fg/70 transition-transform duration-200 ${
                             isOpen ? 'rotate-180 text-burnt' : ''
                           }`}
                         />
@@ -255,7 +260,7 @@ export const Hero: React.FC<HeroProps> = ({ t, releases, lang, onSelectShowcaseT
                     >
                       <div>
                         <div className="px-4 sm:px-5 pb-4 pt-0.5 flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-mono text-[11px] text-fg/65">
+                          <span className="font-mono text-[11px] text-fg/75">
                             {app.platform}
                             <span className="sm:hidden"> · <strong className="text-fg/90 tabular-nums">{app.footprint}</strong></span>
                           </span>
@@ -265,35 +270,35 @@ export const Hero: React.FC<HeroProps> = ({ t, releases, lang, onSelectShowcaseT
                               <a
                                 href={directUrl}
                                 rel="nofollow"
-                                className="min-h-9 pointer-coarse:min-h-11 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-burnt text-ink font-semibold text-xs hover:bg-burnt-hover transition-colors"
+                                className="motion-button min-h-9 pointer-coarse:min-h-11 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-burnt text-ink font-semibold text-xs hover:bg-burnt-hover transition-colors"
                               >
                                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                                <span>{isId ? 'Unduh' : 'Download'}</span>
+                                <span>{t.hero.quickDownload}</span>
                               </a>
                             ) : (
                               <button
                                 type="button"
                                 onClick={scrollToSection('download')}
-                                className="min-h-9 pointer-coarse:min-h-11 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-burnt text-ink font-semibold text-xs hover:bg-burnt-hover transition-colors cursor-pointer"
+                                className="motion-button min-h-9 pointer-coarse:min-h-11 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-burnt text-ink font-semibold text-xs hover:bg-burnt-hover transition-colors cursor-pointer"
                               >
                                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                                <span>{isId ? 'Unduh' : 'Download'}</span>
+                                <span>{t.hero.quickDownload}</span>
                               </button>
                             )}
 
                             <button
                               type="button"
                               onClick={() => jumpToShowcase(app.workbenchTab)}
-                              className="min-h-9 pointer-coarse:min-h-11 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-fg/15 bg-canvas/80 text-fg hover:border-burnt text-xs font-medium transition-colors cursor-pointer"
+                              className="motion-button min-h-9 pointer-coarse:min-h-11 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-fg/15 bg-canvas/80 text-fg hover:border-burnt text-xs font-medium transition-colors cursor-pointer"
                             >
-                              <span>{isId ? 'Pratinjau' : 'Preview'}</span>
+                              <span>{t.hero.quickPreview}</span>
                             </button>
 
                             <a
                               href={app.productHref}
                               className="min-h-9 pointer-coarse:min-h-11 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-accent-text hover:underline underline-offset-4"
                             >
-                              <span>{isId ? 'Detail' : 'Details'}</span>
+                              <span>{t.hero.quickDetails}</span>
                               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                             </a>
                           </div>

@@ -100,32 +100,50 @@ function pickLatestPublishedDate(entries) {
   return latestMs > 0 ? new Date(latestMs).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
 }
 
-async function buildManifest() {
-  const [wlLatest, tbLatest, ferricReleases] = await Promise.all([
-    fetchJson(`https://api.github.com/repos/${OWNER}/WallpaperLive/releases/latest`),
-    fetchJson(`https://api.github.com/repos/${OWNER}/TransparentBar/releases/latest`),
-    fetchJson(`https://api.github.com/repos/${OWNER}/Ferric/releases?per_page=25`),
-  ]);
+const MAX_FERRIC_PAGES = 5;
 
-  if (!Array.isArray(ferricReleases)) {
-    throw new Error('Expected release array for Ferric');
+async function findFerricReleases() {
+  let ferricDesktop = null;
+  let ferricAndroid = null;
+
+  for (let page = 1; page <= MAX_FERRIC_PAGES; page++) {
+    const batch = await fetchJson(`https://api.github.com/repos/${OWNER}/Ferric/releases?per_page=50&page=${page}`);
+    if (!Array.isArray(batch)) {
+      throw new Error('Expected release array for Ferric');
+    }
+    for (const r of batch) {
+      if (!r || r.draft !== false || r.prerelease !== false || !Array.isArray(r.assets)) continue;
+      if (
+        !ferricDesktop
+        && typeof r.tag_name === 'string'
+        && /^v/i.test(r.tag_name)
+        && r.assets.some(a => typeof a?.name === 'string' && /(?:setup|installer).*\.(?:msi|exe)$/i.test(a.name))
+      ) {
+        ferricDesktop = r;
+      }
+      if (
+        !ferricAndroid
+        && r.assets.some(a => typeof a?.name === 'string' && /\.apk$/i.test(a.name))
+      ) {
+        ferricAndroid = r;
+      }
+      if (ferricDesktop && ferricAndroid) break;
+    }
+    if ((ferricDesktop && ferricAndroid) || batch.length < 50) break;
   }
-
-  const stableFerric = ferricReleases.filter(r => r && r.draft === false && r.prerelease === false);
-  const ferricDesktop = stableFerric.find(r =>
-    typeof r.tag_name === 'string'
-    && /^v/i.test(r.tag_name)
-    && Array.isArray(r.assets)
-    && r.assets.some(a => typeof a?.name === 'string' && /(?:setup|installer).*\.(?:msi|exe)$/i.test(a.name)),
-  );
-  const ferricAndroid = stableFerric.find(r =>
-    Array.isArray(r.assets)
-    && r.assets.some(a => typeof a?.name === 'string' && /\.apk$/i.test(a.name)),
-  );
 
   if (!ferricDesktop || !ferricAndroid) {
     throw new Error('Missing stable Desktop or Android release in Raflyf/Ferric');
   }
+  return { ferricDesktop, ferricAndroid };
+}
+
+async function buildManifest() {
+  const [wlLatest, tbLatest, { ferricDesktop, ferricAndroid }] = await Promise.all([
+    fetchJson(`https://api.github.com/repos/${OWNER}/WallpaperLive/releases/latest`),
+    fetchJson(`https://api.github.com/repos/${OWNER}/TransparentBar/releases/latest`),
+    findFerricReleases(),
+  ]);
 
   const WallpaperLive = extractEntry(wlLatest, false);
   const TransparentBar = extractEntry(tbLatest, false);

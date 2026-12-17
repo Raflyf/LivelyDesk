@@ -78,7 +78,7 @@ export function renderPageMetadata({
 
 export function renderHomeMetadata(lang: PageLanguage) {
   const title = lang === 'id'
-    ? 'LivelyDesk | WallpaperLive, TransparentBar & Ferric (Windows & Android)'
+    ? 'LivelyDesk | WallpaperLive, TransparentBar & Ferric untuk Windows & Android'
     : 'LivelyDesk | WallpaperLive, TransparentBar & Ferric (Windows & Android)';
   const description = lang === 'id'
     ? 'LivelyDesk: WallpaperLive untuk wallpaper bergerak, TransparentBar untuk taskbar transparan, serta Ferric untuk Windows dan Android dengan login & sinkronisasi dua arah Spotify.'

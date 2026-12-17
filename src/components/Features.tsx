@@ -34,7 +34,7 @@ export const Features: React.FC<FeaturesProps> = ({ t, lang, onSelectShowcaseTab
   });
 
   const filterTabs: { id: FeatureScope; label: string }[] = [
-    { id: 'all', label: isId ? 'Semua Suite' : 'All 4 Apps' },
+    { id: 'all', label: t.features.filterAll },
     { id: 'wallpaperlive', label: 'WallpaperLive' },
     { id: 'transparentbar', label: 'TransparentBar' },
     { id: 'ferric', label: 'Ferric Desktop' },
@@ -137,8 +137,9 @@ export const Features: React.FC<FeaturesProps> = ({ t, lang, onSelectShowcaseTab
 
       {/* Header */}
       <div data-reveal className="text-center max-w-3xl mx-auto mb-10 space-y-3">
-        <p className="text-xs font-mono uppercase tracking-wider text-accent-text font-semibold">
-          {t.features.badge}
+        <p className="inline-flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-wider text-accent-text font-semibold">
+          <span className="text-fg/70 tabular-nums" aria-hidden="true">02 /</span>
+          <span>{t.features.badge}</span>
         </p>
         <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-fg tracking-tight">
           {t.features.title}
@@ -153,7 +154,7 @@ export const Features: React.FC<FeaturesProps> = ({ t, lang, onSelectShowcaseTab
         ref={filterRef}
         data-reveal
         role="group"
-        aria-label={isId ? 'Filter fitur berdasarkan aplikasi' : 'Filter capabilities by application'}
+        aria-label={t.features.filterLabel}
         className="showcase-tablist flex flex-wrap items-center justify-center gap-2 mb-10"
       >
         {indicator.ready && (
@@ -167,7 +168,7 @@ export const Features: React.FC<FeaturesProps> = ({ t, lang, onSelectShowcaseTab
             }}
           />
         )}
-        {filterTabs.map(tab => {
+        {filterTabs.map((tab, idx) => {
           const active = scope === tab.id;
           return (
             <button
@@ -176,6 +177,18 @@ export const Features: React.FC<FeaturesProps> = ({ t, lang, onSelectShowcaseTab
               type="button"
               aria-pressed={active}
               onClick={() => setScope(tab.id)}
+              onKeyDown={e => {
+                let nextIdx = -1;
+                if (e.key === 'ArrowRight') nextIdx = (idx + 1) % filterTabs.length;
+                else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + filterTabs.length) % filterTabs.length;
+                else if (e.key === 'Home') nextIdx = 0;
+                else if (e.key === 'End') nextIdx = filterTabs.length - 1;
+                if (nextIdx < 0) return;
+                e.preventDefault();
+                const nextTab = filterTabs[nextIdx];
+                setScope(nextTab.id);
+                btnRefs.current[nextTab.id]?.focus();
+              }}
               className={`relative z-10 min-h-11 px-4 py-2 rounded-2xl text-xs sm:text-sm font-mono font-medium transition-colors cursor-pointer ${
                 active
                   ? (indicator.ready ? 'text-on-inverse font-bold' : 'bg-inverse text-on-inverse font-bold')
@@ -230,13 +243,13 @@ export const Features: React.FC<FeaturesProps> = ({ t, lang, onSelectShowcaseTab
                       className="min-h-11 sm:min-h-8 inline-flex items-center gap-1.5 text-accent-text font-semibold hover:underline underline-offset-4 cursor-pointer"
                     >
                       <Monitor className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{isId ? 'Lihat di Workbench' : 'Inspect in Workbench'}</span>
+                      <span>{t.features.inspectInWorkbench}</span>
                     </button>
                     <a
                       href={isId ? '/wallpaperlive/id' : '/wallpaperlive'}
                       className="min-h-11 sm:min-h-8 inline-flex items-center gap-1 text-fg/80 hover:text-accent-text"
                     >
-                      <span>{isId ? 'Spesifikasi WallpaperLive' : 'WallpaperLive specs'}</span>
+                      <span>{t.features.wlSpecs}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   </div>
@@ -281,13 +294,13 @@ export const Features: React.FC<FeaturesProps> = ({ t, lang, onSelectShowcaseTab
                       className="min-h-11 sm:min-h-8 inline-flex items-center gap-1.5 text-accent-text font-semibold hover:underline underline-offset-4 cursor-pointer"
                     >
                       <Monitor className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{isId ? 'Lihat di Workbench' : 'Inspect in Workbench'}</span>
+                      <span>{t.features.inspectInWorkbench}</span>
                     </button>
                     <a
                       href={isId ? '/ferric/id' : '/ferric'}
                       className="min-h-11 sm:min-h-8 inline-flex items-center gap-1 text-fg/80 hover:text-accent-text"
                     >
-                      <span>{isId ? 'Spesifikasi Ferric' : 'Ferric specs'}</span>
+                      <span>{t.features.frSpecs}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   </div>
@@ -299,19 +312,20 @@ export const Features: React.FC<FeaturesProps> = ({ t, lang, onSelectShowcaseTab
 
           {/* Structured Engineering Specification Ledger (anti-uniform card layout) */}
           <div className="rounded-3xl border border-fg/12 bg-surface divide-y divide-fg/10 overflow-hidden shadow-xs">
-            {visibleSecondary.map(card => (
+            {visibleSecondary.map((card, idx) => (
               <div
                 key={card.title}
                 data-spotlight
-                className="p-5 sm:p-6 md:px-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-start md:items-center hover:bg-fg/[0.02] transition-colors"
+                className="p-5 sm:p-6 md:px-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-start md:items-center hover:bg-fg/[0.025] transition-colors"
               >
                 <div className="md:col-span-4 flex items-center gap-3.5 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-fg/5 border border-fg/10 flex items-center justify-center shrink-0">
                     {card.icon}
                   </div>
                   <div className="min-w-0">
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-accent-text block">
-                      {card.spec}
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-accent-text flex items-center gap-2">
+                      <span className="text-fg/40 tabular-nums">0{idx + 1}</span>
+                      <span>{card.spec}</span>
                     </span>
                     <h3 className="font-display text-base font-bold text-fg leading-snug">
                       {card.title}
@@ -326,9 +340,9 @@ export const Features: React.FC<FeaturesProps> = ({ t, lang, onSelectShowcaseTab
                 <div className="md:col-span-2 flex md:justify-end">
                   <a
                     href={card.productHref}
-                    className="min-h-11 sm:min-h-9 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-fg/12 bg-canvas/70 hover:border-burnt text-xs font-mono font-semibold text-fg hover:text-accent-text transition-colors"
+                    className="motion-button min-h-11 sm:min-h-9 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-fg/12 bg-canvas/70 hover:border-burnt text-xs font-mono font-semibold text-fg hover:text-accent-text transition-colors"
                   >
-                    <span>{isId ? 'Detail' : 'Specs'}</span>
+                    <span>{t.features.readMore}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                 </div>

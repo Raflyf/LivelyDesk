@@ -161,6 +161,7 @@ if (gallery) {
       pauseSmoothScroll();
       if (typeof dialog.showModal === 'function' && !dialog.open) {
         dialog.showModal();
+        closeBtn.focus({ preventScroll: true });
       }
     };
 

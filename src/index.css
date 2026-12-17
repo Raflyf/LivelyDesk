@@ -194,6 +194,37 @@ h1, h2, h3, .font-display {
   animation: hero-headline-rise 680ms var(--motion-ease) backwards;
 }
 
+@keyframes status-dot-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: .65; }
+}
+
+.hero-status-dot {
+  animation: status-dot-pulse 2.6s var(--motion-ease) infinite;
+}
+
+.pillar-cell {
+  position: relative;
+}
+
+.pillar-cell::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--color-burnt);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms var(--motion-ease);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pillar-cell:hover::before {
+    transform: scaleX(1);
+  }
+}
+
 .hero-app-panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -260,8 +291,8 @@ h1, h2, h3, .font-display {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 9999px;
   background: var(--color-ink);
   color: var(--color-cream);
@@ -270,6 +301,14 @@ h1, h2, h3, .font-display {
   align-items: center;
   justify-content: center;
   box-shadow: 0 6px 18px color-mix(in srgb, var(--color-ink) 45%, transparent);
+  transition: transform 200ms var(--motion-ease), box-shadow 200ms var(--motion-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .compare-stage:hover .compare-handle {
+    transform: translate(-50%, -50%) scale(1.08);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-burnt) 28%, transparent), 0 8px 22px color-mix(in srgb, var(--color-ink) 55%, transparent);
+  }
 }
 
 .compare-range {
@@ -300,6 +339,17 @@ h1, h2, h3, .font-display {
   transform: scaleX(1);
 }
 
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 /* Native Lightbox Dialog */
 .lightbox-dialog {
   margin: auto;
@@ -315,13 +365,22 @@ h1, h2, h3, .font-display {
   overflow: hidden;
 }
 
+.lightbox-dialog[open] {
+  animation: dialog-enter 260ms var(--motion-ease) backwards;
+}
+
 .lightbox-dialog::backdrop {
   background: rgba(17, 17, 17, 0.88);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(6px);
 }
 
 .lightbox-dialog:not([open]) {
   display: none;
+}
+
+.compare-stage[data-dragging="true"] .compare-handle {
+  transform: translate(-50%, -50%) scale(1.12);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-burnt) 35%, transparent), 0 10px 26px color-mix(in srgb, var(--color-ink) 60%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -341,8 +400,14 @@ h1, h2, h3, .font-display {
   .motion-swap,
   .motion-swap-next,
   .motion-swap-prev,
-  .hero-headline-rise {
+  .hero-headline-rise,
+  .hero-status-dot,
+  .lightbox-dialog[open] {
     animation: none;
+  }
+  .pillar-cell::before,
+  .compare-handle {
+    transition: none;
   }
   .support-platform:hover .support-card-art {
     rotate: -12deg;

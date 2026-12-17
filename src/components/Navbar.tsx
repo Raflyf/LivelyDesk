@@ -122,9 +122,19 @@ const MobileNavMenu: React.FC<{ t: Translation; lang: Language }> = ({ t, lang }
 
 export const Navbar: React.FC<NavbarProps> = ({ t, lang, onToggleLang, isDark, onToggleTheme }) => {
   const progressRef = useRef<HTMLDivElement>(null);
+  const langIdRef = useRef<HTMLAnchorElement>(null);
+  const langEnRef = useRef<HTMLAnchorElement>(null);
   const [activeSection, setActiveSection] = useState<string>('top');
 
   useEffect(() => {
+    const syncLangHashes = () => {
+      const currentHash = window.location.hash;
+      if (langIdRef.current) langIdRef.current.hash = currentHash;
+      if (langEnRef.current) langEnRef.current.hash = currentHash;
+    };
+    syncLangHashes();
+    window.addEventListener('hashchange', syncLangHashes);
+
     const unsubProgress = subscribeScrollProgress(({ progress }) => {
       if (progressRef.current) {
         progressRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
@@ -136,6 +146,7 @@ export const Navbar: React.FC<NavbarProps> = ({ t, lang, onToggleLang, isDark, o
       setActiveSection(prev => (prev !== resolved ? resolved : prev));
     });
     return () => {
+      window.removeEventListener('hashchange', syncLangHashes);
       unsubProgress();
       unsubSpy();
     };
@@ -149,7 +160,7 @@ export const Navbar: React.FC<NavbarProps> = ({ t, lang, onToggleLang, isDark, o
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-canvas/98 border-b border-fg/10 transition-colors">
+    <header className="sticky top-0 z-50 bg-canvas/92 backdrop-blur-md border-b border-fg/10 transition-colors">
       <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
         {/* Brand */}
         <button
@@ -197,6 +208,7 @@ export const Navbar: React.FC<NavbarProps> = ({ t, lang, onToggleLang, isDark, o
           {/* Language Switcher */}
           <div className="flex items-center bg-fg/5 rounded-lg p-0.5 border border-fg/15 text-xs font-mono">
             <a
+              ref={langIdRef}
               href="/id"
               hrefLang="id"
               lang="id"
@@ -212,6 +224,7 @@ export const Navbar: React.FC<NavbarProps> = ({ t, lang, onToggleLang, isDark, o
               ID
             </a>
             <a
+              ref={langEnRef}
               href="/"
               hrefLang="en"
               lang="en"
@@ -232,10 +245,8 @@ export const Navbar: React.FC<NavbarProps> = ({ t, lang, onToggleLang, isDark, o
             type="button"
             role="switch"
             aria-checked={isDark}
-            aria-label={lang === 'id' ? 'Mode gelap' : 'Dark mode'}
-            title={lang === 'id'
-              ? (isDark ? 'Beralih ke mode terang' : 'Beralih ke mode gelap')
-              : (isDark ? 'Switch to light mode' : 'Switch to dark mode')}
+            aria-label={t.nav.darkModeLabel}
+            title={isDark ? t.nav.switchToLight : t.nav.switchToDark}
             onClick={onToggleTheme}
             className="flex h-11 w-12 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-fg/5"
           >

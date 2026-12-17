@@ -11,7 +11,7 @@ import { DownloadHub } from './components/DownloadHub';
 import { SupportYapp } from './components/SupportYapp';
 import { FAQ } from './components/FAQ';
 import { Footer } from './components/Footer';
-import { emptyRelease, loadRelease, type ProductReleases, type ProductRepo } from './releases';
+import { loadRelease, manifestInitialReleases, type ProductReleases, type ProductRepo } from './releases';
 import { setupMotion } from './motion';
 import { setupSmoothScroll, scrollToSection } from './utils/scroll';
 
@@ -25,9 +25,7 @@ export default function App({ initialLang = 'en', t }: { initialLang?: Language;
     setThemeReady(true);
     try { localStorage.setItem('lang', lang); } catch { /* The URL still selects the language. */ }
   }, [lang]);
-  const [releases, setReleases] = useState<ProductReleases>({
-    WallpaperLive: emptyRelease, TransparentBar: emptyRelease, Ferric: emptyRelease, FerricAndroid: emptyRelease,
-  });
+  const [releases, setReleases] = useState<ProductReleases>(manifestInitialReleases);
 
   useEffect(setupSmoothScroll, []);
   useEffect(setupMotion, []);
@@ -37,7 +35,14 @@ export default function App({ initialLang = 'en', t }: { initialLang?: Language;
     for (const repo of ['WallpaperLive', 'TransparentBar', 'Ferric', 'FerricAndroid'] as ProductRepo[]) {
       loadRelease(repo, controller.signal).then(
         release => { if (!controller.signal.aborted) setReleases(current => ({ ...current, [repo]: release })); },
-        () => { if (!controller.signal.aborted) setReleases(current => ({ ...current, [repo]: { ...emptyRelease, status: 'unavailable' } })); },
+        () => {
+          if (!controller.signal.aborted) {
+            setReleases(current => ({
+              ...current,
+              [repo]: { ...current[repo], status: 'unavailable' },
+            }));
+          }
+        },
       );
     }
     return () => controller.abort();
@@ -102,7 +107,7 @@ export default function App({ initialLang = 'en', t }: { initialLang?: Language;
       />
       <main id="main" tabIndex={-1} className="flex-1">
         <Hero t={t} releases={releases} lang={lang} onSelectShowcaseTab={setActiveShowcaseTab} />
-        <TechMarquee lang={lang} />
+        <TechMarquee t={t} />
         <DesktopSimulator
           t={t}
           lang={lang}

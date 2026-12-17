@@ -67,8 +67,8 @@ const IMAGE_MEDIA_MAP: Record<Exclude<SimulatorTabKey, 'desktop'>, {
   },
 };
 
-export const DesktopSimulator: React.FC<SimulatorProps> = ({ t, lang, activeTab, onSelectTab }) => {
-  const isId = lang === 'id';
+export const DesktopSimulator: React.FC<SimulatorProps> = ({ t, activeTab, onSelectTab }) => {
+  const [prevActiveTab, setPrevActiveTab] = useState<SimulatorTabKey>(activeTab);
   const [tabDir, setTabDir] = useState<1 | -1>(1);
   const [videoMuted, setVideoMuted] = useState<boolean>(true);
   const [videoPlaying, setVideoPlaying] = useState<boolean>(false);
@@ -85,8 +85,8 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t, lang, activeTab,
   const videoRef = useRef<HTMLVideoElement>(null);
   const tabListRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
-  const prevTabRef = useRef<SimulatorTabKey>(activeTab);
   const tabRefs = useRef<Record<SimulatorTabKey, HTMLButtonElement | null>>({
     desktop: null,
     library: null,
@@ -95,13 +95,13 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t, lang, activeTab,
     ferricAndroid: null,
   });
 
-  if (prevTabRef.current !== activeTab) {
-    const prevIdx = TAB_KEYS.indexOf(prevTabRef.current);
+  if (prevActiveTab !== activeTab) {
+    const prevIdx = TAB_KEYS.indexOf(prevActiveTab);
     const nextIdx = TAB_KEYS.indexOf(activeTab);
     if (nextIdx !== prevIdx) {
       setTabDir(nextIdx > prevIdx ? 1 : -1);
     }
-    prevTabRef.current = activeTab;
+    setPrevActiveTab(activeTab);
   }
 
   const switchTab = (nextKey: SimulatorTabKey) => {
@@ -193,7 +193,10 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t, lang, activeTab,
     if (!dialog) return;
     if (lightboxKey) {
       pauseSmoothScroll();
-      if (!dialog.open) dialog.showModal();
+      if (!dialog.open) {
+        dialog.showModal();
+        closeBtnRef.current?.focus({ preventScroll: true });
+      }
     } else if (dialog.open) {
       dialog.close();
       resumeSmoothScroll();
@@ -295,8 +298,9 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t, lang, activeTab,
 
       {/* Header */}
       <div data-reveal className="text-center max-w-3xl mx-auto mb-10 space-y-3">
-        <p className="text-xs font-mono text-accent-text font-semibold uppercase tracking-wider">
-          {t.simulator.tag}
+        <p className="inline-flex items-center justify-center gap-2 text-xs font-mono text-accent-text font-semibold uppercase tracking-wider">
+          <span className="text-fg/70 tabular-nums" aria-hidden="true">01 /</span>
+          <span>{t.simulator.tag}</span>
         </p>
         <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-fg tracking-tight">
           {t.simulator.title}
@@ -373,11 +377,14 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t, lang, activeTab,
           </div>
 
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 max-w-full">
+            <span className="hidden sm:inline font-mono text-[11px] text-fg/75 tabular-nums">
+              0{TAB_KEYS.indexOf(activeTab) + 1} / 0{TAB_KEYS.length}
+            </span>
             <div className="inline-flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => stepTab(-1)}
-                aria-label={isId ? 'Tab pratinjau sebelumnya' : 'Previous preview tab'}
+                aria-label={t.simulator.prevTab}
                 className="inline-flex min-h-11 min-w-11 sm:min-h-8 sm:min-w-8 items-center justify-center rounded-lg bg-fg/5 hover:bg-fg/10 border border-fg/15 text-fg transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -385,7 +392,7 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t, lang, activeTab,
               <button
                 type="button"
                 onClick={() => stepTab(1)}
-                aria-label={isId ? 'Tab pratinjau berikutnya' : 'Next preview tab'}
+                aria-label={t.simulator.nextTab}
                 className="inline-flex min-h-11 min-w-11 sm:min-h-8 sm:min-w-8 items-center justify-center rounded-lg bg-fg/5 hover:bg-fg/10 border border-fg/15 text-fg transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -539,7 +546,7 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t, lang, activeTab,
                 <button
                   type="button"
                   onClick={() => stepLightbox(-1)}
-                  aria-label={isId ? 'Cuplikan sebelumnya' : 'Previous capture'}
+                  aria-label={t.simulator.prevCapture}
                   className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-xl bg-cream/10 hover:bg-burnt hover:text-ink text-cream transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" aria-hidden="true" />
@@ -547,7 +554,7 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t, lang, activeTab,
                 <button
                   type="button"
                   onClick={() => stepLightbox(1)}
-                  aria-label={isId ? 'Cuplikan berikutnya' : 'Next capture'}
+                  aria-label={t.simulator.nextCapture}
                   className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-xl bg-cream/10 hover:bg-burnt hover:text-ink text-cream transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -556,12 +563,13 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t, lang, activeTab,
                   type="button"
                   aria-pressed={lightboxZoom}
                   onClick={() => setLightboxZoom(curr => !curr)}
-                  aria-label={lightboxZoom ? (isId ? 'Perkecil tampilan' : 'Reset zoom') : (isId ? 'Perbesar detail gambar' : 'Zoom in capture')}
+                  aria-label={lightboxZoom ? t.simulator.zoomReset : t.simulator.zoomIn}
                   className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-xl bg-cream/10 hover:bg-burnt hover:text-ink text-cream transition-colors cursor-pointer"
                 >
                   {lightboxZoom ? <ZoomOut className="w-4 h-4" aria-hidden="true" /> : <ZoomIn className="w-4 h-4" aria-hidden="true" />}
                 </button>
                 <button
+                  ref={closeBtnRef}
                   type="button"
                   onClick={closeLightbox}
                   aria-label={t.simulator.closeLightbox}

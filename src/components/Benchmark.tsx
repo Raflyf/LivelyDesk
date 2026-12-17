@@ -8,6 +8,7 @@ interface BenchmarkProps {
 
 export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
   const [split, setSplit] = useState<number>(50);
+  const [isDragging, setIsDragging] = useState<boolean>(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const tweenRafRef = useRef<number>(0);
   const touchStateRef = useRef<{ pointerId: number; startX: number; startY: number; dragging: boolean } | null>(null);
@@ -68,6 +69,7 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
       };
       return;
     }
+    setIsDragging(true);
     event.currentTarget.setPointerCapture(event.pointerId);
     updateSplitFromPointer(event.clientX);
   };
@@ -81,6 +83,7 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
         const dy = event.clientY - state.startY;
         if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
           state.dragging = true;
+          setIsDragging(true);
           event.currentTarget.setPointerCapture(event.pointerId);
           updateSplitFromPointer(event.clientX);
         } else if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
@@ -98,6 +101,7 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
   };
 
   const handlePointerEnd = (event: React.PointerEvent<HTMLDivElement>) => {
+    setIsDragging(false);
     if (touchStateRef.current?.pointerId === event.pointerId) {
       touchStateRef.current = null;
     }
@@ -112,7 +116,8 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
       <div className="bg-surface text-fg rounded-3xl p-5 sm:p-10 md:p-12 border border-fg/10 shadow-xs">
 
         <div data-reveal className="max-w-3xl mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-fg/5 border border-fg/10 text-xs font-mono text-fg mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fg/5 border border-fg/10 text-xs font-mono text-fg mb-4">
+            <span className="text-fg/70 tabular-nums" aria-hidden="true">03</span>
             <Zap className="w-3.5 h-3.5 text-accent-text" aria-hidden="true" />
             <span>{t.benchmark.badge}</span>
           </div>
@@ -145,6 +150,7 @@ export const Benchmark: React.FC<BenchmarkProps> = ({ t }) => {
 
           <div
             ref={stageRef}
+            data-dragging={isDragging ? 'true' : undefined}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerEnd}

@@ -8,21 +8,34 @@ function supportsFineHover(): boolean {
 
 /**
  * Dual-Observer Hysteresis Bidirectional Reveal + Single-rAF Pointer FX Engine
+ * - Automatically staggers siblings inside .motion-sequence containers.
  * - Never hides sections with opacity: 0 on reset; settles with transitionend -> .reveal-settled
  *   so resting elements drop GPU layer overhead completely.
- * - Coalesces pointermove to a single rAF frame for spotlight, subtle tilt, and magnets.
+ * - Coalesces pointermove to a single rAF frame and caches element bounds to avoid layout thrash.
  */
 export function setupMotion() {
   const targets = [...document.querySelectorAll<HTMLElement>('[data-reveal]')]
     .filter(target => !target.parentElement?.closest('[data-reveal]'));
-  const pause = () => { document.documentElement.dataset.motionPaused = String(document.hidden); };
-  pause();
-  document.addEventListener('visibilitychange', pause);
 
-  const reduced = prefersReducedMotion();
+  // Assign automatic stagger delays for direct children of .motion-sequence
+  const sequences = document.querySelectorAll<HTMLElement>('.motion-sequence');
+  sequences.forEach(seq => {
+    let idx = 0;
+    for (const child of seq.children) {
+      if (child instanceof HTMLElement && child.hasAttribute('data-reveal')) {
+        if (!child.style.getPropertyValue('--reveal-delay')) {
+          child.style.setProperty('--reveal-delay', `${Math.min(idx * 65, 325)}ms`);
+        }
+        idx += 1;
+      }
+    }
+  });
+
+  let reduced = prefersReducedMotion();
   const settleTimers = new WeakMap<HTMLElement, { timer: number; onDone: (e: TransitionEvent) => void }>();
   const pendingWrites = new Map<HTMLElement, { reveal: boolean; fromTop: boolean }>();
   let flushRaf = 0;
+  let pointerRaf = 0;
 
   const clearSettle = (el: HTMLElement) => {
     const prev = settleTimers.get(el);
@@ -45,12 +58,13 @@ export function setupMotion() {
       if (!el.isConnected) return;
       clearSettle(el);
       if (el.classList.contains('is-revealed')) el.classList.add('reveal-settled');
-    }, 800);
+    }, 850);
     settleTimers.set(el, { timer, onDone });
   };
 
   const flushWrites = () => {
     flushRaf = 0;
+    if (document.hidden) return;
     pendingWrites.forEach(({ reveal, fromTop }, el) => {
       if (!el.isConnected) return;
       if (reveal) {
@@ -70,13 +84,21 @@ export function setupMotion() {
 
   const scheduleWrite = (el: HTMLElement, state: { reveal: boolean; fromTop: boolean }) => {
     pendingWrites.set(el, state);
-    if (!flushRaf) flushRaf = requestAnimationFrame(flushWrites);
+    if (!flushRaf && !document.hidden) flushRaf = requestAnimationFrame(flushWrites);
   };
 
   let enterObserver: IntersectionObserver | undefined;
   let resetObserver: IntersectionObserver | undefined;
 
-  if ('IntersectionObserver' in window && !reduced) {
+  const startObservers = () => {
+    if (!('IntersectionObserver' in window) || reduced) {
+      targets.forEach(target => {
+        clearSettle(target);
+        target.classList.remove('reveal-from-top');
+        target.classList.add('is-revealed', 'reveal-settled');
+      });
+      return;
+    }
     enterObserver = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting && entry.intersectionRatio <= 0) continue;
@@ -109,15 +131,34 @@ export function setupMotion() {
       enterObserver?.observe(target);
       resetObserver?.observe(target);
     });
-  } else {
-    targets.forEach(target => target.classList.add('is-revealed', 'reveal-settled'));
-  }
+  };
+
+  const stopObservers = () => {
+    enterObserver?.disconnect();
+    resetObserver?.disconnect();
+    enterObserver = undefined;
+    resetObserver = undefined;
+  };
 
   // Coalesced single-rAF interactive spotlight, subtle 3D tilt, and magnetic CTA pull
-  let pointerRaf = 0;
+  // with cached bounding rects invalidated on scroll/resize to prevent layout thrash.
   let tiltedEl: HTMLElement | null = null;
   let magnetEl: HTMLElement | null = null;
   let pendingPointer: { x: number; y: number; target: Element | null } | null = null;
+  let rectCache = new WeakMap<HTMLElement, DOMRect>();
+
+  const invalidateRects = () => {
+    rectCache = new WeakMap<HTMLElement, DOMRect>();
+  };
+
+  const getCachedRect = (el: HTMLElement): DOMRect => {
+    let rect = rectCache.get(el);
+    if (!rect) {
+      rect = el.getBoundingClientRect();
+      rectCache.set(el, rect);
+    }
+    return rect;
+  };
 
   const resetTilt = () => {
     if (tiltedEl) {
@@ -137,12 +178,12 @@ export function setupMotion() {
     pointerRaf = 0;
     const sample = pendingPointer;
     pendingPointer = null;
-    if (!sample || !sample.target || document.hidden) return;
+    if (!sample || !sample.target || document.hidden || reduced) return;
     const { x, y, target } = sample;
 
     const spot = target.closest<HTMLElement>('[data-spotlight]');
     if (spot) {
-      const sr = spot.getBoundingClientRect();
+      const sr = getCachedRect(spot);
       if (sr.width > 0 && sr.height > 0) {
         spot.style.setProperty('--mx', `${(x - sr.left).toFixed(1)}px`);
         spot.style.setProperty('--my', `${(y - sr.top).toFixed(1)}px`);
@@ -152,10 +193,10 @@ export function setupMotion() {
     const tiltCard = target.closest<HTMLElement>('[data-tilt="true"]');
     if (tiltCard) {
       if (tiltedEl && tiltedEl !== tiltCard) resetTilt();
-      const tr = tiltCard.getBoundingClientRect();
+      const tr = getCachedRect(tiltCard);
       const px = (x - tr.left) / Math.max(1, tr.width) - 0.5;
       const py = (y - tr.top) / Math.max(1, tr.height) - 0.5;
-      tiltCard.style.transform = `perspective(1100px) rotateX(${(-py * 3.0).toFixed(2)}deg) rotateY(${(px * 3.4).toFixed(2)}deg) translate3d(0, -2px, 0)`;
+      tiltCard.style.transform = `perspective(1100px) rotateX(${(-py * 2.8).toFixed(2)}deg) rotateY(${(px * 3.2).toFixed(2)}deg) translate3d(0, -2px, 0)`;
       tiltedEl = tiltCard;
     } else {
       resetTilt();
@@ -164,24 +205,24 @@ export function setupMotion() {
     const mag = target.closest<HTMLElement>('[data-magnetic="true"]');
     if (mag) {
       if (magnetEl && magnetEl !== mag) resetMagnet();
-      const mr = mag.getBoundingClientRect();
+      const mr = getCachedRect(mag);
       const dx = x - (mr.left + mr.width / 2);
       const dy = y - (mr.top + mr.height / 2);
       magnetEl = mag;
-      mag.style.transform = `translate3d(${(dx * 0.16).toFixed(1)}px, ${(dy * 0.2).toFixed(1)}px, 0)`;
+      mag.style.transform = `translate3d(${(dx * 0.14).toFixed(1)}px, ${(dy * 0.18).toFixed(1)}px, 0)`;
     } else {
       resetMagnet();
     }
   };
 
   const onPointerMove = (e: PointerEvent) => {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType !== 'mouse' || reduced || document.hidden) return;
     pendingPointer = {
       x: e.clientX,
       y: e.clientY,
       target: e.target instanceof Element ? e.target : null,
     };
-    if (!pointerRaf && !document.hidden) pointerRaf = requestAnimationFrame(flushPointer);
+    if (!pointerRaf) pointerRaf = requestAnimationFrame(flushPointer);
   };
 
   const onPointerOut = (e: PointerEvent) => {
@@ -190,20 +231,73 @@ export function setupMotion() {
     if (magnetEl && !(related && magnetEl.contains(related))) resetMagnet();
   };
 
-  if (!reduced && supportsFineHover()) {
+  let pointerActive = false;
+  const enablePointerFx = () => {
+    if (pointerActive || reduced || !supportsFineHover()) return;
+    pointerActive = true;
     document.addEventListener('pointermove', onPointerMove, { passive: true });
     document.addEventListener('pointerout', onPointerOut, { passive: true });
-  }
+    window.addEventListener('scroll', invalidateRects, { passive: true });
+    window.addEventListener('resize', invalidateRects, { passive: true });
+  };
 
-  return () => {
-    enterObserver?.disconnect();
-    resetObserver?.disconnect();
-    if (flushRaf) cancelAnimationFrame(flushRaf);
-    if (pointerRaf) cancelAnimationFrame(pointerRaf);
+  const disablePointerFx = () => {
+    if (!pointerActive) return;
+    pointerActive = false;
+    if (pointerRaf) {
+      cancelAnimationFrame(pointerRaf);
+      pointerRaf = 0;
+    }
+    pendingPointer = null;
     document.removeEventListener('pointermove', onPointerMove);
     document.removeEventListener('pointerout', onPointerOut);
+    window.removeEventListener('scroll', invalidateRects);
+    window.removeEventListener('resize', invalidateRects);
     resetTilt();
     resetMagnet();
+  };
+
+  const pause = () => {
+    document.documentElement.dataset.motionPaused = String(document.hidden);
+    if (document.hidden) {
+      if (flushRaf) { cancelAnimationFrame(flushRaf); flushRaf = 0; }
+      if (pointerRaf) { cancelAnimationFrame(pointerRaf); pointerRaf = 0; }
+      pendingPointer = null;
+    } else if (pendingWrites.size > 0 && !flushRaf) {
+      flushRaf = requestAnimationFrame(flushWrites);
+    }
+  };
+  pause();
+  document.addEventListener('visibilitychange', pause);
+
+  const reducedMotionQuery = typeof window !== 'undefined' && window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : null;
+  const onReducedMotionChange = (event: MediaQueryListEvent) => {
+    reduced = event.matches;
+    stopObservers();
+    if (reduced) {
+      disablePointerFx();
+      targets.forEach(target => {
+        clearSettle(target);
+        target.classList.remove('reveal-from-top');
+        target.classList.add('is-revealed', 'reveal-settled');
+      });
+    } else {
+      startObservers();
+      enablePointerFx();
+    }
+  };
+  reducedMotionQuery?.addEventListener('change', onReducedMotionChange);
+
+  startObservers();
+  enablePointerFx();
+
+  return () => {
+    stopObservers();
+    disablePointerFx();
+    if (flushRaf) cancelAnimationFrame(flushRaf);
+    reducedMotionQuery?.removeEventListener('change', onReducedMotionChange);
     pendingWrites.clear();
     targets.forEach(target => {
       clearSettle(target);

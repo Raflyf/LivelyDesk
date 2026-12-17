@@ -11,7 +11,10 @@ export const SupportYapp: React.FC<SupportYappProps> = ({ t }) => {
     <section id="support" className="py-16 md:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
       <div className="support-shell rounded-3xl border border-burnt/30 bg-surface p-5 sm:p-8 md:p-12">
         <div data-reveal className="flex flex-col md:flex-row md:items-end gap-6 mb-9">
-          <div className="min-w-0 flex-1 space-y-4">
+          <div className="min-w-0 flex-1 space-y-3">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent-text tabular-nums" aria-hidden="true">
+              05 / OPEN SOURCE
+            </p>
             <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-fg tracking-tight">
               {t.support.title}
             </h2>

@@ -28,15 +28,21 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
 
       {/* Header */}
       <div data-reveal className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-burnt/10 border border-burnt/20 text-xs font-mono text-accent-text font-semibold">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-burnt/10 border border-burnt/20 text-xs font-mono text-accent-text font-semibold">
+          <span className="text-fg/70 tabular-nums" aria-hidden="true">04</span>
           <Download className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{t.download.badge}</span>
         </div>
         <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-fg tracking-tight">
           {t.download.title}
         </h2>
-        <p className="text-sm sm:text-base text-fg/70 leading-relaxed">
+        <p className="text-sm sm:text-base text-fg/75 leading-relaxed">
           {t.download.subtitle}
+        </p>
+        <p className="sr-only" aria-live="polite" aria-atomic="true">
+          {[wl, tb, fr, frA].every(r => r.status === 'ready')
+            ? `WallpaperLive ${wl.version ?? ''}, TransparentBar ${tb.version ?? ''}, Ferric ${fr.version ?? ''}, Ferric Android ${frA.version ?? ''}`
+            : ''}
         </p>
       </div>
 
@@ -65,7 +71,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
               {t.download.wpDesc}
             </p>
             <a href={lang === 'id' ? '/wallpaperlive/id' : '/wallpaperlive'} className="mb-6 min-h-11 inline-flex items-center text-sm font-semibold text-accent-text underline underline-offset-4">
-              {lang === 'id' ? 'Fitur dan cara memasang wallpaper bergerak' : 'Live wallpaper features and setup'}
+              {t.download.wpFeaturesLink}
             </a>
 
             {/* Feature Checklist */}
@@ -174,7 +180,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
               {t.download.tbDesc}
             </p>
             <a href={lang === 'id' ? '/transparentbar/id' : '/transparentbar'} className="mb-6 min-h-11 inline-flex items-center text-sm font-semibold text-accent-text underline underline-offset-4">
-              {lang === 'id' ? 'Fitur dan cara membuat taskbar transparan' : 'Transparent taskbar features and setup'}
+              {t.download.tbFeaturesLink}
             </a>
 
             {/* Feature Checklist */}
@@ -279,7 +285,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
               {t.download.frDesc}
             </p>
             <a href={lang === 'id' ? '/ferric/id' : '/ferric'} className="mb-6 min-h-11 inline-flex items-center text-sm font-semibold text-accent-text underline underline-offset-4">
-              {lang === 'id' ? 'Fitur pemutar musik, EQ, dan pengaturan' : 'Music player features, EQ, and setup'}
+              {t.download.frFeaturesLink}
             </a>
 
             {/* Feature Checklist */}
@@ -387,7 +393,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
               {t.download.frADesc}
             </p>
             <a href={lang === 'id' ? '/ferric-android/id' : '/ferric-android'} className="mb-6 min-h-11 inline-flex items-center text-sm font-semibold text-accent-text underline underline-offset-4">
-              {lang === 'id' ? 'Fitur pemutar Android, Liquid Glass, dan APK' : 'Android player features, Liquid Glass, and APK'}
+              {t.download.frAFeaturesLink}
             </a>
 
             {/* Feature Checklist */}

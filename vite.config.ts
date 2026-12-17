@@ -5,11 +5,25 @@ import App from './src/App';
 import { translations } from './src/types/content';
 import { renderHomeMetadata } from './src/seo';
 import { renderProductPage } from './src/products/render';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { renderDocumentation } from './src/docs/render';
+import { THEME_INIT_CODE, THEME_INIT_TAG } from './src/theme-init';
 import { GET as handleReleasesGet } from './api/releases';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+
+function assertThemeInitCspHash(): void {
+  const expectedToken = `'sha256-${createHash('sha256').update(THEME_INIT_CODE, 'utf8').digest('base64')}'`;
+  const vercelConfigPath = resolve(import.meta.dirname, 'vercel.json');
+  const vercelRaw = readFileSync(vercelConfigPath, 'utf8');
+  if (!vercelRaw.includes(expectedToken)) {
+    throw new Error(
+      `CSP mismatch: vercel.json script-src must include ${expectedToken} for src/theme-init.ts`,
+    );
+  }
+}
 
 function mountReleaseProxy(middlewares: Connect.Server) {
   middlewares.use(async (req, res, next) => {
@@ -89,15 +103,18 @@ export default defineConfig({
     },
     {
       name: 'static-site-content',
+      buildStart() {
+        assertThemeInitCspHash();
+      },
       transformIndexHtml: {
         order: 'pre',
         handler(html, context) {
           const lang = html.includes('<html lang="id"') ? 'id' : 'en';
-          if (html.includes('<!--HOME_BODY-->')) {
+          let next = html.replace('<!--THEME_INIT-->', () => THEME_INIT_TAG);
+          if (next.includes('<!--HOME_BODY-->')) {
             const body = renderToString(createElement(App, { initialLang: lang, t: translations[lang] }));
-            return html.replace('<!--HOME_SEO-->', () => renderHomeMetadata(lang)).replace('<!--HOME_BODY-->', () => body);
-          }
-          if (html.includes('<!--PRODUCT_BODY-->')) {
+            next = next.replace('<!--HOME_SEO-->', () => renderHomeMetadata(lang)).replace('<!--HOME_BODY-->', () => body);
+          } else if (next.includes('<!--PRODUCT_BODY-->')) {
             const slug = context.filename.includes('ferric-android')
               ? 'ferric-android'
               : context.filename.includes('ferric')
@@ -106,13 +123,12 @@ export default defineConfig({
                   ? 'wallpaperlive'
                   : 'transparentbar';
             const page = renderProductPage(slug, lang);
-            return html.replace('<!--PRODUCT_HEAD-->', () => page.head).replace('<!--PRODUCT_BODY-->', () => page.body);
-          }
-          if (html.includes('<!--DOC_BODY-->')) {
+            next = next.replace('<!--PRODUCT_HEAD-->', () => page.head).replace('<!--PRODUCT_BODY-->', () => page.body);
+          } else if (next.includes('<!--DOC_BODY-->')) {
             const page = renderDocumentation(lang);
-            return html.replace('<!--DOC_HEAD-->', () => page.head).replace('<!--DOC_BODY-->', () => page.body);
+            next = next.replace('<!--DOC_HEAD-->', () => page.head).replace('<!--DOC_BODY-->', () => page.body);
           }
-          return html;
+          return next;
         },
       },
     },
@@ -146,6 +162,16 @@ export default defineConfig({
   ],
   build: {
     rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/') || id.includes('node_modules/scheduler/')) {
+            return 'react-vendor';
+          }
+          if (id.includes('node_modules/lucide-react/')) {
+            return 'icons';
+          }
+        },
+      },
       input: {
         home: resolve(import.meta.dirname, 'index.html'),
         homeId: resolve(import.meta.dirname, 'id/index.html'),

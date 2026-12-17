@@ -54,7 +54,9 @@ body.docs-page {
   top: 0;
   z-index: 20;
   border-bottom: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
-  background: var(--canvas);
+  background: color-mix(in srgb, var(--canvas) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 .docs-topbar-inner {
   max-width: 76rem;
@@ -106,17 +108,19 @@ body.docs-page {
 .docs-toc-title { font-size: .78rem; font-weight: 700; letter-spacing: .025em; margin: 0 0 .6rem; color: var(--accent-text); }
 .docs-sidebar ul { list-style: none; margin: 0; padding: 0; }
 .docs-sidebar a { display: flex; align-items: center; min-height: 44px; padding: .4rem .6rem; font-size: .8rem; line-height: 1.5; border-radius: .4rem; color: color-mix(in srgb, var(--fg) 75%, transparent); border-left: 2px solid transparent; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease; }
-.docs-sidebar a:hover { color: var(--fg); background: var(--surface); }
-.docs-sidebar a.is-active { color: var(--accent-text); background: var(--surface); border-left-color: var(--color-burnt); font-weight: 700; }
+.docs-sidebar a:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 7%, transparent); }
+.docs-sidebar a.is-active { color: var(--accent-text); background: color-mix(in srgb, var(--color-burnt) 11%, var(--canvas)); border-left-color: var(--color-burnt); font-weight: 700; }
 .docs-main { min-width: 0; max-width: 72ch; }
 .docs-breadcrumbs { display: flex; align-items: center; gap: .6rem; font-size: .8rem; color: color-mix(in srgb, var(--fg) 68%, transparent); margin-bottom: 1.2rem; }
 .docs-breadcrumbs a { text-decoration: underline; text-underline-offset: .25rem; }
 .docs-hero-card {
   border-radius: 1.5rem;
   border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  border-top: 2px solid color-mix(in srgb, var(--color-burnt) 65%, transparent);
   background: var(--surface);
   padding: 1.75rem 1.85rem;
   margin-bottom: .5rem;
+  box-shadow: 0 18px 44px -32px rgba(17, 17, 17, 0.24);
 }
 .docs-intro h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.1rem, 3.8vw, 3.25rem); line-height: 1.1; letter-spacing: -.03em; margin: 0 0 1rem; }
 .docs-intro > p { font-size: 1.02rem; color: color-mix(in srgb, var(--fg) 78%, transparent); margin: 0 0 1.25rem; }
@@ -124,7 +128,7 @@ body.docs-page {
 .docs-jump-pill {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   padding: .35rem .85rem;
   border-radius: .75rem;
   border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
@@ -188,7 +192,8 @@ body.docs-page {
 @media (pointer: coarse) {
   .docs-breadcrumbs a,
   .docs-source-list a,
-  .docs-links a {
+  .docs-links a,
+  .docs-code-copy {
     min-height: 44px;
     display: inline-flex;
     align-items: center;
