@@ -22,7 +22,6 @@ export const localeId: Translation = {
     switchToDark: "Beralih ke mode gelap",
   },
   hero: {
-    badge: "LivelyDesk · Windows 10/11 & Android · Native Rust",
     titlePart1: "Wallpaper bergerak, taskbar bening,",
     titlePart2: "musik native Rust.",
     subtitle: "Aplikasi berbasis Rust tanpa Chromium maupun Electron. WallpaperLive memutar wallpaper bergerak 4K, TransparentBar membersihkan taskbar Windows, dan Ferric mendukung login serta sinkronisasi library Spotify di Windows Desktop dan Android.",

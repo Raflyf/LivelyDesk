@@ -108,11 +108,6 @@ export const Hero: React.FC<HeroProps> = ({ t, releases, lang, onSelectShowcaseT
 
           {/* Left Column: Clear Product Statement & Direct Actions */}
           <div className="lg:col-span-7 text-center lg:text-left space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-fg/12 text-xs font-mono text-fg/85">
-              <span className="hero-status-dot h-2 w-2 rounded-full bg-burnt shrink-0" aria-hidden="true" />
-              <span>{t.hero.badge}</span>
-            </div>
-
             <h1 className="hero-headline-rise font-display text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] font-extrabold tracking-tight text-fg leading-[1.03]">
               <span className="block">{t.hero.titlePart1}</span>
               <span className="block text-burnt italic font-normal">

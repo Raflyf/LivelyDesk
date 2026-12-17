@@ -22,7 +22,6 @@ export const localeEn: Translation = {
     switchToDark: "Switch to dark mode",
   },
   hero: {
-    badge: "LivelyDesk · Windows 10/11 & Android · Native Rust",
     titlePart1: "Live wallpapers, clear taskbars,",
     titlePart2: "native Hi-Fi audio.",
     subtitle: "Apps built in Rust without Chromium or Electron. WallpaperLive plays 4K live wallpapers, TransparentBar clears the Windows taskbar, and Ferric lets you sign in and sync your Spotify library across Windows Desktop and Android.",

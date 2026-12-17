@@ -194,15 +194,6 @@ h1, h2, h3, .font-display {
   animation: hero-headline-rise 680ms var(--motion-ease) backwards;
 }
 
-@keyframes status-dot-pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.25); opacity: .65; }
-}
-
-.hero-status-dot {
-  animation: status-dot-pulse 2.6s var(--motion-ease) infinite;
-}
-
 .pillar-cell {
   position: relative;
 }
@@ -401,7 +392,6 @@ h1, h2, h3, .font-display {
   .motion-swap-next,
   .motion-swap-prev,
   .hero-headline-rise,
-  .hero-status-dot,
   .lightbox-dialog[open] {
     animation: none;
   }
