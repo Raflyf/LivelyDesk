@@ -98,9 +98,9 @@ body.docs-page {
 :root[data-theme="light"] .docs-theme-track { background: color-mix(in srgb, var(--fg) 10%, transparent); }
 .docs-theme-thumb { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 9999px; background: var(--color-ink); color: var(--color-cream); display: flex; align-items: center; justify-content: center; transform: translateX(20px); transition: transform 160ms ease-out; }
 :root[data-theme="light"] .docs-theme-thumb { transform: translateX(0); }
-.docs-theme-thumb svg { width: 12px; height: 12px; }
-.docs-theme-light, :root[data-theme="light"] .docs-theme-dark { display: none; }
-:root[data-theme="light"] .docs-theme-light { display: block; }
+.docs-theme-thumb svg { width: 12px; height: 12px; flex-shrink: 0; }
+.docs-page .docs-theme-light, :root[data-theme="light"] .docs-page .docs-theme-dark { display: none; }
+:root[data-theme="light"] .docs-page .docs-theme-light { display: block; }
 .docs-layout { max-width: 76rem; padding: 3rem 1.25rem 5rem; margin: auto; display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: 3.5rem; align-items: start; }
 .docs-sidebar { position: sticky; top: 5.5rem; max-height: calc(100dvh - 6.5rem); overflow-y: auto; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--fg) 25%, transparent) transparent; padding: 1.1rem .95rem 1.25rem; border-radius: 1.15rem; border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); background: var(--surface); }
 .docs-contents summary { display: none; cursor: pointer; min-height: 44px; font-weight: 700; }
