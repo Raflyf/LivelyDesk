@@ -1,5 +1,5 @@
 {
-  "latestPublishedDate": "2026-12-04",
+  "latestPublishedDate": "2026-12-28",
   "WallpaperLive": {
     "version": "0.2.8",
     "tag": "v0.2.8",
@@ -19,21 +19,21 @@
     "portableSizeMb": "0.6 MB"
   },
   "Ferric": {
-    "version": "0.1.4",
-    "tag": "v0.1.4",
-    "publishedAt": "2026-12-02T06:36:07Z",
-    "installerName": "ferricsetup-v0.1.4.msi",
-    "installerSizeMb": "8.7 MB",
-    "portableName": "Ferric-v0.1.4-windows-x86_64.zip",
-    "portableSizeMb": "10.8 MB"
+    "version": "0.1.5",
+    "tag": "v0.1.5",
+    "publishedAt": "2026-12-28T12:49:01Z",
+    "installerName": "ferricsetup-v0.1.5.msi",
+    "installerSizeMb": "7.8 MB",
+    "portableName": "Ferric-v0.1.5-windows-x86_64.zip",
+    "portableSizeMb": "9.6 MB"
   },
   "FerricAndroid": {
-    "version": "0.1.4",
-    "tag": "v0.1.4",
-    "publishedAt": "2026-12-02T06:36:07Z",
-    "installerName": "ferric-v0.1.4-android-arm64-v8a.apk",
-    "installerSizeMb": "29.5 MB",
-    "portableName": "ferric-v0.1.4-android-universal.apk",
-    "portableSizeMb": "67.4 MB"
+    "version": "0.1.5",
+    "tag": "v0.1.5",
+    "publishedAt": "2026-12-28T12:49:01Z",
+    "installerName": "ferric-v0.1.5-android-arm64-v8a.apk",
+    "installerSizeMb": "18.0 MB",
+    "portableName": "ferric-v0.1.5-android-universal.apk",
+    "portableSizeMb": "46.2 MB"
   }
 }
