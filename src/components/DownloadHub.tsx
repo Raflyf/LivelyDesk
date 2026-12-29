@@ -531,7 +531,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
               {t.download.tbPolicyLink}
             </a>
             <a
-              href="https://github.com/Raflyf/Ferric#code-signing-policy"
+              href="https://github.com/Raflyf/Ferric#privacy--signing-notes"
               target="_blank"
               rel="noopener noreferrer"
               className="min-h-11 sm:min-h-0 pointer-coarse:min-h-11 inline-flex items-center text-accent-text underline underline-offset-2"
@@ -594,7 +594,7 @@ export const DownloadHub: React.FC<DownloadHubProps> = ({ t, releases, lang }) =
               {t.download.tbPrivacyLink}
             </a>
             <a
-              href="https://github.com/Raflyf/Ferric#privacy-policy"
+              href="https://github.com/Raflyf/Ferric#privacy--signing-notes"
               target="_blank"
               rel="noopener noreferrer"
               className="min-h-11 sm:min-h-0 pointer-coarse:min-h-11 inline-flex items-center text-accent-text underline underline-offset-2"

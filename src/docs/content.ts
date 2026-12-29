@@ -27,7 +27,7 @@ export interface DocContent {
 export const docs: Record<'en' | 'id', DocContent> = {
   "en": {
     "title": "LivelyDesk user guide",
-    "summary": "Install WallpaperLive, TransparentBar, Ferric Desktop, and Ferric Android, manage local media, taskbar transparency, 64-bit Hi-Fi audio, Share Studio, TOFU Connect, updates, and troubleshooting.",
+    "summary": "Install WallpaperLive, TransparentBar, Ferric Desktop, and Ferric Android, manage local media, Clear/Blur/Acrylic taskbars, Crystal Liquid Glass, Ferric Social & Recap, 3D Share Studio, TOFU Connect, updates, and troubleshooting.",
     "groups": {
       "start": "Before you start",
       "wallpaperlive": "WallpaperLive",
@@ -44,7 +44,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
         "blocks": [
           {
             "kind": "p",
-            "text": "WallpaperLive plays local videos, GIFs, and images as Windows desktop wallpapers. TransparentBar removes the taskbar background while leaving Windows icons and controls in place. Ferric (Windows) and Ferric Android share a pure-Rust 64-bit audio core for local lossless folders, two-way Spotify (Free & Premium) and YouTube Music sync, OpenSubsonic/Navidrome, synchronized lyrics, Share Studio exports, and E2EE Ferric Connect handoff. This LivelyDesk guide covers all four releases."
+            "text": "WallpaperLive plays local videos, GIFs, and images as Windows desktop wallpapers. TransparentBar removes the taskbar background or switches it to optional native Blur or theme-tinted Acrylic glass while leaving Windows icons and controls in place. Ferric (Windows) and Ferric Android share a pure-Rust 64-bit audio core for local lossless folders, two-way Spotify (Free & Premium) and YouTube Music sync, OpenSubsonic/Navidrome, Crystal Liquid Glass & custom photo backdrops, Ferric Social & Jam, Year in Sound Recap, 3D Share Studio, and E2EE Ferric Connect handoff. This LivelyDesk guide covers all four releases."
           },
           {
             "kind": "p",
@@ -181,7 +181,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
         "blocks": [
           {
             "kind": "p",
-            "text": "Library supports up to 4096 entries and shows nine thumbnails per page. Opening the panel runs a lightweight rate-limited sync across watched Add folder roots to discover newly added files and prune deleted entries on mounted drives cleanly. Search filenames without case sensitivity within the current folder filter, sort by newest imported, A-Z, or Z-A, and browse with Space or Left/Right Arrow keys."
+            "text": "Library supports up to 4096 entries and shows nine thumbnails per page. Add wallpaper accepts multi-file selection, drag-and-drop accepts multiple files or folders, and opening the panel runs a lightweight rate-limited sync across watched Add folder roots to discover newly added files and prune deleted entries on mounted drives cleanly while remembering excluded items removed from tracked folders. Search filenames without case sensitivity within the current folder filter, sort by newest imported, A-Z, or Z-A, see per-display badges when monitors run distinct wallpapers, and browse with Space, Left/Right Arrow, or Delete keys."
           },
           {
             "kind": "table",
@@ -234,7 +234,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
           },
           {
             "kind": "p",
-            "text": "Upgrades from settings versions 1-3 retain the saved monitor assignment, or use the primary display if no monitor name was saved. Migration does not enable All displays. Settings version 4 stores per-monitor assignments."
+            "text": "New installations and non-pinned single-display configs default to All displays so wallpapers automatically extend onto newly connected external monitors or projectors while preserving explicit per-display assignments. Soft-paused states (maximized/fullscreen/battery) do not block multi-monitor extend recovery, and disconnecting a display cleans up stale assignments automatically."
           }
         ]
       },
@@ -435,7 +435,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
           },
           {
             "kind": "p",
-            "text": "Keep the portable executable and its versioned bridge DLL together. Opening the application again opens the existing instance's menu. Tray labels are English, support keyboard navigation, and follow the Windows light or dark theme."
+            "text": "Keep the portable executable and its build-specific bridge DLL (transparentbar_bridge-<version>-<commit>.dll) together. Opening the application again opens the existing instance's menu. Tray labels are English, support keyboard navigation, show theme-aware hover descriptions for every item inside the active monitor work area, and follow the Windows light or dark theme."
           },
           {
             "kind": "note",
@@ -447,7 +447,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
       {
         "id": "transparentbar-connector",
         "group": "transparentbar",
-        "title": "Configure Solid on maximize, Pause, and connector",
+        "title": "Configure glass modes, Solid on maximize, Pause, and connector",
         "blocks": [
           {
             "kind": "table",
@@ -457,31 +457,43 @@ export const docs: Record<'en' | 'id', DocContent> = {
             ],
             "rows": [
               [
+                "Transparent background",
+                "Clear taskbar background without blur or tint (default; works even when Windows Transparency effects are turned off)."
+              ],
+              [
+                "Blur background",
+                "Pure untinted blurred-glass taskbar background (TintOpacity = 0, TintLuminosityOpacity = 0 on Windows 11 XAML; native accent blur on Windows 10). Requires Windows Transparency effects enabled."
+              ],
+              [
+                "Acrylic background & Acrylic opacity",
+                "Theme-tinted frosted glass (#202020 dark / #f2f2f2 light + automatic Windows luminosity) with Acrylic opacity cycling 20%, 40%, 60%, 80% (default 60%; ignored by Transparent and Blur). Requires Windows Transparency effects enabled."
+              ],
+              [
                 "Pause transparency",
                 "Temporarily returns all taskbars to solid Windows appearance and stops connector timers and window hooks without exiting."
               ],
               [
                 "Solid on maximized window",
-                "Independently restores the normal solid taskbar per monitor whenever that display shows a visible maximized app window, hiding its connector while keeping other monitors transparent."
+                "Uses live per-window monitor tracking across Extend and Mirror/Duplicate changes to restore the normal solid taskbar per monitor whenever a maximized window is visible (takes priority over Blur/Acrylic and hides the connector there)."
               ],
               [
                 "Taskbar connector",
-                "Turns the soft gradient strip along the visible bottom edge of a maximized window on or off."
+                "Turns the soft gradient strip along the visible bottom edge of a maximized window on or off (pauses automatically while Blur or Acrylic is active)."
               ],
               [
                 "Dynamic Menu IPC",
-                "Shares live tray items and toggle states over a protected per-user Named Pipe (\\\\.\\pipe\\Raflyf.TransparentBar.Menu.v1) for companion apps like WallpaperLive."
+                "Shares live tray items and toggle states (including glass modes and opacity) over a protected per-user Named Pipe (\\\\.\\pipe\\Raflyf.TransparentBar.Menu.v1) for companion apps like WallpaperLive."
               ]
             ]
           },
           {
             "kind": "p",
-            "text": "When active, the connector follows a thin visible band at the bottom edge of a maximized window, sampling at 16 ms while active, 64 ms when settled, and 250 ms when static with raw-frame change skipping. It samples four rows and smooths nearby columns; sampled pixels stay strictly in memory."
+            "text": "When active, the connector follows a thin four-pixel visible band at the bottom edge of a maximized window, sampling at 16 ms while active, 64 ms when settled, and 250 ms when static with raw-frame change skipping. Sampled pixels stay strictly in memory. Hovering any tray item displays a short description popup (including the Transparency effects reminder on Blur and Acrylic)."
           },
           {
             "kind": "note",
-            "title": "Supported placement",
-            "text": "Primary and secondary taskbars must be bottom-docked with auto-hide off. Fullscreen windows, solid maximized monitors, and unsupported placements hide the connector. Monitor DPI controls sizing; height is capped at 55% of a thin taskbar and width at 1920 px."
+            "title": "Supported placement & glass requirement",
+            "text": "Primary and secondary taskbars must be bottom-docked with auto-hide off. Fullscreen windows, Show Desktop, Blur/Acrylic modes, solid maximized monitors, and unsupported placements hide the connector. Monitor DPI controls sizing; height is capped at 55% of a thin taskbar and width up to 8192 px. For Blur and Acrylic, turn on Settings > Personalization > Colors > Transparency effects (when off or disabled by Battery saver, Windows renders a solid non-blurred taskbar)."
           },
           {
             "kind": "p",
@@ -500,13 +512,13 @@ export const docs: Record<'en' | 'id', DocContent> = {
           },
           {
             "kind": "p",
-            "text": "Check updates at launch toggles automatic startup checks against GitHub Releases. Check for updates starts a manual check; Update available opens the latest release page. About / license shows version and license information, and Buy me a coffee opens only when selected."
+            "text": "Check updates at launch toggles automatic startup checks against GitHub Releases. Clicking Check for updates, Update available, or an update balloon offers two choices: Download and install directly (downloads the official MSI over hardened WinHTTP TLS 1.2/1.3 with GitHub host allowlisting and OLE MSI header validation, then launches Setup) or View on GitHub in your browser. About / license shows version and license information, and Buy me a coffee opens only when selected."
           },
           {
             "kind": "ol",
             "items": [
               "Choose Exit to restore the saved taskbar appearance before closing or removing the app.",
-              `For an MSI installer update, run the new MSI (${releaseManifest.TransparentBar.installerName}). It closes the running instance, restores its saved appearance, preserves the loaded versioned bridge DLL so Explorer never restarts, and sweeps older unlocked bridge DLLs on next launch.`,
+              `For an MSI installer update, run the new MSI (${releaseManifest.TransparentBar.installerName}). It automatically closes the running instance before InstallValidate (restoring the saved appearance first), ships a unique build-specific bridge DLL so Explorer never restarts, forces replacement of stale equal-version files, and sweeps older unlocked bridge DLLs on next launch.`,
               "For an installed package, use its standard uninstall entry when removing it. Keep portable package files together while still in use."
             ]
           },
@@ -572,7 +584,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
             "rows": [
               [
                 "Two-way Spotify sync & unified libraries",
-                "Sign in directly with Spotify (Free or Premium, no API key needed) or YouTube Music under Settings > Accounts to sync and mirror Liked Songs, playlists (+ Create, Save Playlist, Save Queue, rename/delete, deduplicate, Sync to Account), and Recommended Stations alongside local FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, and AIFF folders, OpenSubsonic/Navidrome (with Disconnect), Refresh Up Next, Playlist Detail Sort/Deduplicate, and .m3u/.csv or URL import."
+                "Sign in directly with Spotify (Free or Premium, no API key needed, with silent token renewal) or YouTube Music under Settings > Accounts to sync and mirror Liked Songs, playlists (+ Create, Save Playlist, Save Queue, rename/delete, deduplicate, Sync to Account), and habit-weighted Radio with strict studio track matching alongside local FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, and AIFF folders (normalized album/artist grouping), OpenSubsonic/Navidrome, audio quality switcher, Refresh Up Next, Playlist Detail Sort/Deduplicate, and .m3u/.csv or URL import."
               ],
               [
                 "WASAPI output switcher & queue tools",
@@ -587,8 +599,8 @@ export const docs: Record<'en' | 'id', DocContent> = {
                 "64-bit DirectForm1<f64> biquad equalizer (FerricEqGraph) integrated into Native Acrylic with 24 built-in AutoEq headphone profiles, preamp trim, and Equalizer APO .txt import/export."
               ],
               [
-                "Synced Lyrics & HD artwork",
-                "4-stage waterfall (local .lrc sidecar, embedded tags, LRCLIB, Lyrics.ovh), timing offset (-0.5s / +0.5s), ambient aurora Fullscreen Lyrics with live signal path telemetry and Like heart feedback, 3 background cover workers upgrading artwork to w600 HD, and optional docked HD music video clips."
+                "Synced Lyrics & 1080p HD Video",
+                "4-stage waterfall (local .lrc sidecar, embedded tags, LRCLIB, Lyrics.ovh), timing offset (-0.5s / +0.5s), ambient Fullscreen Lyrics with live signal path telemetry, waveform visualizer, seasonal particles, and Cover/Video/Copy/Radio controls, 3 background cover workers upgrading artwork to w600 HD, and default 1080p docked music video clips."
               ],
               [
                 "Keyboard shortcuts & Powerbar",
@@ -605,11 +617,11 @@ export const docs: Record<'en' | 'id', DocContent> = {
       {
         "id": "ferric-appearance",
         "group": "ferric",
-        "title": "Customize themes, Acrylic EQ, Discord RPC, and Ferric Connect",
+        "title": "Customize Liquid Glass, backdrops, Social, Recap, and Ferric Connect",
         "blocks": [
           {
             "kind": "p",
-            "text": "Open Settings > Appearance to switch between AMOLED Black (default), Native Acrylic, Obsidian Studio, and Warm Cream Light. The 10-band FerricEqGraph blends seamlessly with Native Acrylic and adaptive artwork tinting. Tune glass opacity and tint with the GPU HSV picker, enable Adaptive Artwork Accent or Adaptive Acrylic Tint calibrated for WCAG AA contrast, or import/export .ferric-theme.json presets."
+            "text": "Open Settings > Appearance to enable iOS 26-style pure achromatic full-dome Liquid Glass on DirectX 11, set a Custom Background Photo with live zoom/pan/dim/blur framing, pick from 7 native-VSync Seasonal Ambient Effects (Snowfall, Sakura Petals, Autumn Maple, Shooting Stars, Fireflies, Gentle Rain, Soft Bokeh) with interactive UI ledge accumulation and cursor scatter, or switch between AMOLED Black (default), Native Acrylic, Obsidian Studio, and Warm Cream Light (.ferric-theme.json import/export supported)."
           },
           {
             "kind": "table",
@@ -618,6 +630,14 @@ export const docs: Record<'en' | 'id', DocContent> = {
               "What to know"
             ],
             "rows": [
+              [
+                "Ferric Social, Blend & Jam",
+                "Public @handle profiles & Spotify social lookup, live Friend Activity (Listening Now) with 1-tap Play Along, DMs & group chats with Song Drops, Ferric Blend taste mixes, and synchronized Ferric Jam rooms."
+              ],
+              [
+                "Year in Sound (Annual Recap)",
+                "Cinematic multi-slide listening recap with Top Song Quiz, monthly listening charts, Sound Eras, Wrapped Club, Streaks, cross-device cloud / Connect / portable JSON history sync, and 1080x1920 PNG Recap Poster export."
+              ],
               [
                 "Windows SMTC",
                 "Publishes album cover artwork, live timeline position, and seek support for Windows Quick Settings, Nusa Pro, NotchPixel, and ModernFlyouts."
@@ -689,7 +709,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
               ],
               [
                 `Universal APK (${releaseManifest.FerricAndroid.portableName})`,
-                `Broad compatibility build (${releaseManifest.FerricAndroid.portableSizeMb}) bundling arm64-v8a, armeabi-v7a, and x86_64.`
+                `Broad compatibility 4-ABI build (${releaseManifest.FerricAndroid.portableSizeMb}) bundling arm64-v8a, armeabi-v7a, x86_64, and x86.`
               ],
               [
                 "SHA-256 manifest (SHA256SUMS.txt)",
@@ -711,7 +731,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
       {
         "id": "ferric-android-features",
         "group": "ferric-android",
-        "title": "Use Liquid Glass, Oboe 64-bit audio, Share Studio, and widgets",
+        "title": "Use Liquid Glass, Social & Recap, 3D Share Studio, and Oboe 64-bit audio",
         "blocks": [
           {
             "kind": "table",
@@ -721,24 +741,24 @@ export const docs: Record<'en' | 'id', DocContent> = {
             ],
             "rows": [
               [
-                "You Hub, HD covers & Queue",
-                "Browse YouTube Music Home/Search/Smart Radio, sync Spotify (Free & Premium) and OpenSubsonic two-way, inspect w120-w1200 HD covers (4:3 crop), keep Queue played history + Refresh Up Next, and download tracks offline straight from the Full Player."
+                "You Hub, Social, Jam & Year in Sound",
+                "Browse YouTube Music Home/Search/Smart Radio with strict studio track matching and permanent HTTP 403 fixes, sync Spotify (Free & Premium, silent token renewal) & OpenSubsonic two-way, switch Audio/1080p Video, join Ferric Social & synchronized Jam rooms, and explore Year in Sound Annual Recap (Top Song Quiz, charts, 1080x1920 PNG Recap Poster)."
               ],
               [
                 "64-bit Oboe DSP & Studio Equalizer",
-                "Shared Rust audio core (ferric_mobile_ffi) outputting over Google Oboe (AAudio / OpenSL ES, SampleRateConversionQuality::Best) and AndroidX Media3 with 64-bit DirectForm1<f64> 10-band EQ, 24 AutoEq profiles, 256-tap Blackman-Harris sinc resampling, TPDF dither, stereo peak limiting, and opt-in ReplayGain."
+                "Shared Rust audio core (ferric_mobile_ffi) outputting over Google Oboe (AAudio / OpenSL ES, SampleRateConversionQuality::Best) and AndroidX Media3 with 64-bit DirectForm1<f64> 10-band EQ curve plot, 24 AutoEq profiles, stutter-free 0.75x-1.5x speed control, clean headset/Bluetooth unplug pause, 256-tap sinc resampling, TPDF dither, stereo peak limiting, and opt-in ReplayGain."
               ],
               [
-                "AGSL Liquid Glass & Themes",
-                "API-gated single-pass AGSL RenderEffect convex lens refraction on Android 13+ with automatic LegacyFrostBlur frosted fallback on Android 9-12, four complete themes, and WCAG AA+ (>= 5.2:1) cover accents."
+                "Crystal Liquid Glass, Backdrops & 7 Seasonal FX",
+                "1:1 GPU pre-blur + zero-FBO AGSL full-dome Liquid Glass refraction on Android 13+ (with automatic LegacyFrostBlur fallback on Android 9-12), Custom Background Photos (live zoom/pan/dim/blur), and 7 steady 120 FPS ambient effects (Snowfall, Sakura, Maple, Shooting Stars, Fireflies, Rain, Bokeh) with ledge accumulation and tap scatter."
               ],
               [
-                "Share Studio (Photo, Video, Poster)",
-                "Create crystal PNG cards, beat-synced 10s-60s H.264/AAC MP4 lyric videos (9:16 & 1:1 with live preview & 64-bar waveform scrubber), and multi-card 3D Posters with adjustable 65%-105% Card Size, Custom BG, 6 ML Kit Behind-Subject cutout styles, and 9 vector effects (Stars, Hearts, Embers, Bokeh, Leaks, Prism, Grain, Beams, Confetti)."
+                "3D Share Studio (Photo, Video, Poster)",
+                "3D horizontal/vertical perspective card tilt with pixel-accurate RenderNode Liquid Glass preview-to-export parity, 65%-105% Card Size, beat-synced 10s-60s H.264/AAC MP4 lyric videos (9:16 & 1:1 with live audio & 64-bar scrubber), 8 responsive multi-card Poster templates (1-5 cards), multi-stage ML Kit Behind-Subject depth layering, and 9 editorial frame overlays."
               ],
               [
-                "Three Home Screen Widgets",
-                "Add Ferric Strip (4x1), Ferric Cover (2x2), or Ferric Glass (4x2) styled as Glass, Clear glass, Dark, Light, or Cover colour with launcher-native Chronometer ticking and live Windows Connect progress sync."
+                "Three Reconfigurable Home Widgets",
+                "Add Ferric Strip (4x1), Ferric Cover (2x2), or Ferric Glass (4x2) styled as Glass, Clear glass, Dark, Light, or Cover colour with persistent last-played continuity, launcher-native Chronometer ticking, and live Windows Connect progress sync."
               ]
             ]
           }
@@ -798,12 +818,12 @@ export const docs: Record<'en' | 'id', DocContent> = {
                 "Leave playback stopped. Do not run as administrator or disable Windows protections."
               ],
               [
-                "Transparency does not activate",
-                "Close competing taskbar tools, confirm Windows x64, and record the exact error."
+                "Transparency, Blur, or Acrylic does not activate",
+                "Close competing taskbar tools, confirm Windows x64, and for Blur or Acrylic confirm Settings > Personalization > Colors > Transparency effects is turned on (and not disabled by Battery saver). Transparent background still works without that setting."
               ],
               [
                 "Connector is missing",
-                "Check Taskbar connector, bottom docking, auto-hide off, and whether the window is maximized rather than fullscreen."
+                "Check Taskbar connector, bottom docking, auto-hide off, that Blur/Acrylic is not active (the connector pauses automatically in glass modes), and that the window is maximized rather than fullscreen."
               ],
               [
                 "Ferric lyrics missing or out of sync",
@@ -983,12 +1003,8 @@ export const docs: Record<'en' | 'id', DocContent> = {
                 "url": "https://github.com/Raflyf/TransparentBar#privacy-policy"
               },
               {
-                "label": "Ferric Code signing policy",
-                "url": "https://github.com/Raflyf/Ferric#code-signing-policy"
-              },
-              {
-                "label": "Ferric Privacy policy",
-                "url": "https://github.com/Raflyf/Ferric#privacy-policy"
+                "label": "Ferric Privacy & signing notes",
+                "url": "https://github.com/Raflyf/Ferric#privacy--signing-notes"
               }
             ]
           }
@@ -998,7 +1014,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
   },
   "id": {
     "title": "Panduan pengguna LivelyDesk",
-    "summary": "Pasang WallpaperLive, TransparentBar, Ferric Desktop, dan Ferric Android, kelola media lokal, tampilan taskbar, audio Hi-Fi 64-bit, Share Studio, TOFU Connect, pembaruan, dan penanganan masalah.",
+    "summary": "Pasang WallpaperLive, TransparentBar, Ferric Desktop, dan Ferric Android, kelola media lokal, taskbar Bening/Blur/Acrylic, Liquid Glass kristal, Ferric Social & Recap, Share Studio 3D, TOFU Connect, pembaruan, dan penanganan masalah.",
     "groups": {
       "start": "Sebelum memulai",
       "wallpaperlive": "WallpaperLive",
@@ -1015,7 +1031,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
         "blocks": [
           {
             "kind": "p",
-            "text": "WallpaperLive memutar video, GIF, dan gambar lokal sebagai wallpaper desktop Windows. TransparentBar menghilangkan latar taskbar tanpa memindahkan ikon dan kontrol Windows. Ferric (Windows) dan Ferric Android berbagi engine audio murni Rust 64-bit untuk folder lossless lokal, sinkronisasi dua arah Spotify (Free & Premium) dan YouTube Music, OpenSubsonic/Navidrome, lirik tersinkron, Share Studio, serta handoff E2EE Ferric Connect. Panduan LivelyDesk ini mencakup keempat rilis tersebut."
+            "text": "WallpaperLive memutar video, GIF, dan gambar lokal sebagai wallpaper desktop Windows. TransparentBar menghapus latar taskbar atau menggantinya dengan kaca Blur murni maupun Acrylic bertint tema tanpa memindahkan ikon Windows. Ferric (Windows) dan Ferric Android berbagi engine audio murni Rust 64-bit untuk folder lossless lokal, sinkronisasi dua arah Spotify (Free & Premium) dan YouTube Music, OpenSubsonic/Navidrome, Liquid Glass kristal & foto latar kustom, Ferric Social & Jam, Year in Sound Recap, Share Studio 3D, serta handoff E2EE Ferric Connect. Panduan LivelyDesk ini mencakup keempat rilis tersebut."
           },
           {
             "kind": "p",
@@ -1152,7 +1168,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
         "blocks": [
           {
             "kind": "p",
-            "text": "Library mendukung hingga 4096 entri dan menampilkan sembilan thumbnail per halaman. Membuka panel menjalankan sinkronisasi ringan terbatas laju untuk mendeteksi media baru pada folder Add folder dan membersihkan file terhapus di drive terpasang. Pencarian nama file peka filter folder aktif, mendukung urutan terbaru / A-Z / Z-A, serta navigasi Space dan panah kiri/kanan."
+            "text": "Library mendukung hingga 4096 entri dan menampilkan sembilan thumbnail per halaman. Add wallpaper menerima multi-pilih berkas, seret-dan-lepas menerima banyak berkas/folder sekaligus, dan membuka panel menjalankan sinkronisasi ringan terbatas laju untuk mendeteksi media baru pada folder Add folder serta membersihkan file terhapus sambil mengingat daftar pengecualian item yang Anda hapus dari folder terpantau. Cari nama file dalam filter folder aktif, urutkan terbaru / A-Z / Z-A, pantau lencana per layar, serta navigasikan dengan Space, panah kiri/kanan, atau tombol Delete."
           },
           {
             "kind": "table",
@@ -1205,7 +1221,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
           },
           {
             "kind": "p",
-            "text": "Pembaruan dari versi pengaturan 1-3 mempertahankan monitor yang tersimpan, atau memakai layar utama jika nama monitor belum tersimpan. Migrasi tidak mengaktifkan All displays. Versi pengaturan 4 menyimpan penetapan wallpaper per monitor."
+            "text": "Pemasangan baru dan konfigurasi satu layar yang belum dipin secara default memakai All displays agar wallpaper otomatis meluas ke monitor eksternal atau proyektor baru, sambil tetap menghormati penetapan per layar. Status jeda lunak (maximized/fullscreen/baterai) tidak menghalangi pemulihan tampilan saat layar diperluas, dan layar yang dicabut otomatis dibersihkan."
           }
         ]
       },
@@ -1406,7 +1422,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
           },
           {
             "kind": "p",
-            "text": "Simpan executable portable bersama bridge DLL berversinya. Membuka aplikasi lagi akan membuka menu instance yang sudah berjalan. Label tray memakai bahasa Inggris, mendukung navigasi keyboard, dan mengikuti tema terang atau gelap Windows."
+            "text": "Simpan executable portable bersama bridge DLL berversi build (transparentbar_bridge-<version>-<commit>.dll). Membuka aplikasi lagi akan membuka menu instance yang sudah berjalan. Label tray memakai bahasa Inggris, mendukung navigasi keyboard, menampilkan popup deskripsi saat hover sesuai tema Windows di dalam area kerja layar, dan mengikuti tema terang atau gelap Windows."
           },
           {
             "kind": "note",
@@ -1418,7 +1434,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
       {
         "id": "transparentbar-connector",
         "group": "transparentbar",
-        "title": "Atur Solid on maximize, Pause, dan konektor",
+        "title": "Atur mode kaca, Solid on maximize, Pause, dan konektor",
         "blocks": [
           {
             "kind": "table",
@@ -1428,31 +1444,43 @@ export const docs: Record<'en' | 'id', DocContent> = {
             ],
             "rows": [
               [
+                "Transparent background",
+                "Latar taskbar bening tanpa blur atau tint (default; tetap bekerja meski Transparency effects Windows dimatikan)."
+              ],
+              [
+                "Blur background",
+                "Latar kaca blur murni tanpa tint (TintOpacity = 0, TintLuminosityOpacity = 0 pada XAML Windows 11; blur accent native di Windows 10). Memerlukan Transparency effects Windows aktif."
+              ],
+              [
+                "Acrylic background & Acrylic opacity",
+                "Kaca buram bertint mengikuti tema (#202020 gelap / #f2f2f2 terang + lapisan luminositas Windows) dengan Acrylic opacity berputar 20%, 40%, 60%, 80% (bawaan 60%; diabaikan Transparent dan Blur). Memerlukan Transparency effects Windows aktif."
+              ],
+              [
                 "Pause transparency",
                 "Mengembalikan seluruh taskbar ke tampilan solid Windows sementara dan menghentikan timer/hook konektor tanpa keluar aplikasi."
               ],
               [
                 "Solid on maximized window",
-                "Mengembalikan taskbar solid secara terpisah per monitor saat monitor tersebut menampilkan jendela aplikasi maximized, sambil menyembunyikan konektornya."
+                "Memakai deteksi monitor langsung lintas perubahan Extend dan Mirror/Duplicate untuk mengembalikan taskbar solid per monitor saat jendela maximized aktif (diprioritaskan di atas Blur/Acrylic dan menyembunyikan konektor)."
               ],
               [
                 "Taskbar connector",
-                "Mengaktifkan atau menonaktifkan strip gradasi lembut pada tepi bawah jendela maximized."
+                "Mengaktifkan atau menonaktifkan strip gradasi lembut pada tepi bawah jendela maximized (otomatis dijeda selama Blur atau Acrylic aktif)."
               ],
               [
                 "Dynamic Menu IPC",
-                "Membagikan daftar menu tray real-time melalui Named Pipe per pengguna (\\\\.\\pipe\\Raflyf.TransparentBar.Menu.v1) ke aplikasi pendamping seperti WallpaperLive."
+                "Membagikan daftar menu tray real-time (termasuk mode kaca dan opasitas) melalui Named Pipe per pengguna (\\\\.\\pipe\\Raflyf.TransparentBar.Menu.v1) ke aplikasi pendamping seperti WallpaperLive."
               ]
             ]
           },
           {
             "kind": "p",
-            "text": "Saat aktif, konektor mengikuti pita tipis di tepi bawah jendela maximized dengan pengambilan sampel 16 ms saat aktif, 64 ms saat tenang, dan 250 ms saat statis disertai skip frame identik. Piksel sampel tetap berada di memori dan tidak disimpan atau diunggah."
+            "text": "Saat aktif, konektor mengikuti pita tipis empat piksel di tepi bawah jendela maximized dengan pengambilan sampel 16 ms saat aktif, 64 ms saat tenang, dan 250 ms saat statis disertai skip frame identik. Piksel sampel hanya berada di memori. Arahkan kursor ke item tray mana pun untuk melihat popup deskripsi singkat (termasuk pengingat Transparency effects pada Blur dan Acrylic)."
           },
           {
             "kind": "note",
-            "title": "Posisi yang didukung",
-            "text": "Taskbar utama dan sekunder harus berada di bawah dengan auto-hide nonaktif. Jendela fullscreen, monitor solid maximized, dan posisi tidak didukung menyembunyikan konektor. DPI monitor menentukan ukuran; tinggi dibatasi 55% dari taskbar tipis dan lebar hingga 1920 px."
+            "title": "Posisi yang didukung & syarat mode kaca",
+            "text": "Taskbar utama dan sekunder harus berada di bawah dengan auto-hide nonaktif. Jendela fullscreen, Show Desktop, mode Blur/Acrylic, monitor solid maximized, dan posisi tidak didukung menyembunyikan konektor. DPI monitor menentukan ukuran; tinggi dibatasi 55% dari taskbar tipis dan lebar hingga 8192 px. Untuk Blur dan Acrylic, aktifkan Settings > Personalization > Colors > Transparency effects (bila mati atau dinonaktifkan Battery saver, Windows menampilkan taskbar solid)."
           },
           {
             "kind": "p",
@@ -1471,13 +1499,13 @@ export const docs: Record<'en' | 'id', DocContent> = {
           },
           {
             "kind": "p",
-            "text": "Check updates at launch mengatur pemeriksaan pembaruan otomatis saat aplikasi dimulai. Check for updates memulai pemeriksaan manual; Update available membuka halaman rilis terbaru. About / license menampilkan versi serta lisensi, dan Buy me a coffee terbuka hanya saat dipilih."
+            "text": "Check updates at launch mengatur pemeriksaan pembaruan otomatis saat aplikasi dimulai. Mengklik Check for updates, Update available, atau notifikasi pembaruan menampilkan dialog dua pilihan: Download and install directly (mengunduh MSI resmi lewat WinHTTP TLS 1.2/1.3 dengan daftar putih host GitHub & validasi header OLE MSI, lalu menjalankan Setup) atau View on GitHub di browser. About / license menampilkan versi serta lisensi, dan Buy me a coffee terbuka hanya saat dipilih."
           },
           {
             "kind": "ol",
             "items": [
               "Pilih Exit untuk memulihkan tampilan taskbar yang tersimpan sebelum menutup atau menghapus aplikasi.",
-              `Untuk pembaruan melalui pemasang MSI, jalankan MSI baru (${releaseManifest.TransparentBar.installerName}). Pemasang menutup instance aktif, memulihkan tampilan tersimpan, mempertahankan DLL bridge berversi yang sedang dimuat agar Explorer tidak perlu restart, dan membersihkan DLL lama yang tidak terkunci saat aplikasi dimulai.`,
+              `Untuk pembaruan melalui pemasang MSI, jalankan MSI baru (${releaseManifest.TransparentBar.installerName}). Pemasang otomatis menutup instance berjalan sebelum InstallValidate (memulihkan tampilan tersimpan terlebih dulu), membawa DLL bridge unik per build agar Explorer tidak perlu restart, mengganti file versi sama yang usang, dan membersihkan DLL lama saat peluncuran berikutnya.`,
               "Untuk paket terpasang, gunakan entri uninstall standar saat menghapusnya. Tetap simpan file paket portable bersama selama masih digunakan."
             ]
           },
@@ -1543,7 +1571,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
             "rows": [
               [
                 "Sinkronisasi Spotify dua arah & pustaka terpadu",
-                "Login langsung memakai akun Spotify (Free maupun Premium, tanpa API key) atau YouTube Music di Settings > Accounts untuk menyinkronkan dua arah Liked Songs, playlist (+ Create, Save Playlist, Save Queue, ubah nama/hapus, deduplikasi, Sync to Account), dan Recommended Stations bersama folder lokal FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, dan AIFF, OpenSubsonic/Navidrome (dengan Disconnect), Refresh Up Next, Playlist Detail Sort/Deduplicate, serta impor URL publik atau .m3u/.csv."
+                "Login langsung memakai akun Spotify (Free maupun Premium, tanpa API key, dengan pembaruan token senyap) atau YouTube Music di Settings > Accounts untuk menyinkronkan dua arah Liked Songs, playlist (+ Create, Save Playlist, Save Queue, ubah nama/hapus, deduplikasi, Sync to Account), dan Radio berbobot kebiasaan dengan pencocokan trek studio ketat bersama folder lokal FLAC, MP3, AAC/M4A, ALAC, Ogg Vorbis, Opus, WAV, dan AIFF (pengelompokan album/artis ternormalisasi), OpenSubsonic/Navidrome, pemilih kualitas audio, Refresh Up Next, Playlist Detail Sort/Deduplicate, serta impor URL publik atau .m3u/.csv."
               ],
               [
                 "Pemilih output WASAPI & alat antrean",
@@ -1558,8 +1586,8 @@ export const docs: Record<'en' | 'id', DocContent> = {
                 "Equalizer biquad DirectForm1<f64> 64-bit (FerricEqGraph) yang menyatu dengan Native Acrylic beserta 24 profil headphone AutoEq bawaan, preamp trim, dan impor/ekspor Equalizer APO .txt."
               ],
               [
-                "Lirik tersinkron & sampul HD",
-                "Pencarian 4 tahap (.lrc lokal, tag tertanam, LRCLIB, Lyrics.ovh), geser waktu (-0.5s / +0.5s), Fullscreen Lyrics berlatar aurora dengan telemetri jalur sinyal dan ikon hati Like, 3 worker sampul beresolusi w600 HD, serta klip video musik HD opsional."
+                "Lirik tersinkron & Video HD 1080p",
+                "Pencarian 4 tahap (.lrc lokal, tag tertanam, LRCLIB, Lyrics.ovh), geser waktu (-0.5s / +0.5s), Fullscreen Lyrics dengan telemetri jalur sinyal real-time, visualizer gelombang, efek partikel musiman, dan kontrol Cover/Video/Copy/Radio, 3 worker sampul HD w600, serta klip video musik bawaan 1080p."
               ],
               [
                 "Pintasan keyboard & Powerbar",
@@ -1576,11 +1604,11 @@ export const docs: Record<'en' | 'id', DocContent> = {
       {
         "id": "ferric-appearance",
         "group": "ferric",
-        "title": "Sesuaikan tema, EQ Acrylic, Discord RPC, dan Ferric Connect",
+        "title": "Sesuaikan Liquid Glass, foto latar, Social, Recap, dan Ferric Connect",
         "blocks": [
           {
             "kind": "p",
-            "text": "Buka Settings > Appearance untuk beralih antara AMOLED Black (bawaan), Native Acrylic, Obsidian Studio, dan Warm Cream Light. Grafik EQ 10-band FerricEqGraph menyatu langsung dengan Native Acrylic dan tint sampul adaptif. Atur opasitas dan tint kaca melalui pemilih warna HSV GPU, aktifkan Adaptive Artwork Accent atau Adaptive Acrylic Tint yang menjaga kontras WCAG AA, atau impor/ekspor preset .ferric-theme.json."
+            "text": "Buka Settings > Appearance untuk mengaktifkan Liquid Glass kubah penuh akromatik bergaya iOS 26 di DirectX 11, memasang Foto Latar Kustom dengan kontrol zoom/geser/dim/blur langsung, memilih 7 Efek Partikel Musiman native-VSync (Snowfall, Sakura Petals, Autumn Maple, Shooting Stars, Fireflies, Gentle Rain, Soft Bokeh) dengan tumpukan interaktif di tepi UI dan sebaran kursor, atau beralih antara AMOLED Black (bawaan), Native Acrylic, Obsidian Studio, dan Warm Cream Light (mendukung impor/ekspor .ferric-theme.json)."
           },
           {
             "kind": "table",
@@ -1589,6 +1617,14 @@ export const docs: Record<'en' | 'id', DocContent> = {
               "Yang perlu diketahui"
             ],
             "rows": [
+              [
+                "Ferric Social, Blend & Jam",
+                "Profil @handle publik & pencarian sosial Spotify, Friend Activity real-time (Listening Now) dengan Play Along sekali klik, DM & grup chat dengan Song Drops, campuran selera Ferric Blend, dan ruang dengar bersama Ferric Jam."
+              ],
+              [
+                "Year in Sound (Recap Tahunan)",
+                "Kilas balik interaktif multi-slide dengan Top Song Quiz, grafik bulanan, Sound Eras, Wrapped Club, Streaks, sinkronisasi riwayat cloud / Connect / JSON portabel, serta ekspor Poster Recap PNG 1080x1920."
+              ],
               [
                 "Windows SMTC",
                 "Menampilkan sampul album, posisi timeline real-time, dan dukungan seek pada Quick Settings Windows, Nusa Pro, NotchPixel, dan ModernFlyouts."
@@ -1660,7 +1696,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
               ],
               [
                 `APK Universal (${releaseManifest.FerricAndroid.portableName})`,
-                `Build kompatibilitas luas (${releaseManifest.FerricAndroid.portableSizeMb}) yang memuat arm64-v8a, armeabi-v7a, dan x86_64.`
+                `Build kompatibilitas luas 4-ABI (${releaseManifest.FerricAndroid.portableSizeMb}) yang memuat arm64-v8a, armeabi-v7a, x86_64, dan x86.`
               ],
               [
                 "Manifes SHA-256 (SHA256SUMS.txt)",
@@ -1682,7 +1718,7 @@ export const docs: Record<'en' | 'id', DocContent> = {
       {
         "id": "ferric-android-features",
         "group": "ferric-android",
-        "title": "Gunakan Liquid Glass, audio Oboe 64-bit, Share Studio, dan widget",
+        "title": "Gunakan Liquid Glass, Social & Recap, Share Studio 3D, dan audio Oboe 64-bit",
         "blocks": [
           {
             "kind": "table",
@@ -1692,24 +1728,24 @@ export const docs: Record<'en' | 'id', DocContent> = {
             ],
             "rows": [
               [
-                "You Hub, sampul HD & Queue",
-                "Jelajahi YouTube Music Home/Search/Smart Radio, sinkronisasi dua arah Spotify (Free & Premium) serta OpenSubsonic, tampilkan sampul HD w120-w1200 (crop 4:3), simpan riwayat lagu di Queue + Refresh Up Next, dan unduh lagu offline langsung dari Full Player."
+                "You Hub, Social, Jam & Year in Sound",
+                "Jelajahi YouTube Music Home/Search/Smart Radio dengan pencocokan trek studio ketat dan perbaikan permanen HTTP 403, sinkronisasi dua arah Spotify (Free & Premium, pembaruan token senyap) & OpenSubsonic, sakelar Audio/Video 1080p, Ferric Social & ruang Jam sinkron, serta Year in Sound Annual Recap (Top Song Quiz, grafik bulanan, Poster Recap PNG 1080x1920)."
               ],
               [
                 "DSP Oboe 64-bit & Studio Equalizer",
-                "Core audio Rust bersama (ferric_mobile_ffi) lewat Google Oboe (AAudio / OpenSL ES, SampleRateConversionQuality::Best) dan AndroidX Media3 dengan EQ 10-band DirectForm1<f64> 64-bit, 24 profil AutoEq, resampling sinc 256-tap Blackman-Harris, dither TPDF, peak limiter stereo, dan ReplayGain opt-in."
+                "Core audio Rust bersama (ferric_mobile_ffi) lewat Google Oboe (AAudio / OpenSL ES, SampleRateConversionQuality::Best) dan AndroidX Media3 dengan EQ 10-band DirectForm1<f64> 64-bit + kurva respons real-time, 24 profil AutoEq, kontrol kecepatan 0.75x-1.5x bebas stutter, jeda bersih saat headset/Bluetooth dilepas, resampling sinc 256-tap, dither TPDF, peak limiter stereo, dan ReplayGain opt-in."
               ],
               [
-                "AGSL Liquid Glass & Tema",
-                "Efek refraksi lensa cembung AGSL RenderEffect satu pass di Android 13+ dengan fallback LegacyFrostBlur halus di Android 9-12, empat tema lengkap, dan aksen warna WCAG AA+ (>= 5.2:1)."
+                "Liquid Glass Kristal, Foto Latar & 7 Efek Musiman",
+                "Pre-blur GPU 1:1 + refraksi AGSL Liquid Glass kubah penuh zero-FBO di Android 13+ (fallback LegacyFrostBlur halus di Android 9-12), Foto Latar Kustom (zoom/pan/dim/blur langsung), serta 7 efek partikel 120 FPS (Snowfall, Sakura, Maple, Shooting Stars, Fireflies, Rain, Bokeh) dengan tumpukan tepi UI dan sebaran sentuhan."
               ],
               [
-                "Share Studio (Photo, Video, Poster)",
-                "Buat kartu Photo PNG kristal, video lirik H.264/AAC MP4 10-60 dtk (9:16 & 1:1 lengkap dengan pratinjau audio & scrubber 64-bar), serta Poster 3D 1-5 kartu dengan Card Size 65%-105%, Custom BG, 6 gaya cutout Behind-Subject ML Kit, dan 9 efek vektor (Stars, Hearts, Embers, Bokeh, Leaks, Prism, Grain, Beams, Confetti)."
+                "Share Studio 3D (Photo, Video, Poster)",
+                "Kemiringan perspektif 3D horizontal/vertikal dengan kesamaan pratinjau-ke-ekspor Liquid Glass RenderNode, Card Size 65%-105%, video lirik H.264/AAC MP4 10-60 dtk (9:16 & 1:1 dengan pratinjau audio & scrubber 64-bar), 8 templat Poster responsif (1-5 kartu), segmentasi Behind-Subject ML Kit bertahap, serta 9 frame overlay editorial."
               ],
               [
-                "Tiga Widget Layar Utama",
-                "Pasang Ferric Strip (4x1), Ferric Cover (2x2), atau Ferric Glass (4x2) bergaya Glass, Clear glass, Dark, Light, atau Cover colour lengkap dengan stopwatch Chronometer real-time dan sinkronisasi progres handoff Desktop."
+                "Tiga Widget Layar Utama Terkonfigurasi",
+                "Pasang Ferric Strip (4x1), Ferric Cover (2x2), atau Ferric Glass (4x2) bergaya Glass, Clear glass, Dark, Light, atau Cover colour dengan kontinuitas lagu terakhir, pewaktu Chronometer real-time, dan sinkronisasi progres handoff Desktop."
               ]
             ]
           }
@@ -1769,12 +1805,12 @@ export const docs: Record<'en' | 'id', DocContent> = {
                 "Biarkan pemutaran berhenti. Jangan naikkan hak akses aplikasi atau menonaktifkan perlindungan Windows."
               ],
               [
-                "Transparansi tidak aktif",
-                "Tutup alat taskbar lain, pastikan Windows x64, dan catat pesan kesalahan lengkap."
+                "Transparansi, Blur, atau Acrylic tidak aktif",
+                "Tutup alat taskbar lain, pastikan Windows x64, dan khusus Blur atau Acrylic pastikan Settings > Personalization > Colors > Transparency effects aktif (tidak dimatikan Battery saver). Mode Transparent background tetap berjalan tanpa pengaturan ini."
               ],
               [
                 "Konektor tidak terlihat",
-                "Periksa Taskbar connector, posisi taskbar bawah, auto-hide nonaktif, dan jendela maximized, bukan fullscreen."
+                "Periksa Taskbar connector, posisi taskbar bawah, auto-hide nonaktif, pastikan Blur/Acrylic sedang tidak aktif (konektor otomatis jeda di mode kaca), dan jendela dalam kondisi maximized, bukan fullscreen."
               ],
               [
                 "Lirik Ferric tidak muncul atau bergeser",
@@ -1954,12 +1990,8 @@ export const docs: Record<'en' | 'id', DocContent> = {
                 "url": "https://github.com/Raflyf/TransparentBar#privacy-policy"
               },
               {
-                "label": "Ferric Code signing policy",
-                "url": "https://github.com/Raflyf/Ferric#code-signing-policy"
-              },
-              {
-                "label": "Ferric Privacy policy",
-                "url": "https://github.com/Raflyf/Ferric#privacy-policy"
+                "label": "Catatan privasi & signing Ferric",
+                "url": "https://github.com/Raflyf/Ferric#privacy--signing-notes"
               }
             ]
           }

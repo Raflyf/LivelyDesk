@@ -3,6 +3,7 @@ import { setupVideoVisibility } from '../motion';
 import { pauseSmoothScroll, resumeSmoothScroll } from '../utils/scroll';
 import { Translation, type Language } from '../types/content';
 import type { SimulatorTabKey } from '../types/schema';
+import releaseManifest from '../release-manifest.json';
 import {
   Monitor,
   LayoutGrid,
@@ -52,15 +53,15 @@ const IMAGE_MEDIA_MAP: Record<Exclude<SimulatorTabKey, 'desktop'>, {
     repoLink: 'https://github.com/Raflyf/TransparentBar',
   },
   ferric: {
-    src: '/images/opt/ferric-home-1280-v3.webp',
-    srcSet: '/images/opt/ferric-home-640-v3.webp 640w, /images/opt/ferric-home-1280-v3.webp 1024w',
-    width: 1024,
-    height: 558,
+    src: '/images/opt/ferric-home-1280-v4.webp',
+    srcSet: '/images/opt/ferric-home-640-v4.webp 640w, /images/opt/ferric-home-1280-v4.webp 1280w',
+    width: 1280,
+    height: 696,
     repoLink: 'https://github.com/Raflyf/Ferric',
   },
   ferricAndroid: {
-    src: '/images/opt/ferric-android-overview-1280-v3.webp',
-    srcSet: '/images/opt/ferric-android-overview-640-v3.webp 640w, /images/opt/ferric-android-overview-1280-v3.webp 1280w',
+    src: '/images/opt/ferric-android-overview-1280-v4.webp',
+    srcSet: '/images/opt/ferric-android-overview-640-v4.webp 640w, /images/opt/ferric-android-overview-1280-v4.webp 1280w',
     width: 1280,
     height: 720,
     repoLink: 'https://github.com/Raflyf/Ferric/tree/main/apps/ferric-android',
@@ -284,7 +285,7 @@ export const DesktopSimulator: React.FC<SimulatorProps> = ({ t, activeTab, onSel
     library: '35.4 MB · H.264',
     taskbar: '0.2 MB · DWM',
     ferric: '13.3 MB · WASAPI',
-    ferricAndroid: '29.5 MB · Oboe AGSL',
+    ferricAndroid: `${releaseManifest.FerricAndroid.installerSizeMb} · Oboe AGSL`,
   };
   const runtimeChip = runtimeChipMap[activeTab];
   const swapClass = tabDir > 0 ? 'motion-swap-next' : 'motion-swap-prev';

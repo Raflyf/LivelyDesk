@@ -9,15 +9,15 @@ The website uses [resource-use-orange.png](<resource-use-orange.png>), copied fr
 
 These are v0.1.5 snapshots supplied on 8 November 2026: tray playback 20.3 MB / 0.5% CPU and auto-pause 4.5 MB / 0% CPU. Changing annotation color does not create a new benchmark or promote capture versions.
 
-## TransparentBar v0.2.7 assets (27 November 2026)
+## TransparentBar v0.2.7 / v0.3.0 assets (27 November 2026; OG refreshed 29 December 2026)
 
-Updated dark-mode desktop preview and Open Graph assets derived from TransparentBar `v0.2.7` ([desktop-preview.png](https://github.com/Raflyf/TransparentBar/blob/main/assets/desktop-preview.png), [resource-usage.png](https://github.com/Raflyf/TransparentBar/blob/main/assets/resource-usage.png) showing `0.2 MB` host memory, `0%` CPU, `0 MB/s` disk, `0 Mbps` network, excluding the Explorer bridge).
+Updated dark-mode desktop preview and Open Graph assets derived from TransparentBar's unmodified desktop capture ([desktop-preview.png](https://github.com/Raflyf/TransparentBar/blob/main/assets/desktop-preview.png), [resource-usage.png](https://github.com/Raflyf/TransparentBar/blob/main/assets/resource-usage.png) showing `0.2 MB` host memory, `0%` CPU, `0 MB/s` disk, `0 Mbps` network, excluding the Explorer bridge). `og-transparentbar-v3.jpg` updates the OG summary copy for `v0.3.0` Clear, Blur, and Acrylic modes while keeping the clean cropped desktop screenshot.
 
 | Web asset | Source | Size / Resolution | SHA256 |
 | --- | --- | --- | --- |
 | `opt/desktop-preview-1200-v3.webp` | `assets/desktop-preview.png` (`v0.2.7`) | 65.6 KB (1200x925) | `dd1e6ac01e3b203562c9de46af32c43bed05ec98959166134097346fe5075d31` |
 | `opt/desktop-preview-640-v3.webp` | `assets/desktop-preview.png` (`v0.2.7`) | 23.5 KB (640x493) | `ad5c1920c2f365e1a3c709aa36b7cc006c3dbadce2fdc36b5ca089521acc0886` |
-| `og-transparentbar-v2.jpg` | Composed OG card from `transparentbar.png` + cropped `desktop-preview.png` (`v0.2.7`) | 113.3 KB (1200x630) | `4ce53d8b8858fe7d93d5b08210c6d56bbfd650a67c4fd021b037780c04fd285c` |
+| `og-transparentbar-v3.jpg` | Composed OG card from `transparentbar.png` + cropped inner desktop screenshot from `desktop-preview.png` (`v0.3.0` copy) | 101.6 KB (1200x630) | `6fca20ce1387de9edca23c9cfbffc5c5ab1d708298345260877d3de6f9e1de42` |
 
 ## WallpaperLive v0.2.5 / v0.2.4 showcase assets (21 November 2026)
 
@@ -37,42 +37,42 @@ All newly added WallpaperLive showcase captures on the website are served exclus
 | `../video/wallpaperlive-showcase-v0.2.5-v2.webm` | Trimmed 34s VP9 + stereo Opus 64k WebM from `video wallpaperlive.mp4` (v0.2.5) | 3.56 MB (1280x720, 24fps) | `21b1f835b80564ba609d59fe4cd7f6ccffe2aa167be88c11aa7fdba0420ea0f1` |
 | `../video/wallpaperlive-showcase-v0.2.5-v2.mp4` | Trimmed 34s H.264 + stereo AAC 96k faststart MP4 from `video wallpaperlive.mp4` (v0.2.5) | 4.11 MB (1280x720, 24fps) | `30fb96e24c634e7469b4ae88e3af3043ca3c2a0839e2d8ef9dfa423603aa9196` |
 
-## Ferric v0.1.1 assets (27 November 2026)
+## Ferric v0.1.5 desktop showcase & retained v0.1.1 Task Manager assets (29 December 2026)
 
-Ferric product showcase, interactive gallery WebPs, icon WebPs, and social preview assets derived from the native `v0.1.1` captures ([ferric-home-v0.1.1.png](https://github.com/Raflyf/Ferric/blob/main/assets/screenshots/ferric-home-v0.1.1.png), [ferric-lyrics-v0.1.1.png](https://github.com/Raflyf/Ferric/blob/main/assets/screenshots/ferric-lyrics-v0.1.1.png), [ferric-taskmgr-lyrics-v0.1.1.jpg](https://github.com/Raflyf/Ferric/blob/main/assets/screenshots/ferric-taskmgr-lyrics-v0.1.1.jpg), [ferric-taskmgr-tray-v0.1.1.jpg](https://github.com/Raflyf/Ferric/blob/main/assets/screenshots/ferric-taskmgr-tray-v0.1.1.jpg)) and frameless `v0.1.1` product icon ([ferric.png](https://github.com/Raflyf/Ferric/blob/main/assets/brand/ferric.png)).
+Ferric Desktop primary workspace (`ferric-home-*-v4.webp`), Fullscreen Synced Lyrics (`ferric-lyrics-*-v2.webp`), and Open Graph card (`og-ferric-v6.jpg`) are derived from the author's unmodified `v0.1.5` Windows captures (custom photo backdrop, achromatic Liquid Glass, Snowfall FX, Recap/Social, and Fullscreen Synced Lyrics with signal path telemetry). Task Manager resource captures (`ferric-taskmgr-lyrics-*-v1.webp`, `ferric-taskmgr-tray-*-v1.webp`) retain the unmodified `v0.1.1` observations ([ferric-taskmgr-lyrics-v0.1.1.jpg](https://github.com/Raflyf/Ferric/blob/main/assets/screenshots/ferric-taskmgr-lyrics-v0.1.1.jpg), [ferric-taskmgr-tray-v0.1.1.jpg](https://github.com/Raflyf/Ferric/blob/main/assets/screenshots/ferric-taskmgr-tray-v0.1.1.jpg)), alongside the frameless product icon ([ferric.png](https://github.com/Raflyf/Ferric/blob/main/assets/brand/ferric.png)).
 
 | Web asset | Source | Size / Resolution | SHA256 |
 | --- | --- | --- | --- |
-| `opt/ferric-home-1280-v3.webp` | `assets/screenshots/ferric-home-v0.1.1.png` | 77.4 KB (1024x558) | `1b698de5676d2871f605c76b6b871cf7fb88ca6512809563d44e7e0716725f04` |
-| `opt/ferric-home-640-v3.webp` | `assets/screenshots/ferric-home-v0.1.1.png` | 38.3 KB (640x349) | `3cfb33b88d7b97b290486ccddf2f9f07b7209657afc6dbbb6d932cbbc28d1c4c` |
-| `opt/ferric-lyrics-1280-v1.webp` | `assets/screenshots/ferric-lyrics-v0.1.1.png` | 29.7 KB (1024x558) | `a4b5dd3e9f805971eaf1251eeadfc197848353b4fd3af913eedefdbe0d6fc4b6` |
-| `opt/ferric-lyrics-640-v1.webp` | `assets/screenshots/ferric-lyrics-v0.1.1.png` | 15.8 KB (640x349) | `298a355b1563d088ca0ecc44aa323516278fa3cbee36315e1268aa75478c8280` |
+| `opt/ferric-home-1280-v4.webp` | Author `v0.1.5` desktop workspace capture (Liquid Glass, custom backdrop, Snowfall FX, Lyrics sidebar) | 171.0 KB (1280x696) | `6023afe8b981948506f416a4e02c163a39df17a380aa64d1418729cba20d2cf2` |
+| `opt/ferric-home-640-v4.webp` | Author `v0.1.5` desktop workspace capture | 59.9 KB (640x348) | `231a0bde9b5139582d92173a9133fd7ef611c4e11126d974bab86175422be732` |
+| `opt/ferric-lyrics-1280-v2.webp` | Author `v0.1.5` Fullscreen Synced Lyrics capture (Snowfall FX, signal path, waveform visualizer) | 38.7 KB (1280x698) | `ba4190ff75506df2933e1bbdf609ed480d6123b51a8e01d01469cf23cea85b36` |
+| `opt/ferric-lyrics-640-v2.webp` | Author `v0.1.5` Fullscreen Synced Lyrics capture | 15.1 KB (640x349) | `f75ca9eaacc5497e341d37e825ce59a5a35d9009188317467d9a4db789d488dc` |
 | `opt/ferric-taskmgr-lyrics-1280-v1.webp` | `assets/screenshots/ferric-taskmgr-lyrics-v0.1.1.jpg` | 46.0 KB (1024x555) | `ce853a78d373160e06369c2e7f2800eb5154be194cc742227e221e033a03467b` |
 | `opt/ferric-taskmgr-lyrics-640-v1.webp` | `assets/screenshots/ferric-taskmgr-lyrics-v0.1.1.jpg` | 22.0 KB (640x347) | `c3508c1aee232be290d360ca5f6cbc45ab9db3a1f330d64f0efde886449591ff` |
 | `opt/ferric-taskmgr-tray-1280-v1.webp` | `assets/screenshots/ferric-taskmgr-tray-v0.1.1.jpg` | 37.1 KB (1024x551) | `ce9ae4e1550e4ce4a89f594270fac083f533e5e1af1c0e79b90479bbfeeb08b7` |
 | `opt/ferric-taskmgr-tray-640-v1.webp` | `assets/screenshots/ferric-taskmgr-tray-v0.1.1.jpg` | 18.4 KB (640x344) | `37f57f3c8398985f74bedc78cb6b84932103988b3d45339b694b277cd6b11ef7` |
-| `og-ferric-v5.jpg` | Composed OG card from `ferric.png`, `ferric-home-v0.1.1.png`, and `ferric-lyrics-v0.1.1.png` | 141.0 KB (1200x630) | `97161d8f2a7ce5e3708ed21fab0b827aae70c266e17a3a09e1fd0bb028ccdc7b` |
+| `og-ferric-v6.jpg` | Composed OG card from `ferric.png` + `v0.1.5` desktop workspace and Fullscreen Lyrics captures | 136.3 KB (1200x630) | `16a3ddb1ba3521ee12d9933ac55a2700f94dca45273f33aa259e45b12f224a42` |
 | `../icons/ferric-128-v2.webp` | `assets/brand/ferric.png` (`v0.1.1`) | 6.9 KB (128x128) | `33c1fdce0c2acd3b0bb458fa84ed078e238c456e4b1f7c88d922a0d18ceb1640` |
 | `../icons/ferric-256-v2.webp` | `assets/brand/ferric.png` (`v0.1.1`) | 17.0 KB (256x256) | `888609129bcab8f2c9abdf6cf5550916703f82da7dc8a2cc2afedf197772b62a` |
 
-## Ferric Android `v0.1.4` assets (2 December 2026)
+## Ferric Android `v0.1.5` assets (29 December 2026)
 
-Android product showcase WebPs and Open Graph card composed from unmodified official device screenshots (`android-home-v0.1.1.jpg`, `android-player-v0.1.1.jpg`, `android-share-studio-v0.1.1.jpg`, `android-you-v0.1.1.jpg`) in [Raflyf/Ferric](https://github.com/Raflyf/Ferric/tree/main/assets/screenshots).
-
-| Web asset | Source | Size / Resolution | SHA256 |
-| --- | --- | --- | --- |
-| `opt/ferric-android-overview-1280-v3.webp` | 3-screen showcase composite (`Home` + `Full Player` + `Share Studio`) | 93.6 KB (1280x720) | `59ccf0544b8008af4f26591a6a82fe500bf558f51b93c02fa93da527e4fc33ec` |
-| `opt/ferric-android-overview-640-v3.webp` | 3-screen showcase composite | 35.1 KB (640x360) | `bb00b9f492e13a80f32c04e7d2e8c2058788ce775c1b37b59cdfd3ec59dff089` |
-| `opt/ferric-android-home-1280-v3.webp` | `assets/screenshots/android-home-v0.1.1.jpg` | 71.0 KB (1280x720) | `10a9b972e87bd53ffa32749f7474b012b9105a0d57fab0f65dfebb099e3b8597` |
-| `opt/ferric-android-home-640-v3.webp` | `assets/screenshots/android-home-v0.1.1.jpg` | 25.8 KB (640x360) | `5b6555b0da0a51d30dd6c35af0de28ad1becac6aa28f7f2790751fdeaed6579b` |
-| `opt/ferric-android-share-1280-v3.webp` | `assets/screenshots/android-share-studio-v0.1.1.jpg` | 63.3 KB (1280x720) | `68b3a812c7bfe4db96eedd56e77254419616deda093010a6b21938db970db4e6` |
-| `opt/ferric-android-share-640-v3.webp` | `assets/screenshots/android-share-studio-v0.1.1.jpg` | 23.3 KB (640x360) | `d15da10832074d7e67047fcaf3109c4ed6420069241411932a9d74f5c10dfb32` |
-| `opt/ferric-android-you-1280-v3.webp` | `assets/screenshots/android-you-v0.1.1.jpg` | 61.6 KB (1280x720) | `7243a254737e96b8f405291a1bc68f8962d978bccd43aabce210de4ad4a43962` |
-| `opt/ferric-android-you-640-v3.webp` | `assets/screenshots/android-you-v0.1.1.jpg` | 22.2 KB (640x360) | `162f2434fb14ae102eeec25e2390626497c183508e099fadea15fbd98132789d` |
-| `og-ferric-android-v3.jpg` | Composed OG card from `ferric.png`, `android-home-v0.1.1.jpg`, and `android-share-studio-v0.1.1.jpg` | 153.4 KB (1200x630) | `5bfccda1b8ea17d4c18fcf7aa61183d395eca234d687a02de2b67d3d34165306` |
-
-## Suite Open Graph banner (2 December 2026)
+Android product showcase WebPs and Open Graph card composed from unmodified official `v0.1.5` device screenshots (`android-home-v0.1.5.jpg`, `android-player-v0.1.5.jpg`, `android-share-studio-v0.1.5.jpg`, `android-you-v0.1.5.jpg`) in [Raflyf/Ferric](https://github.com/Raflyf/Ferric/tree/main/assets/screenshots).
 
 | Web asset | Source | Size / Resolution | SHA256 |
 | --- | --- | --- | --- |
-| `og-livelydesk-v7.jpg` | Composed 4-app suite OG card covering `WallpaperLive v0.2.6`, `TransparentBar v0.2.7`, and `Ferric v0.1.4` (Windows Desktop + Android) | 167.8 KB (1200x630) | `567c594c408287ea798cbb2686c0c549f7af9e689d6687a1053e925ae28e1295` |
+| `opt/ferric-android-overview-1280-v4.webp` | 3-screen showcase composite (`Home` + `Player` + `Share Studio`, `v0.1.5`) | 85.0 KB (1280x720) | `3295e714c379172d39f917b82d6efc532edc5d3317af7583d208c32ed0573dee` |
+| `opt/ferric-android-overview-640-v4.webp` | 3-screen showcase composite (`v0.1.5`) | 31.5 KB (640x360) | `cf06539d68cacaa73fa9faf222e98bd80c8e6238565c127490b46339b2020063` |
+| `opt/ferric-android-home-1280-v4.webp` | `assets/screenshots/android-home-v0.1.5.jpg` | 76.5 KB (1280x720) | `2e277656ec7fc5db396f0489caebbd4aceec65500578074844b7a56f0513c362` |
+| `opt/ferric-android-home-640-v4.webp` | `assets/screenshots/android-home-v0.1.5.jpg` | 27.7 KB (640x360) | `f310c66ff3bb0096da5d3e3d307124a53f94b687a4c1be8010594d9c5d264f06` |
+| `opt/ferric-android-share-1280-v4.webp` | `assets/screenshots/android-share-studio-v0.1.5.jpg` | 58.0 KB (1280x720) | `77514e19896d859a189a4475611e8133d952f35750a1cea88a2655b5472a5c5d` |
+| `opt/ferric-android-share-640-v4.webp` | `assets/screenshots/android-share-studio-v0.1.5.jpg` | 22.6 KB (640x360) | `b28960acbbe9cf61fad9e0beeef2083260220a4d3720231e0c1fe7becb13f77e` |
+| `opt/ferric-android-you-1280-v4.webp` | `assets/screenshots/android-you-v0.1.5.jpg` | 68.1 KB (1280x720) | `4cc1004b43e85d5aafa997b12d66a61edb4fe5b10a83054f9b7339616c2033b9` |
+| `opt/ferric-android-you-640-v4.webp` | `assets/screenshots/android-you-v0.1.5.jpg` | 24.7 KB (640x360) | `fd28ea49c73ca21b9f237951dbda5ba6ded7d574ba231bbf9100ff96c949f5dc` |
+| `og-ferric-android-v4.jpg` | Composed OG card from `ferric.png`, `android-home-v0.1.5.jpg`, and `android-share-studio-v0.1.5.jpg` | 136.1 KB (1200x630) | `1dfc2f954543edaf3c061bd97d4f6cda4467cae225138939c3a7ed9eae3c865b` |
+
+## Suite Open Graph banner (29 December 2026)
+
+| Web asset | Source | Size / Resolution | SHA256 |
+| --- | --- | --- | --- |
+| `og-livelydesk-v8.jpg` | Composed 4-app suite OG card covering `WallpaperLive v0.2.8`, `TransparentBar v0.3.0`, and `Ferric v0.1.5` (Windows Desktop + Android) | 154.5 KB (1200x630) | `e9f9801c4d616bfebccd291e1a3fca1fd4af934df48d0822941ea6aca4575a80` |

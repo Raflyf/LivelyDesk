@@ -2,6 +2,7 @@ import { products, type ProductSlug } from './content.ts';
 import { escapeHtml, renderBlock, renderSiteHeader, renderSiteFooter } from '../docs/render.ts';
 import { docSources } from '../docs/content.ts';
 import { renderPageMetadata, siteOrigin, type PageLanguage } from '../seo.ts';
+import releaseManifest from '../release-manifest.json';
 
 interface GalleryShot {
   id: string;
@@ -19,23 +20,23 @@ function getFerricGallery(id: boolean): GalleryShot[] {
     return [
       {
         id: 'home',
-        label: 'Desktop & Spotify Sync',
+        label: 'Desktop & Liquid Glass',
         base: 'ferric-home',
-        version: 'v3',
-        width: 1024,
-        height: 558,
-        caption: 'Ruang kerja Ferric v0.1.1 dengan Windows 11 Native Acrylic, Adaptive Acrylic Tint, playlist Spotify tersinkron di sidebar, Quick Picks, Recommended Stations, Queue, dan bar pemutar bawah (1.0x, OPUS 144k).',
-        alt: 'Ruang kerja desktop Ferric v0.1.1 menampilkan Windows 11 Native Acrylic, playlist Spotify tersinkron, Quick Picks, Recommended Stations, panel antrean, dan bar pemutar bawah',
+        version: 'v4',
+        width: 1280,
+        height: 696,
+        caption: 'Ruang kerja Ferric v0.1.5 dengan latar foto kustom, pill & kartu Liquid Glass kristal, efek partikel Snowfall menumpuk di bar pemutar, tombol Recap & Social, playlist Spotify tersinkron, Quick Picks, Recommended Stations, serta sidebar Lirik real-time.',
+        alt: 'Ruang kerja desktop Ferric v0.1.5 menampilkan latar foto kustom, Liquid Glass, efek Snowfall, playlist Spotify tersinkron, Quick Picks, Recommended Stations, dan panel lirik tersinkron',
       },
       {
         id: 'lyrics',
-        label: 'Fullscreen Lyrics',
+        label: 'Fullscreen Lyrics (v0.1.5)',
         base: 'ferric-lyrics',
-        version: 'v1',
-        width: 1024,
-        height: 558,
-        caption: 'Fullscreen Synced Lyrics v0.1.1: latar aurora adaptif warna sampul, telemetri jalur sinyal real-time (OPUS 16b/44.1k -> 10.0s Bass-Swap Automix -> 10-Band EQ -> WASAPI 48.0 kHz), lirik LRCLIB tersinkron, dan kontrol geser waktu (-0.5s / +0.5s).',
-        alt: 'Tampilan Fullscreen Synced Lyrics Ferric v0.1.1 dengan jalur sinyal audio real-time, lirik tersinkron LRCLIB, visualizer, dan latar aurora adaptif',
+        version: 'v2',
+        width: 1280,
+        height: 698,
+        caption: 'Fullscreen Synced Lyrics v0.1.5: latar adaptif warna sampul dengan partikel Snowfall, telemetri jalur sinyal real-time (OPUS 16b/44.1k -> 10.0s Bass-Swap Automix -> 10-Band EQ -> WASAPI 48.0 kHz), visualizer gelombang, serta pill Liquid Glass (Cover, Video, -0.5s/+0.5s, Copy, Radio).',
+        alt: 'Tampilan Fullscreen Synced Lyrics Ferric v0.1.5 dengan partikel Snowfall, telemetri jalur sinyal audio, visualizer gelombang, dan lirik tersinkron',
       },
       {
         id: 'taskmgr-lyrics',
@@ -44,7 +45,7 @@ function getFerricGallery(id: boolean): GalleryShot[] {
         version: 'v1',
         width: 1024,
         height: 555,
-        caption: 'Task Manager Windows 11 berdampingan dengan Fullscreen Synced Lyrics + visualizer aktif pada Ferric v0.1.1: 51.6 MB memori, 2.8% CPU, 0 MB/s disk.',
+        caption: 'Task Manager Windows 11 berdampingan dengan Fullscreen Synced Lyrics + visualizer aktif pada tangkapan observasi Ferric v0.1.1: 51.6 MB memori, 2.8% CPU, 0 MB/s disk.',
         alt: 'Task Manager Windows 11 menampilkan Ferric v0.1.1 saat Fullscreen Synced Lyrics aktif di 51.6 MB memori dan 2.8% CPU',
       },
       {
@@ -54,7 +55,7 @@ function getFerricGallery(id: boolean): GalleryShot[] {
         version: 'v1',
         width: 1024,
         height: 551,
-        caption: 'Task Manager dan system tray Windows 11 saat Ferric v0.1.1 memutar lagu di latar belakang: 13.3 MB memori, 0.5% CPU, 0% GPU dengan pemangkasan working set otomatis.',
+        caption: 'Task Manager dan system tray Windows 11 saat Ferric memutar lagu di latar belakang (tangkapan observasi v0.1.1): 13.3 MB memori, 0.5% CPU, 0% GPU dengan pemangkasan working set otomatis.',
         alt: 'Task Manager dan system tray Windows 11 menampilkan Ferric v0.1.1 memutar di latar belakang pada 13.3 MB memori dan 0.5% CPU',
       },
     ];
@@ -62,23 +63,23 @@ function getFerricGallery(id: boolean): GalleryShot[] {
   return [
     {
       id: 'home',
-      label: 'Desktop & Spotify Sync',
+      label: 'Desktop & Liquid Glass',
       base: 'ferric-home',
-      version: 'v3',
-      width: 1024,
-      height: 558,
-      caption: 'Ferric v0.1.1 desktop workspace with Windows 11 Native Acrylic, Adaptive Acrylic Tint, synced Spotify playlists in the sidebar, Quick Picks, Recommended Stations, live Queue, and bottom player bar (1.0x, OPUS 144k).',
-      alt: 'Ferric v0.1.1 desktop workspace showing Windows 11 Native Acrylic, synced Spotify playlists, Quick Picks, Recommended Stations, Queue panel, and bottom player bar',
+      version: 'v4',
+      width: 1280,
+      height: 696,
+      caption: 'Ferric v0.1.5 desktop workspace with custom photo backdrop, achromatic Liquid Glass pills and cards, Snowfall ambient FX with player-bar accumulation, Recap & Social pills, synced Spotify playlists, Quick Picks, Recommended Stations, and live Lyrics sidebar.',
+      alt: 'Ferric v0.1.5 desktop workspace showing custom photo backdrop, Liquid Glass refraction, Snowfall FX, synced Spotify playlists, Quick Picks, Recommended Stations, and live Lyrics sidebar',
     },
     {
       id: 'lyrics',
-      label: 'Fullscreen Lyrics',
+      label: 'Fullscreen Lyrics (v0.1.5)',
       base: 'ferric-lyrics',
-      version: 'v1',
-      width: 1024,
-      height: 558,
-      caption: 'Fullscreen Synced Lyrics v0.1.1: cover-colored aurora stage, real-time signal path telemetry (OPUS 16b/44.1k -> 10.0s Bass-Swap Automix -> 10-Band EQ -> WASAPI 48.0 kHz), LRCLIB synced lyrics, timing offset (-0.5s / +0.5s), and docked video toggle.',
-      alt: 'Ferric v0.1.1 Fullscreen Synced Lyrics stage showing live signal path telemetry, LRCLIB time-synced lyrics, visualizer, and ambient aurora backdrop',
+      version: 'v2',
+      width: 1280,
+      height: 698,
+      caption: 'Fullscreen Synced Lyrics v0.1.5: cover-matched ambient stage with Snowfall FX, live signal path telemetry (OPUS 16b/44.1k -> 10.0s Bass-Swap Automix -> 10-Band EQ -> WASAPI 48.0 kHz), waveform visualizer, and Liquid Glass bottom controls (Cover, Video, -0.5s/+0.5s, Copy, Radio).',
+      alt: 'Ferric v0.1.5 Fullscreen Synced Lyrics stage showing Snowfall particles, live signal path telemetry, waveform visualizer, and synced lyrics',
     },
     {
       id: 'taskmgr-lyrics',
@@ -87,7 +88,7 @@ function getFerricGallery(id: boolean): GalleryShot[] {
       version: 'v1',
       width: 1024,
       height: 555,
-      caption: 'Windows 11 Task Manager alongside Ferric v0.1.1 Fullscreen Synced Lyrics + visualizer active: 51.6 MB memory, 2.8% CPU, 0 MB/s disk.',
+      caption: 'Windows 11 Task Manager alongside Fullscreen Synced Lyrics + visualizer active (v0.1.1 observed capture): 51.6 MB memory, 2.8% CPU, 0 MB/s disk.',
       alt: 'Windows 11 Task Manager showing Ferric v0.1.1 during Fullscreen Synced Lyrics at 51.6 MB memory and 2.8% CPU',
     },
     {
@@ -97,7 +98,7 @@ function getFerricGallery(id: boolean): GalleryShot[] {
       version: 'v1',
       width: 1024,
       height: 551,
-      caption: 'Windows 11 Task Manager and system tray showing Ferric v0.1.1 playing in the background at 13.3 MB memory, 0.5% CPU, and 0% GPU with automatic working-set trimming.',
+      caption: 'Windows 11 Task Manager and system tray showing Ferric playing in the background (v0.1.1 observed capture) at 13.3 MB memory, 0.5% CPU, and 0% GPU with automatic working-set trimming.',
       alt: 'Windows 11 Task Manager and system tray showing Ferric v0.1.1 playing in background at 13.3 MB memory and 0.5% CPU',
     },
   ];
@@ -110,41 +111,41 @@ function getFerricAndroidGallery(id: boolean): GalleryShot[] {
         id: 'overview',
         label: 'Ringkasan 3 Layar',
         base: 'ferric-android-overview',
-        version: 'v3',
+        version: 'v4',
         width: 1280,
         height: 720,
-        caption: 'Tampilan 3 layar Ferric Android v0.1.4: Home discovery berpill Liquid Glass, Full Player OGG 48.0 kHz, dan Share Studio ekspor klip lirik MP4 H.264/AAC (cuplikan perangkat v0.1.1).',
-        alt: 'Tampilan komposit tiga layar Ferric Android v0.1.4 menampilkan Home, Full Player, dan Share Studio',
+        caption: 'Tampilan 3 layar Ferric Android v0.1.5: Home berlatar foto kustom & Liquid Glass + Snowfall, Full Player dengan sakelar Audio/Video & Wi-Fi Connect, dan Share Studio 3D ekspor MP4 H.264/AAC.',
+        alt: 'Tampilan komposit tiga layar Ferric Android v0.1.5 menampilkan Home, Full Player Audio/Video, dan Share Studio 3D',
       },
       {
         id: 'home',
-        label: 'Home & Discovery',
+        label: 'Home & Liquid Glass',
         base: 'ferric-android-home',
-        version: 'v3',
+        version: 'v4',
         width: 1280,
         height: 720,
-        caption: 'Layar Home Ferric Android dengan sampul HD w120-w1200, chip suasana, Quick picks, Your go-tos, navigation dock 3D Liquid Glass saat diam/ditahan, serta fallback LegacyFrostBlur Android 9-12.',
-        alt: 'Layar Home Ferric Android dengan kartu Quick picks dan navigation dock Liquid Glass',
+        caption: 'Layar Home Ferric Android v0.1.5 dengan latar foto kustom, efek partikel Snowfall 120 FPS, pill Social & Connect, Quick Picks, dan dock navigasi AGSL Liquid Glass bergaya iOS 26 (fallback LegacyFrostBlur di Android 9-12).',
+        alt: 'Layar Home Ferric Android v0.1.5 dengan foto latar kustom, Snowfall FX, pill Social dan Connect, serta dock Liquid Glass',
       },
       {
         id: 'share',
-        label: 'Share Studio (MP4 & Poster)',
+        label: 'Share Studio 3D (MP4 & Poster)',
         base: 'ferric-android-share',
-        version: 'v3',
+        version: 'v4',
         width: 1280,
         height: 720,
-        caption: 'Share Studio (Photo | Video | Poster): Card Size 65%-105%, klip lirik MP4 9:16 & 1:1 dengan pratinjau audio langsung, segmentasi multi-subjek ML Kit + 6 gaya efek, dan 9 efek vektor Poster.',
-        alt: 'Layar Lyric Video Share Studio Ferric Android mode Video 9:16 dengan kartu lirik transparan dan kontrol ekspor MP4',
+        caption: 'Share Studio v0.1.5 (Photo | Video | Poster): kemiringan perspektif 3D dengan kesamaan pratinjau-ke-ekspor Liquid Glass RenderNode, Card Size 65%-105%, klip MP4 9:16 & 1:1, 8 templat Poster responsif, Behind-Subject ML Kit, dan 9 frame overlay.',
+        alt: 'Layar Lyric Video Share Studio Ferric Android v0.1.5 mode Video menampilkan kartu refraksi Liquid Glass dan kontrol ekspor MP4',
       },
       {
         id: 'you',
-        label: 'You Hub & TOFU Connect',
+        label: 'You Hub, Social & Recap',
         base: 'ferric-android-you',
-        version: 'v3',
+        version: 'v4',
         width: 1280,
         height: 720,
-        caption: 'Tab You di Ferric Android: login YouTube Music & Spotify tersinkron, OpenSubsonic, TOFU X25519 Connect + scan QR Google Code Scanner, Studio Equalizer 64-bit, dan update APK in-app SHA-256.',
-        alt: 'Tab You Ferric Android menampilkan status akun Spotify tersinkron, OpenSubsonic, Ferric Connect, Equalizer, dan Theme Studio',
+        caption: 'Tab You Ferric Android v0.1.5: sinkronisasi dua arah YouTube Music, Spotify, dan OpenSubsonic, Ferric Social & Jam, Ferric Connect TOFU, Equalizer 64-bit, Theme Studio, Year in Sound Recap, serta update APK in-app SHA-256.',
+        alt: 'Tab You Ferric Android v0.1.5 menampilkan Spotify, YouTube Music, OpenSubsonic, Ferric Social, Ferric Connect, Equalizer, Theme Studio, dan Recap',
       },
     ];
   }
@@ -153,41 +154,41 @@ function getFerricAndroidGallery(id: boolean): GalleryShot[] {
       id: 'overview',
       label: '3-Screen Overview',
       base: 'ferric-android-overview',
-      version: 'v3',
+      version: 'v4',
       width: 1280,
       height: 720,
-      caption: 'Ferric Android v0.1.4 running across Home discovery, OGG 48.0 kHz Full Player, and Share Studio H.264/AAC MP4 lyric video export (v0.1.1 device captures).',
-      alt: 'Three-screen composite view of Ferric Android v0.1.4 showing Home, Full Player, and Share Studio',
+      caption: 'Ferric Android v0.1.5 device captures across Home (custom photo backdrop, Snowfall FX & Liquid Glass dock), Full Player (Audio/Video toggle & Connect route), and 3D Share Studio MP4 export.',
+      alt: 'Three-screen composite view of Ferric Android v0.1.5 showing Home, Full Player Audio/Video switcher, and 3D Share Studio',
     },
     {
       id: 'home',
-      label: 'Home & Discovery',
+      label: 'Home & Liquid Glass',
       base: 'ferric-android-home',
-      version: 'v3',
+      version: 'v4',
       width: 1280,
       height: 720,
-      caption: 'Ferric Android Home screen with w120-w1200 HD covers, mood pills, Quick picks, Your go-tos, 3D held/idle Liquid Glass navigation dock, and Android 9-12 LegacyFrostBlur fallback.',
-      alt: 'Ferric Android Home screen showing Quick picks and floating Liquid Glass dock',
+      caption: 'Ferric Android v0.1.5 Home screen with custom photo backdrop, 120 FPS Snowfall particles, Social & Connect pills, Quick Picks, and iOS 26-style AGSL Liquid Glass navigation dock (LegacyFrostBlur fallback on Android 9-12).',
+      alt: 'Ferric Android v0.1.5 Home screen showing custom photo backdrop, Snowfall FX, Social and Connect pills, and Liquid Glass dock',
     },
     {
       id: 'share',
-      label: 'Share Studio (MP4 & Poster)',
+      label: '3D Share Studio (MP4 & Poster)',
       base: 'ferric-android-share',
-      version: 'v3',
+      version: 'v4',
       width: 1280,
       height: 720,
-      caption: 'Share Studio (Photo | Video | Poster): adjustable 65%-105% Card Size, 9:16 & 1:1 H.264 MP4 export with live audio preview, multi-subject ML Kit depth styles, and 9 Poster vector effects.',
-      alt: 'Ferric Android Lyric Video Share Studio in 9:16 Video mode showing translucent lyric card and MP4 export controls',
+      caption: 'Share Studio v0.1.5 (Photo | Video | Poster): 3D card tilt with RenderNode Liquid Glass preview-to-export parity, 65%-105% Card Size, 9:16 & 1:1 H.264 MP4 export, 8 responsive Poster templates, ML Kit Behind-Subject layering, and 9 editorial frame overlays.',
+      alt: 'Ferric Android v0.1.5 Lyric Video Share Studio showing Liquid Glass refraction card, frame overlay pills, Card Size slider, and MP4 export buttons',
     },
     {
       id: 'you',
-      label: 'You Hub & TOFU Connect',
+      label: 'You Hub, Social & Recap',
       base: 'ferric-android-you',
-      version: 'v3',
+      version: 'v4',
       width: 1280,
       height: 720,
-      caption: 'You Hub in Ferric Android: YouTube Music & Spotify sync cards, OpenSubsonic/Navidrome, 1-click TOFU X25519 Connect + QR scanner, 64-bit Studio Equalizer, and in-app SHA-256 APK updates.',
-      alt: 'Ferric Android You Hub showing synced Spotify account card, OpenSubsonic, Ferric Connect, Equalizer, and Theme Studio',
+      caption: 'You Hub in Ferric Android v0.1.5: YouTube Music, Spotify & OpenSubsonic sync, Ferric Social & Jam, TOFU X25519 Connect, 64-bit Studio Equalizer, Theme Studio, Year in Sound Recap, and in-app SHA-256 APK updates.',
+      alt: 'Ferric Android v0.1.5 You Hub showing YouTube Music, Spotify, OpenSubsonic, Ferric Social, Ferric Connect, Equalizer, Theme Studio, History, and Recap',
     },
   ];
 }
@@ -276,9 +277,9 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
   const screenshotUrl = slug === 'wallpaperlive'
     ? siteOrigin + '/images/opt/showcase-library-1280-v2.webp'
     : slug === 'ferric'
-      ? siteOrigin + '/images/opt/ferric-home-1280-v3.webp'
+      ? siteOrigin + '/images/opt/ferric-home-1280-v4.webp'
       : slug === 'ferric-android'
-        ? siteOrigin + '/images/opt/ferric-android-overview-1280-v3.webp'
+        ? siteOrigin + '/images/opt/ferric-android-overview-1280-v4.webp'
         : siteOrigin + '/images/opt/desktop-preview-1200-v3.webp';
   const appCategory = slug === 'ferric' || slug === 'ferric-android' ? 'MultimediaApplication' : 'UtilitiesApplication';
   const operatingSystem = slug === 'ferric-android' ? 'Android 9+ (API 28+)' : 'Windows 10, Windows 11 (x64)';
@@ -303,25 +304,25 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
   const ogImage = slug === 'wallpaperlive'
     ? '/images/og-wallpaperlive-v1.jpg'
     : slug === 'ferric'
-      ? '/images/og-ferric-v5.jpg'
+      ? '/images/og-ferric-v6.jpg'
       : slug === 'ferric-android'
-        ? '/images/og-ferric-android-v3.jpg'
-        : '/images/og-transparentbar-v2.jpg';
+        ? '/images/og-ferric-android-v4.jpg'
+        : '/images/og-transparentbar-v3.jpg';
   const ogImageAlt = slug === 'wallpaperlive'
     ? (id
         ? 'WallpaperLive - Wallpaper bergerak 4K GPU cache dan Day Clock untuk Windows 10 & 11'
         : 'WallpaperLive - 4K GPU-cached live wallpapers and Day Clock for Windows 10 & 11')
     : slug === 'ferric'
       ? (id
-          ? 'Ferric - Pemutar musik native Rust untuk Windows 10 & 11 dengan login dan sinkronisasi library Spotify, lirik tersinkron, dan Acrylic'
-          : 'Ferric - Native Rust music player for Windows 10 & 11 with Spotify login, library sync, synced lyrics, and Acrylic')
+          ? 'Ferric - Pemutar musik native Rust untuk Windows 10 & 11 dengan Liquid Glass, Social, Year in Sound, dan sinkronisasi Spotify'
+          : 'Ferric - Native Rust music player for Windows 10 & 11 with Liquid Glass, Social, Year in Sound, and Spotify sync')
       : slug === 'ferric-android'
         ? (id
-            ? 'Ferric Android - Pemutar musik Android 9+ dengan AGSL Liquid Glass, Share Studio MP4, Oboe murni Rust, dan sinkronisasi Spotify'
-            : 'Ferric Android - Android 9+ music player with AGSL Liquid Glass, MP4 Share Studio, pure-Rust Oboe engine, and Spotify sync')
+            ? 'Ferric Android - Pemutar musik Android 9+ dengan Crystal Liquid Glass, Social, Share Studio 3D, Oboe Rust, dan sinkronisasi Spotify'
+            : 'Ferric Android - Android 9+ music player with Crystal Liquid Glass, Social, 3D Share Studio, pure-Rust Oboe engine, and Spotify sync')
         : (id
-            ? 'TransparentBar - Taskbar transparan ringan 0.2 MB untuk Windows 10 & 11'
-            : 'TransparentBar - Lightweight 0.2 MB transparent taskbar for Windows 10 & 11');
+            ? 'TransparentBar - Taskbar transparan, Blur, dan Acrylic 0.2 MB untuk Windows 10 & 11'
+            : 'TransparentBar - Lightweight 0.2 MB transparent, Blur, and Acrylic taskbar for Windows 10 & 11');
   const head = renderPageMetadata({
     title: copy.title,
     description: copy.description,
@@ -389,12 +390,14 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
         '</button>';
     }).join('');
 
-    const primaryVer = primary.version ?? 'v3';
+    const primaryVer = primary.version ?? 'v4';
+    const primaryW = primary.width ?? 1280;
+    const primaryH = primary.height ?? 696;
     previewBlock = '<figure data-reveal data-spotlight class="product-preview product-stage-shell" data-product-gallery>' +
       stageChromeBar +
       '<picture>' +
-      '<source type="image/webp" data-gallery-source srcSet="' + escapeHtml('/images/opt/' + primary.base + '-640-' + primaryVer + '.webp 640w, /images/opt/' + primary.base + '-1280-' + primaryVer + '.webp 1024w') + '" sizes="(max-width: 768px) 92vw, 1040px" />' +
-      '<img class="motion-card" data-gallery-img src="' + escapeHtml('/images/opt/' + primary.base + '-1280-' + primaryVer + '.webp') + '" alt="' + escapeHtml(primary.alt) + '" width="1024" height="558" fetchpriority="high" decoding="async" />' +
+      '<source type="image/webp" data-gallery-source srcSet="' + escapeHtml('/images/opt/' + primary.base + '-640-' + primaryVer + '.webp 640w, /images/opt/' + primary.base + '-1280-' + primaryVer + '.webp ' + String(primaryW) + 'w') + '" sizes="(max-width: 768px) 92vw, 1040px" />' +
+      '<img class="motion-card" data-gallery-img src="' + escapeHtml('/images/opt/' + primary.base + '-1280-' + primaryVer + '.webp') + '" alt="' + escapeHtml(primary.alt) + '" width="' + String(primaryW) + '" height="' + String(primaryH) + '" fetchpriority="high" decoding="async" />' +
       '</picture>' +
       '<figcaption data-gallery-caption>' + escapeHtml(primary.caption) + ' ' + escapeHtml(id ? 'Sampul album dan judul lagu milik pemiliknya masing-masing dan tidak disertakan dalam unduhan aplikasi.' : 'Album artwork and track titles belong to their respective owners and are not included in the app download.') + '</figcaption>' +
       '<div class="product-gallery-thumbs" role="group" aria-label="' + escapeHtml(id ? 'Galeri cuplikan Ferric' : 'Ferric screenshot gallery') + '">' + buttons + '</div>' +
@@ -403,7 +406,7 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
     const gallery = getFerricAndroidGallery(id);
     const primary = gallery[0];
     const buttons = gallery.map((shot, idx) => {
-      const ver = shot.version ?? 'v3';
+      const ver = shot.version ?? 'v4';
       const thumb640 = '/images/opt/' + shot.base + '-640-' + ver + '.webp';
       const full1280 = '/images/opt/' + shot.base + '-1280-' + ver + '.webp';
       const fullSrcSet = thumb640 + ' 640w, ' + full1280 + ' ' + String(shot.width ?? 1280) + 'w';
@@ -417,7 +420,7 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
         '</button>';
     }).join('');
 
-    const primaryVer = primary.version ?? 'v3';
+    const primaryVer = primary.version ?? 'v4';
     previewBlock = '<figure data-reveal data-spotlight class="product-preview product-stage-shell" data-product-gallery>' +
       stageChromeBar +
       '<picture>' +
@@ -447,7 +450,7 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
       '<ul><li><strong>' + escapeHtml(id ? 'Checksum SHA-256:' : 'SHA-256 checksums:') + '</strong> ' + escapeHtml(id ? 'Cocokkan hash file lokal Anda dengan SHA256SUMS.txt pada halaman rilis sebelum menjalankan pemasang.' : 'Compare your local file digest against SHA256SUMS.txt on each GitHub Release before running Setup.') + '</li>' +
       '<li><strong>' + escapeHtml(id ? 'Pengelola:' : 'Maintainer:') + '</strong> <a href="https://github.com/Raflyf">Rafly Firmansyah (@Raflyf)</a></li>' +
       '<li><strong>' + escapeHtml(id ? 'Perlindungan Windows:' : 'Windows protections:') + '</strong> ' + escapeHtml(id ? 'Jangan menonaktifkan antivirus atau Windows Defender SmartScreen, dan jangan menjalankan Setup sebagai Administrator.' : 'Keep antivirus and Windows Defender protections enabled, and do not run Setup as Administrator.') + '</li></ul>' +
-      '<div class="docs-links"><a href="' + escapeHtml(product.repository + '#code-signing-policy') + '">' + escapeHtml(product.name + (id ? ' - Verifikasi rilis' : ' Release verification')) + '</a></div></section>';
+      '<div class="docs-links"><a href="' + escapeHtml(slug === 'ferric' ? product.repository + '#privacy--signing-notes' : product.repository + '#code-signing-policy') + '">' + escapeHtml(product.name + (id ? ' - Verifikasi rilis' : ' Release verification')) + '</a></div></section>';
 
   const privacyText = slug === 'wallpaperlive'
     ? (id
@@ -455,20 +458,20 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
         : 'WallpaperLive does not collect or transmit personal data, telemetry, or local media paths to developer servers or third parties. Settings, library entries, thumbnails, and cache stay locally under %LOCALAPPDATA%\\WallpaperLive. Update checks send only read-only HTTPS GET requests to api.github.com/repos/Raflyf/WallpaperLive/releases/latest without media paths or personal identifiers; verified updates and the libmpv decoder download from GitHub only with user consent and SHA-256 verification.')
     : slug === 'ferric'
       ? (id
-          ? 'Ferric tidak mengumpulkan atau mengirim telemetri, analitik, atau path pustaka lokal ke server pengembang. Database SQLite, cache sampul/stream, dan pengaturan tersimpan lokal di %LOCALAPPDATA%\\LivelyDesk\\Ferric dengan kredensial akun terenkripsi Windows DPAPI. Saat dijalankan, aplikasi memeriksa rilis di api.github.com (dapat dimatikan di Settings > About) dan memuat feed Home dari music.youtube.com serta CDN sampul (ditambah Spotify Pathfinder jika masuk akun Spotify). Pemutaran online memakai www.youtube.com / *.googlevideo.com, lirik memakai lrclib.net / api.lyrics.ovh bila berkas lokal tidak tersedia, sementara login Google/Spotify/Subsonic, Discord IPC lokal, dan Ferric Connect (TOFU X25519 via LAN UDP 43821 atau relay E2EE) hanya aktif atas tindakan pengguna.'
-          : 'Ferric does not collect or transmit telemetry, analytics, or local library paths to developer servers. Your SQLite database, caches, and settings stay locally under %LOCALAPPDATA%\\LivelyDesk\\Ferric with saved account credentials encrypted using Windows DPAPI. On startup, Ferric checks api.github.com for releases (opt-out in Settings > About) and loads Home shelves from music.youtube.com plus artwork CDNs (and Spotify Pathfinder when signed in to Spotify). On-demand playback uses www.youtube.com / *.googlevideo.com, lyrics query lrclib.net / api.lyrics.ovh when no local lyrics exist, while Google/Spotify/Subsonic sign-in, local Discord IPC, and Ferric Connect (TOFU X25519 over LAN UDP 43821 or E2EE relay) operate strictly on user action.')
+          ? 'Ferric tidak mengumpulkan atau mengirim telemetri, analitik, atau path pustaka lokal ke server pengembang. Database SQLite, cache sampul/stream, dan pengaturan tersimpan lokal di %LOCALAPPDATA%\\LivelyDesk\\Ferric dengan kredensial akun terenkripsi Windows DPAPI. Saat dijalankan, aplikasi memeriksa rilis di api.github.com (dapat dimatikan di Settings > About) dan memuat feed Home dari music.youtube.com serta CDN sampul (ditambah Spotify Pathfinder jika masuk akun Spotify). Pemutaran online memakai www.youtube.com / *.googlevideo.com, lirik memakai lrclib.net / api.lyrics.ovh bila berkas lokal tidak tersedia, sementara login Google/Spotify/Subsonic, Ferric Social & Jam, Discord IPC lokal, dan Ferric Connect (TOFU X25519 via LAN UDP 43821 atau relay E2EE) hanya aktif atas tindakan pengguna.'
+          : 'Ferric does not collect or transmit telemetry, analytics, or local library paths to developer servers. Your SQLite database, caches, and settings stay locally under %LOCALAPPDATA%\\LivelyDesk\\Ferric with saved account credentials encrypted using Windows DPAPI. On startup, Ferric checks api.github.com for releases (opt-out in Settings > About) and loads Home shelves from music.youtube.com plus artwork CDNs (and Spotify Pathfinder when signed in to Spotify). On-demand playback uses www.youtube.com / *.googlevideo.com, lyrics query lrclib.net / api.lyrics.ovh when no local lyrics exist, while Google/Spotify/Subsonic sign-in, Ferric Social & Jam, local Discord IPC, and Ferric Connect (TOFU X25519 over LAN UDP 43821 or E2EE relay) operate strictly on user action.')
       : slug === 'ferric-android'
         ? (id
-            ? 'Ferric Android tidak mengumpulkan atau mengirim telemetri maupun analitik ke server pengembang. Database pustaka lokal, cache audio offline, serta pengaturan disimpan di direktori privat aplikasi dengan enkripsi token akun memakai Android Keystore hardware (AES-256-GCM) dan akses folder lokal mengikuti Scoped Storage (MediaStore & SAF). Segmentasi subjek ML Kit untuk Poster berjalan lokal di perangkat (offline) dan ekspor Photo/Video/Poster disimpan ke perangkat hanya atas tindakan pengguna. Koneksi eksternal hanya menuju layanan pilihan Anda (YouTube Music, Spotify, OpenSubsonic, LRCLIB) atau sesi terenkripsi Ferric Connect E2EE.'
-            : 'Ferric Android collects and transmits zero analytics or telemetry to developer servers. Your SQLite library, offline cache, and settings stay in app-private storage, with account credentials encrypted inside hardware-backed Android Keystore (AES-256-GCM) and local folders accessed exclusively through Scoped Storage (MediaStore and SAF). ML Kit Subject Segmentation for Posters executes strictly on-device, and Share Studio exports save locally only on user action. Network traffic connects only to services you configure (YouTube Music, Spotify, OpenSubsonic, LRCLIB) or user-initiated Ferric Connect E2EE handoff.')
+            ? 'Ferric Android tidak mengumpulkan atau mengirim telemetri maupun analitik ke server pengembang. Database pustaka lokal, cache audio offline, serta pengaturan disimpan di direktori privat aplikasi dengan enkripsi token akun memakai Android Keystore hardware (AES-256-GCM) dan akses folder lokal mengikuti Scoped Storage (MediaStore & SAF). Segmentasi subjek ML Kit untuk Poster berjalan lokal di perangkat (offline) dan ekspor Photo/Video/Poster/Recap disimpan ke perangkat hanya atas tindakan pengguna. Koneksi eksternal hanya menuju layanan pilihan Anda (YouTube Music, Spotify, OpenSubsonic, LRCLIB, Ferric Social/Jam) atau sesi terenkripsi Ferric Connect E2EE.'
+            : 'Ferric Android collects and transmits zero analytics or telemetry to developer servers. Your SQLite library, offline cache, and settings stay in app-private storage, with account credentials encrypted inside hardware-backed Android Keystore (AES-256-GCM) and local folders accessed exclusively through Scoped Storage (MediaStore and SAF). ML Kit Subject Segmentation for Posters executes strictly on-device, and Share Studio / Recap exports save locally only on user action. Network traffic connects only to services you configure (YouTube Music, Spotify, OpenSubsonic, LRCLIB, Ferric Social/Jam) or user-initiated Ferric Connect E2EE handoff.')
         : (id
-            ? 'TransparentBar tidak mengumpulkan atau mengirim data pribadi, telemetri, atau tangkapan layar ke server pengembang. Preferensi tersimpan lokal di HKCU\\Software\\TransparentBar (SolidOnMaximize, PauseTransparency, TaskbarConnector, CheckUpdatesAtStartup) dan log startup terpangkas otomatis di %LOCALAPPDATA%\\TransparentBar\\startup.log. Sampel tepi layar konektor hanya diproses di memori. Cek pembaruan hanya mengirim permintaan HTTPS baca-saja ke github.com dan api.github.com untuk membandingkan tag rilis.'
-            : 'TransparentBar does not collect or transmit personal data, telemetry, or screen captures to developer servers. Preferences stay locally under HKCU\\Software\\TransparentBar (SolidOnMaximize, PauseTransparency, TaskbarConnector, CheckUpdatesAtStartup) and auto-trimmed startup diagnostics under %LOCALAPPDATA%\\TransparentBar\\startup.log. Connector edge samples remain in memory only. Update checks send only read-only HTTPS requests to github.com and api.github.com to compare release tags.');
+            ? 'TransparentBar tidak mengumpulkan atau mengirim data pribadi, telemetri, atau tangkapan layar ke server pengembang. Preferensi tersimpan lokal di HKCU\\Software\\TransparentBar (TaskbarConnector, SolidOnMaximize, PauseTransparency, BackgroundEffect, BackgroundOpacity, CheckUpdatesAtStartup) dan log startup terpangkas otomatis di %LOCALAPPDATA%\\TransparentBar\\startup.log. Sampel tepi layar konektor hanya diproses di memori. Cek pembaruan hanya mengirim permintaan HTTPS baca-saja ke github.com dan api.github.com untuk membandingkan tag rilis.'
+            : 'TransparentBar does not collect or transmit personal data, telemetry, or screen captures to developer servers. Preferences stay locally under HKCU\\Software\\TransparentBar (TaskbarConnector, SolidOnMaximize, PauseTransparency, BackgroundEffect, BackgroundOpacity, CheckUpdatesAtStartup) and auto-trimmed startup diagnostics under %LOCALAPPDATA%\\TransparentBar\\startup.log. Connector edge samples remain in memory only. Update checks send only read-only HTTPS requests to github.com and api.github.com to compare release tags.');
 
   const privacyHeading = id ? 'Kebijakan privasi' : 'Privacy policy';
   const privacyPolicy = '<section data-reveal class="docs-section" id="privacy-policy"><h2>' + escapeHtml(privacyHeading) + '</h2>' +
     '<p>' + escapeHtml(privacyText) + '</p>' +
-    '<div class="docs-links"><a href="' + escapeHtml(slug === 'ferric-android' ? product.repository + '/tree/main/apps/ferric-android' : product.repository + '#privacy-policy') + '">' + escapeHtml(product.name + ' - ' + privacyHeading) + '</a></div></section>';
+    '<div class="docs-links"><a href="' + escapeHtml(slug === 'ferric-android' ? product.repository + '#privacy--signing-notes' : slug === 'ferric' ? product.repository + '#privacy--signing-notes' : product.repository + '#privacy-policy') + '">' + escapeHtml(product.name + ' - ' + privacyHeading) + '</a></div></section>';
 
   const platformSummary = slug === 'ferric-android' ? 'Android 9+ (API 28+)' : 'Windows 10/11 x64';
   const guideHref = copy.guideSection ? guide + '#' + copy.guideSection : '#setup';
@@ -508,17 +511,17 @@ export function renderProductPage(slug: ProductSlug, lang: PageLanguage) {
     ],
     transparentbar: [
       { key: id ? 'Memori Host' : 'Host Memory', value: '0.2 MB', note: id ? '0% CPU & 0% GPU saat idle' : '0% CPU & 0% GPU idle footprint' },
-      { key: id ? 'Integrasi OS' : 'OS Integration', value: 'Win32 DWM & XAML', note: id ? 'Mode Bening, Acrylic, & Named Pipe IPC' : 'Clear, Blur, & Named Pipe IPC' },
+      { key: id ? 'Integrasi OS' : 'OS Integration', value: 'Win32 DWM & XAML', note: id ? 'Mode Bening, Blur, Acrylic (20%-80%) & IPC' : 'Clear, Blur, Acrylic (20%-80%) & IPC' },
       { key: id ? 'Versi & Lisensi' : 'Release & License', value: 'v' + product.version + ' · ' + product.license, note: platformSummary },
     ],
     ferric: [
       { key: id ? 'Memori Idle / Tray' : 'Idle / Tray RAM', value: '6.0 MB / 13.3 MB', note: id ? '51.6 MB Lirik Layar Penuh · 0% GPU tray' : '51.6 MB Fullscreen Lyrics · 0% GPU tray' },
-      { key: id ? 'Mesin Audio' : 'Audio Engine', value: 'Rust WASAPI + Spotify', note: id ? '10-Band EQ, Automix & Lirik LRCLIB' : '10-Band EQ, Automix & LRCLIB Lyrics' },
+      { key: id ? 'Mesin & UI' : 'Engine & UI', value: 'DX11 Liquid Glass + WASAPI', note: id ? 'Spotify/YTM, Social & Jam, Year in Sound' : 'Spotify/YTM, Social & Jam, Year in Sound' },
       { key: id ? 'Versi & Lisensi' : 'Release & License', value: 'v' + product.version + ' · ' + product.license, note: platformSummary },
     ],
     'ferric-android': [
-      { key: id ? 'Ukuran APK Resmi' : 'Release APK', value: '29.5 MB', note: id ? 'arm64-v8a & universal · perataan 16 KB' : 'arm64-v8a & universal · 16 KB aligned' },
-      { key: id ? 'Mesin & Optik' : 'Engine & UI', value: '64-Bit Oboe + AGSL', note: id ? 'Liquid Glass, Share MP4 & TOFU X25519' : 'Liquid Glass, Share MP4 & TOFU X25519' },
+      { key: id ? 'Ukuran APK Resmi' : 'Release APK', value: releaseManifest.FerricAndroid.installerSizeMb, note: id ? 'arm64-v8a & 4-ABI universal · perataan 16 KB' : 'arm64-v8a & 4-ABI universal · 16 KB aligned' },
+      { key: id ? 'Mesin & Optik' : 'Engine & UI', value: '64-Bit Oboe + AGSL', note: id ? 'Liquid Glass, Social, Share 3D & TOFU' : 'Liquid Glass, Social, 3D Share & TOFU' },
       { key: id ? 'Versi & Sertifikat' : 'Release & Keystore', value: 'v' + product.version + ' · ' + product.license, note: id ? 'Signed Release Keystore · ' + platformSummary : 'Signed Release Keystore · ' + platformSummary },
     ],
   };
